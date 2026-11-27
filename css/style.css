@@ -367,7 +367,7 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: var(--navy-deep);
+  background: #0c0d14;
   color: #fff;
   z-index: 1;
   padding: 52px 0 84px;
@@ -385,18 +385,6 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   overflow: hidden;
 }
 
-.h3d__bg::after {
-  content: "";
-  position: absolute;
-  right: 2%;
-  top: 50%;
-  width: min(52vw, 760px);
-  aspect-ratio: 1;
-  transform: translateY(-50%);
-  background: radial-gradient(circle, rgba(134, 38, 95, 0.48) 0%, rgba(134, 38, 95, 0.16) 40%, transparent 68%);
-  pointer-events: none;
-}
-
 .h3d__bg img {
   width: 100%;
   height: 100%;
@@ -407,8 +395,8 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
 
 .h3d__overlay {
   background:
-    linear-gradient(90deg, rgba(56, 6, 38, 0.94) 0%, rgba(56, 6, 38, 0.84) 38%, rgba(134, 38, 95, 0.46) 72%, rgba(56, 6, 38, 0.62) 100%),
-    linear-gradient(180deg, rgba(38, 3, 25, 0.58) 0%, rgba(56, 6, 38, 0) 30%, rgba(38, 3, 25, 0.8) 100%);
+    linear-gradient(90deg, rgba(8, 10, 18, 0.68) 0%, rgba(8, 10, 18, 0.36) 44%, rgba(8, 10, 18, 0.06) 78%, rgba(8, 10, 18, 0.16) 100%),
+    linear-gradient(180deg, rgba(8, 10, 18, 0.25) 0%, rgba(8, 10, 18, 0) 32%, rgba(8, 10, 18, 0.45) 100%);
 }
 
 .h3d__scene {
