@@ -398,4 +398,286 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
+
+  // 11. Before & After "Transformation Reveal" Slider + Web Audio Foley
+  var revealSlider = document.getElementById("revealSlider");
+  var revealSection = document.getElementById("transformationSlider");
+  var audioToggleBtn = document.getElementById("revealAudioToggle");
+  var revealHandle = document.getElementById("revealHandle");
+
+  if (revealSlider) {
+    var currentPos = 50;
+    var isUserInteracting = false;
+    var autoSweepRaf = null;
+    var audioCtx = null;
+    var isAudioActive = false;
+    var masterGain = null;
+    var dayGain = null;
+    var nightGain = null;
+    var metallicTimer = null;
+
+    var initAudioEngine = function () {
+      if (audioCtx) return;
+      try {
+        var AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextCtor) return;
+        audioCtx = new AudioContextCtor();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        // Daytime outdoor setup wind + metallic truss pings
+        dayGain = audioCtx.createGain();
+        dayGain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+        dayGain.connect(masterGain);
+
+        var bufferSize = audioCtx.sampleRate * 3;
+        var noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        var output = noiseBuffer.getChannelData(0);
+        var b0 = 0, b1 = 0, b2 = 0;
+        for (var i = 0; i < bufferSize; i++) {
+          var white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          output[i] = (b0 + b1 + b2) * 0.15;
+        }
+
+        var dayNoiseSource = audioCtx.createBufferSource();
+        dayNoiseSource.buffer = noiseBuffer;
+        dayNoiseSource.loop = true;
+
+        var dayFilter = audioCtx.createBiquadFilter();
+        dayFilter.type = "lowpass";
+        dayFilter.frequency.setValueAtTime(320, audioCtx.currentTime);
+        dayNoiseSource.connect(dayFilter);
+        dayFilter.connect(dayGain);
+        dayNoiseSource.start(0);
+
+        var triggerMetallicPing = function () {
+          if (!audioCtx) return;
+          if (isAudioActive) {
+            var osc = audioCtx.createOscillator();
+            var pingGain = audioCtx.createGain();
+            var freqs = [1420, 1840, 2260, 2750];
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freqs[Math.floor(Math.random() * freqs.length)], audioCtx.currentTime);
+            pingGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+            pingGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+            osc.connect(pingGain);
+            pingGain.connect(dayGain);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.36);
+          }
+          metallicTimer = setTimeout(triggerMetallicPing, Math.random() * 3200 + 1800);
+        };
+        metallicTimer = setTimeout(triggerMetallicPing, 1500);
+
+        // Nighttime arena crowd + sub-bass drone
+        nightGain = audioCtx.createGain();
+        nightGain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+        nightGain.connect(masterGain);
+
+        var crowdBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        var cOut = crowdBuffer.getChannelData(0);
+        for (var j = 0; j < bufferSize; j++) {
+          cOut[j] = (Math.random() * 2 - 1) * 0.2;
+        }
+        var crowdNoiseSource = audioCtx.createBufferSource();
+        crowdNoiseSource.buffer = crowdBuffer;
+        crowdNoiseSource.loop = true;
+
+        var crowdFilter = audioCtx.createBiquadFilter();
+        crowdFilter.type = "bandpass";
+        crowdFilter.frequency.setValueAtTime(1100, audioCtx.currentTime);
+        crowdFilter.Q.setValueAtTime(1.2, audioCtx.currentTime);
+        crowdNoiseSource.connect(crowdFilter);
+        crowdFilter.connect(nightGain);
+        crowdNoiseSource.start(0);
+
+        var bassOsc = audioCtx.createOscillator();
+        bassOsc.type = "triangle";
+        bassOsc.frequency.setValueAtTime(48, audioCtx.currentTime);
+        var bassGain = audioCtx.createGain();
+        bassGain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+        bassOsc.connect(bassGain);
+        bassGain.connect(nightGain);
+        bassOsc.start(0);
+      } catch (err) {
+        if (window.console && console.warn) console.warn("Web Audio unavailable:", err);
+      }
+    };
+
+    var updateAudioCrossfade = function (percent) {
+      if (!audioCtx || !isAudioActive) return;
+      var now = audioCtx.currentTime;
+      var dayRatio = Math.max(0, Math.min(1, percent / 100));
+      var nightRatio = 1 - dayRatio;
+      if (dayGain) dayGain.gain.linearRampToValueAtTime(dayRatio * 0.5, now + 0.05);
+      if (nightGain) nightGain.gain.linearRampToValueAtTime(nightRatio * 0.7, now + 0.05);
+    };
+
+    if (audioToggleBtn) {
+      audioToggleBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        initAudioEngine();
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        isAudioActive = !isAudioActive;
+        var now = audioCtx.currentTime;
+        var statusText = audioToggleBtn.querySelector(".mig-reveal__sound-text");
+        audioToggleBtn.setAttribute("aria-pressed", isAudioActive ? "true" : "false");
+
+        if (isAudioActive) {
+          masterGain.gain.linearRampToValueAtTime(0.35, now + 0.3);
+          audioToggleBtn.classList.add("is-active");
+          if (statusText) statusText.textContent = "SOUND: LIVE";
+          updateAudioCrossfade(currentPos);
+        } else {
+          masterGain.gain.linearRampToValueAtTime(0, now + 0.2);
+          audioToggleBtn.classList.remove("is-active");
+          if (statusText) statusText.textContent = "SOUND: OFF";
+        }
+      });
+    }
+
+    var setReveal = function (percent, triggerAudio) {
+      if (triggerAudio === undefined) triggerAudio = true;
+      percent = Math.max(5, Math.min(95, percent));
+      currentPos = percent;
+      revealSlider.style.setProperty("--reveal-pos", percent.toFixed(2) + "%");
+      if (revealHandle) revealHandle.setAttribute("aria-valuenow", String(Math.round(percent)));
+      if (triggerAudio) updateAudioCrossfade(percent);
+    };
+
+    var handlePointerPos = function (clientX) {
+      var rect = revealSlider.getBoundingClientRect();
+      if (!rect.width) return;
+      var percent = ((clientX - rect.left) / rect.width) * 100;
+      setReveal(percent, true);
+    };
+
+    var cancelAutoSweep = function () {
+      if (autoSweepRaf) {
+        cancelAnimationFrame(autoSweepRaf);
+        autoSweepRaf = null;
+      }
+      if (revealHandle) revealHandle.classList.remove("is-sweeping");
+      isUserInteracting = true;
+    };
+
+    revealSlider.addEventListener("mousemove", function (e) {
+      cancelAutoSweep();
+      handlePointerPos(e.clientX);
+    });
+
+    revealSlider.addEventListener("mousedown", function (e) {
+      cancelAutoSweep();
+      handlePointerPos(e.clientX);
+    });
+
+    revealSlider.addEventListener("touchmove", function (e) {
+      cancelAutoSweep();
+      if (e.touches && e.touches[0]) {
+        handlePointerPos(e.touches[0].clientX);
+      }
+    }, { passive: true });
+
+    revealSlider.addEventListener("touchstart", function (e) {
+      cancelAutoSweep();
+      if (e.touches && e.touches[0]) {
+        handlePointerPos(e.touches[0].clientX);
+      }
+    }, { passive: true });
+
+    if (revealHandle) {
+      revealHandle.addEventListener("keydown", function (e) {
+        var step = e.shiftKey ? 10 : 4;
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          cancelAutoSweep();
+          setReveal(currentPos - step, true);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          cancelAutoSweep();
+          setReveal(currentPos + step, true);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          cancelAutoSweep();
+          setReveal(5, true);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          cancelAutoSweep();
+          setReveal(95, true);
+        }
+      });
+    }
+
+    // Smooth auto-sweep demo + telemetry count-up when scrolled into view
+    var runAutoSweep = function () {
+      if (isUserInteracting) return;
+      if (revealHandle) revealHandle.classList.add("is-sweeping");
+      var segments = [
+        { from: 50, to: 30, dur: 650 },
+        { from: 30, to: 70, dur: 820 },
+        { from: 70, to: 50, dur: 520 }
+      ];
+      var segIdx = 0;
+      var segStart = null;
+      var easeInOut = function (t) {
+        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      };
+      var tick = function (ts) {
+        if (isUserInteracting) return;
+        if (segStart === null) segStart = ts;
+        var seg = segments[segIdx];
+        var p = Math.min(1, (ts - segStart) / seg.dur);
+        var val = seg.from + (seg.to - seg.from) * easeInOut(p);
+        setReveal(val, false);
+        if (p < 1) {
+          autoSweepRaf = requestAnimationFrame(tick);
+        } else if (segIdx < segments.length - 1) {
+          segIdx++;
+          segStart = ts;
+          autoSweepRaf = requestAnimationFrame(tick);
+        } else {
+          autoSweepRaf = null;
+          if (revealHandle) revealHandle.classList.remove("is-sweeping");
+        }
+      };
+      autoSweepRaf = requestAnimationFrame(tick);
+    };
+
+    var animateTelemetry = function () {
+      var nums = document.querySelectorAll(".mig-reveal__num[data-target]");
+      nums.forEach(function (el) {
+        var target = parseInt(el.getAttribute("data-target"), 10) || 0;
+        var start = null;
+        var duration = 900;
+        var step = function (ts) {
+          if (start === null) start = ts;
+          var p = Math.min(1, (ts - start) / duration);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    };
+
+    if (revealSection && "IntersectionObserver" in window) {
+      var revealObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            revealObs.unobserve(revealSection);
+            setTimeout(runAutoSweep, 250);
+            animateTelemetry();
+          }
+        });
+      }, { threshold: 0.28 });
+      revealObs.observe(revealSection);
+    }
+  }
 })();

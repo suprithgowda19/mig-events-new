@@ -750,10 +750,103 @@
         </div>
       </div>
     </section>
+
+    <!-- =======================================================
+         10. BEFORE & AFTER TRANSFORMATION REVEAL SLIDER (.mig-reveal)
+         ======================================================= -->
+    <section class="mig-reveal" id="transformationSlider">
+      <div class="mig-reveal__wrap">
+        <div class="sec-head mig-reveal__head">
+          <p class="eyebrow">Stage Transformation</p>
+          <h2 class="sec-title">From Raw Ground to <em>Staged Spectacle</em></h2>
+          <p class="mig-reveal__sub">
+            Hover or drag the interactive divider across the frame to witness how MIG converts an empty site into an illuminated 10,000-attendee arena.
+          </p>
+        </div>
+
+        <div class="mig-reveal__stage" id="revealSlider">
+          <button type="button" id="revealAudioToggle" class="mig-reveal__sound" aria-label="Toggle Arena Ambience Sound" aria-pressed="false">
+            <i class="fa-solid fa-volume-xmark mig-reveal__sound-off" aria-hidden="true"></i>
+            <i class="fa-solid fa-volume-high mig-reveal__sound-on" aria-hidden="true"></i>
+            <span class="mig-reveal__sound-text">SOUND: OFF</span>
+          </button>
+
+          <!-- After Layer (08:00 PM Finished Stage Arena) -->
+          <div class="mig-reveal__after">
+            <img src="assets/images/2026/06/CAM04990-scaled.jpg" alt="Illuminated Night Stadium Arena at 08:00 PM" loading="lazy" />
+            <div class="mig-reveal__tag mig-reveal__tag--after">
+              <span>08:00 PM // FINISHED ARENA</span>
+            </div>
+          </div>
+
+          <!-- Before Layer (08:00 AM Raw Venue Site) -->
+          <div class="mig-reveal__before" id="revealBeforeLayer">
+            <img src="assets/images/2026/06/CAM04176-scaled.jpg" alt="Raw Venue Site Setup at 08:00 AM" loading="lazy" />
+            <div class="mig-reveal__tag mig-reveal__tag--before">
+              <span>08:00 AM // RAW VENUE SITE</span>
+            </div>
+          </div>
+
+          <!-- Draggable Divider Handle -->
+          <div
+            class="mig-reveal__handle"
+            id="revealHandle"
+            role="slider"
+            tabindex="0"
+            aria-label="Before and after venue transformation slider"
+            aria-valuemin="5"
+            aria-valuemax="95"
+            aria-valuenow="50"
+          >
+            <div class="mig-reveal__pill">
+              <i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transformation Telemetry Specs -->
+        <div class="mig-reveal__telemetry" id="revealTelemetry">
+          <div class="mig-reveal__audit">
+            <span class="mig-reveal__dot" aria-hidden="true"></span>
+            <span>TELEMETRY VERIFIED // LIVE AUDIT LOG</span>
+          </div>
+
+          <div class="mig-reveal__stats">
+            <div class="mig-reveal__stat">
+              <div class="mig-reveal__val">
+                <span class="mig-reveal__num" data-target="14">14</span><span class="mig-reveal__unit">H</span>
+              </div>
+              <span class="mig-reveal__label">Turnaround Time</span>
+            </div>
+
+            <div class="mig-reveal__stat">
+              <div class="mig-reveal__val">
+                <span class="mig-reveal__num" data-target="65">65</span><span class="mig-reveal__unit">+</span>
+              </div>
+              <span class="mig-reveal__label">Riggers &amp; Engineers</span>
+            </div>
+
+            <div class="mig-reveal__stat">
+              <div class="mig-reveal__val">
+                <span class="mig-reveal__num" data-target="250">250</span><span class="mig-reveal__unit">kVA</span>
+              </div>
+              <span class="mig-reveal__label">Synchronized Power</span>
+            </div>
+
+            <div class="mig-reveal__stat mig-reveal__stat--safe">
+              <div class="mig-reveal__val">
+                <span class="mig-reveal__num" data-target="100">100</span><span class="mig-reveal__unit">%</span>
+              </div>
+              <span class="mig-reveal__label">Zero-Incident Safety</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- =======================================================
-       10. DARK STAGE BACKDROP + FROSTED GLASS FOOTER (EDIFY-EXACT)
+       11. DARK STAGE BACKDROP + FROSTED GLASS FOOTER (EDIFY-EXACT)
        ======================================================= -->
   <footer class="mig-footer" id="contact" data-h3d-tone="dark">
     <div class="mig-footer__main">
