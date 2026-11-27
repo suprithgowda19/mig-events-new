@@ -1,0 +1,401 @@
+(function () {
+  // 1. Mobile Navigation Drawer & Dropdown Toggles
+  var navToggle = document.querySelector(".nav-toggle");
+  var nav = document.querySelector(".primary-nav");
+  var overlay = document.querySelector(".drs-mnav-overlay");
+  var closeBtn = document.querySelector(".drs-mnav-close");
+  var mobMenuBtn = document.querySelector(".drs-mbar__menu");
+
+  function closeAllMenus(except) {
+    document.querySelectorAll(".menu-item--has-children.is-open").forEach(function (item) {
+      if (item !== except) {
+        item.classList.remove("is-open");
+        var btn = item.querySelector(".menu-item__toggle");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  function setDrawer(open) {
+    if (!nav) return;
+    nav.classList.toggle("is-open", open);
+    if (overlay) overlay.classList.toggle("is-open", open);
+    document.documentElement.classList.toggle("h3d-nav-open", open);
+    if (navToggle) navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (!open) closeAllMenus(null);
+  }
+
+  if (navToggle) navToggle.addEventListener("click", function () { setDrawer(!nav.classList.contains("is-open")); });
+  if (mobMenuBtn) mobMenuBtn.addEventListener("click", function () { setDrawer(!nav.classList.contains("is-open")); });
+  if (closeBtn) closeBtn.addEventListener("click", function () { setDrawer(false); });
+  if (overlay) overlay.addEventListener("click", function () { setDrawer(false); });
+
+  document.querySelectorAll(".menu-item__toggle").forEach(function (toggle) {
+    toggle.addEventListener("click", function (e) {
+      e.preventDefault();
+      var parent = toggle.closest(".menu-item--has-children");
+      var isOpen = parent.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      if (isOpen) closeAllMenus(parent);
+    });
+  });
+
+  if (nav) {
+    nav.querySelectorAll("a[href^='#']").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.innerWidth <= 1180) setDrawer(false);
+      });
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".menu-item--has-children")) closeAllMenus(null);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closeAllMenus(null);
+      setDrawer(false);
+      closeServiceModal();
+      closeVideoModal();
+    }
+  });
+
+  // 2. Intersection Observer for Stagger Reveals
+  var reveals = document.querySelectorAll(".reveal-stagger, .h3c");
+  if ("IntersectionObserver" in window) {
+    var revObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible", "is-in");
+          revObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { revObs.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("is-visible", "is-in"); });
+  }
+
+  // 3. Bento Portfolio 3D Tilt on Desktop Pointer
+  var bento = document.querySelector(".h3c");
+  if (bento && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    bento.querySelectorAll(".h3c__g").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        if (!bento.classList.contains("is-in")) return;
+        var rect = card.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width - 0.5;
+        var y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transition = "box-shadow .35s";
+        card.style.transform = "perspective(900px) rotateY(" + (x * 10).toFixed(2) + "deg) rotateX(" + (-y * 10).toFixed(2) + "deg)";
+      });
+      card.addEventListener("pointerleave", function () {
+        card.style.transition = "";
+        card.style.transform = "";
+      });
+    });
+  }
+
+  // 4. Achievements Section Animated Counters + Pulse
+  var numSec = document.querySelector(".h3n");
+  if (numSec) {
+    var fmt = new Intl.NumberFormat("en-IN");
+    var counts = numSec.querySelectorAll(".h3n__count");
+    var cards = numSec.querySelectorAll(".h3n__grid li");
+    var animateNum = function (el) {
+      var target = parseInt(el.getAttribute("data-to"), 10);
+      var suffix = el.getAttribute("data-suffix") || "";
+      var t0 = null;
+      function frame(now) {
+        if (t0 === null) t0 = now;
+        var p = Math.min((now - t0) / 2200, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt.format(Math.round(target * eased)) + suffix;
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    };
+
+    var numDone = false;
+    var numVis = false;
+    function syncNum() {
+      numSec.classList.toggle("live", numDone && numVis && !document.hidden);
+    }
+
+    if ("IntersectionObserver" in window) {
+      var numObs = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          counts.forEach(animateNum);
+          setTimeout(function () { numDone = true; syncNum(); }, 2500);
+          numObs.disconnect();
+        }
+      }, { threshold: 0.35 });
+      numObs.observe(numSec);
+
+      new IntersectionObserver(function (entries) {
+        numVis = entries[0].isIntersecting;
+        syncNum();
+      }, { threshold: 0.05 }).observe(numSec);
+    } else {
+      counts.forEach(function (el) {
+        el.textContent = fmt.format(parseInt(el.getAttribute("data-to"), 10)) + (el.getAttribute("data-suffix") || "");
+      });
+    }
+    document.addEventListener("visibilitychange", syncNum);
+
+    var pIdx = 0;
+    setInterval(function () {
+      if (numSec.classList.contains("live") && cards.length) {
+        var c = cards[pIdx++ % cards.length];
+        c.classList.add("pulse");
+        setTimeout(function () { c.classList.remove("pulse"); }, 1100);
+      }
+    }, 1900);
+  }
+
+  // 5. Spotlight Section Counters + Lazy YouTube Player
+  var wrSec = document.getElementById("spotlight");
+  if (wrSec) {
+    var wrBox = wrSec.querySelector("[data-wr-video]");
+    var playBtn = wrSec.querySelector("[data-wr-play]");
+    function mountWrVideo() {
+      if (!wrBox || wrBox.querySelector("iframe")) return;
+      var vidId = wrBox.getAttribute("data-wr-video");
+      var iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + vidId + "?autoplay=1&rel=0";
+      iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.title = "MIG Events Production Showreel";
+      wrBox.innerHTML = "";
+      wrBox.appendChild(iframe);
+    }
+    if (wrBox) {
+      wrBox.addEventListener("click", mountWrVideo);
+      wrBox.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mountWrVideo(); }
+      });
+    }
+    if (playBtn) {
+      playBtn.addEventListener("click", function () {
+        wrBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(mountWrVideo, 450);
+      });
+    }
+
+    var wrCounters = wrSec.querySelectorAll(".drs-wr__c");
+    var wrStatsRan = false;
+    function runWrCounters() {
+      if (wrStatsRan || !wrCounters.length) return;
+      wrStatsRan = true;
+      wrCounters.forEach(function (el) {
+        var to = parseInt(el.getAttribute("data-to"), 10);
+        var t0 = null;
+        function step(now) {
+          if (!t0) t0 = now;
+          var p = Math.min((now - t0) / 1400, 1);
+          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        }
+        el.textContent = "0";
+        requestAnimationFrame(step);
+      });
+    }
+    if ("IntersectionObserver" in window && wrCounters.length) {
+      var wrObs = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          runWrCounters();
+          wrObs.disconnect();
+        }
+      }, { threshold: 0.05 });
+      wrObs.observe(wrSec);
+      window.addEventListener("scroll", function onWrScroll() {
+        if (wrStatsRan) { window.removeEventListener("scroll", onWrScroll); return; }
+        var r = wrSec.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.9 && r.bottom > 0) {
+          runWrCounters();
+          wrObs.disconnect();
+          window.removeEventListener("scroll", onWrScroll);
+        }
+      }, { passive: true });
+    } else {
+      wrCounters.forEach(function (el) { el.textContent = el.getAttribute("data-to"); });
+    }
+  }
+
+  // 6. Client Quote Slider (.drs-ps)
+  var ps = document.querySelector(".drs-ps");
+  if (ps) {
+    var track = ps.querySelector(".drs-ps__track");
+    var dots = ps.querySelectorAll(".drs-ps__dot");
+    var prevBtn = ps.querySelector(".drs-ps__prev");
+    var nextBtn = ps.querySelector(".drs-ps__next");
+    var total = dots.length;
+    var cur = 0;
+    var timer = null;
+
+    function goSlide(idx) {
+      cur = (idx + total) % total;
+      track.style.transform = "translateX(-" + (cur * 100) + "%)";
+      dots.forEach(function (d, i) { d.classList.toggle("is-on", i === cur); });
+    }
+    function restartTimer() {
+      clearInterval(timer);
+      timer = setInterval(function () { goSlide(cur + 1); }, 6500);
+    }
+
+    dots.forEach(function (d, i) {
+      d.addEventListener("click", function () { goSlide(i); restartTimer(); });
+    });
+    if (prevBtn) prevBtn.addEventListener("click", function () { goSlide(cur - 1); restartTimer(); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { goSlide(cur + 1); restartTimer(); });
+    ps.addEventListener("mouseenter", function () { clearInterval(timer); });
+    ps.addEventListener("mouseleave", restartTimer);
+    restartTimer();
+  }
+
+  // 7. Video Reel Modal (for clicking any event reel card)
+  var vModal = document.getElementById("mig-video-modal");
+  var vFrameWrap = document.getElementById("mig-video-frame");
+  function closeVideoModal() {
+    if (!vModal) return;
+    vModal.classList.remove("is-open");
+    vModal.setAttribute("aria-hidden", "true");
+    if (vFrameWrap) vFrameWrap.innerHTML = "";
+  }
+  document.querySelectorAll("[data-yt-modal]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-yt-modal");
+      var title = btn.getAttribute("data-yt-title") || "MIG Events Video";
+      if (!vModal || !vFrameWrap) return;
+      vFrameWrap.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' + title + '" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      vModal.classList.add("is-open");
+      vModal.setAttribute("aria-hidden", "false");
+    });
+  });
+  if (vModal) {
+    vModal.querySelector(".mig-modal__close").addEventListener("click", closeVideoModal);
+    vModal.addEventListener("click", function (e) { if (e.target === vModal) closeVideoModal(); });
+  }
+
+  // 8. Service Details Modal (complete real copy from all 6 MIG service pages)
+  var SERVICES = {
+    corporate: {
+      eyebrow: "Corporate Events",
+      title: "Corporate Events & Brand Experiences",
+      img: "assets/images/2026/06/Corporate-Hero.webp",
+      summary: "MIG Events specializes in delivering innovative corporate event solutions that strengthen brands, engage audiences, and create memorable experiences. From conferences and product launches to annual celebrations and employee engagement programs, we execute every event with creativity, precision, and professionalism.",
+      highlights: ["Annual Day Celebration", "Brand Activations", "Conferences & Summits", "Dealer & Distributor Meets", "Product Launches", "RNR & Family Day", "Leadership Summits"]
+    },
+    weddings: {
+      eyebrow: "Weddings & Celebrations",
+      title: "Complete Wedding Planning & Management",
+      img: "assets/images/2026/06/wedding-hero.webp",
+      summary: "MIG Events creates unforgettable wedding celebrations with elegant planning, creative décor, seamless coordination, and memorable experiences. From intimate ceremonies to grand destination weddings, our experienced team handles every ritual and production detail so your family enjoys every moment stress-free.",
+      highlights: ["Engagement Ceremony", "Haldi Ceremony", "Mehendi Ceremony", "Sangeet Night", "Wedding Ceremony", "Destination Weddings", "Stage, Floral & DJ Production"]
+    },
+    mice: {
+      eyebrow: "MICE Solutions",
+      title: "Meetings, Incentives, Conferences & Exhibitions",
+      img: "assets/images/2026/06/About-4-scaled-2.webp",
+      summary: "We deliver seamless MICE experiences designed to connect people, strengthen business relationships, and achieve corporate objectives. From venue selection, travel, and accommodation to delegate management, branding, production, and on-ground execution, every touchpoint is handled end-to-end.",
+      highlights: ["Board & Leadership Meets", "Management Retreats & Offsites", "International Conferences", "Incentive Travel & Corporate Tours", "Exhibitions & Trade Shows", "Gala Dinners & Awards Nights"]
+    },
+    adfilms: {
+      eyebrow: "Ad Films & Celebrity PR",
+      title: "Media, Ad Films & Celebrity Management",
+      img: "assets/images/2026/07/DSC04829-scaled.jpg",
+      summary: "MIG Events creates powerful ad films and celebrity-led campaigns that capture attention, strengthen brand identity, and connect with audiences. From concept development and shoot production to celebrity collaborations, press conferences, and PR, we build campaigns that get noticed.",
+      highlights: ["Ad Film Production", "TV Commercials", "Brand & Corporate Films", "Celebrity Meet & Greet", "Press Conferences", "Celebrity Endorsements & Launches"]
+    },
+    liveshows: {
+      eyebrow: "Live Shows & Ticketed",
+      title: "Live Concerts, Comedy & Ticketed Shows",
+      img: "assets/images/2026/06/Hero-Music.jpg",
+      summary: "We craft high-energy live shows and ticketed experiences that bring massive audiences together through entertainment, music, and unforgettable moments. From artist management and ticketing to mega-stage production, promotions, and crowd logistics, every show delivers seamless impact.",
+      highlights: ["Live Concerts & Music Festivals", "Comedy & Cultural Shows", "Artist & Talent Management", "Influencer Campaigns", "Ticketing & Venue Operations", "Full Stage & Crowd Logistics"]
+    },
+    decor: {
+      eyebrow: "Decor & Productions",
+      title: "Stage Design, Lighting, Sound & AV Production",
+      img: "assets/images/2026/06/CAM04990-scaled.jpg",
+      summary: "MIG Events transforms venues into extraordinary environments. From custom stage fabrication and floral/thematic décor to trussing, concert-grade audio, intelligent lighting design, LED walls, and projection mapping, our in-house production team brings every element together.",
+      highlights: ["Sound & Audio Production", "Stage & Set Fabrication", "Lighting & Light Design", "LED Walls & Visual Display", "AV & Projection Mapping", "Truss & Rigging"]
+    }
+  };
+
+  var sModal = document.getElementById("mig-service-modal");
+  function closeServiceModal() {
+    if (!sModal) return;
+    sModal.classList.remove("is-open");
+    sModal.setAttribute("aria-hidden", "true");
+  }
+  document.querySelectorAll("[data-service-modal]").forEach(function (trigger) {
+    trigger.addEventListener("click", function (e) {
+      e.preventDefault();
+      var key = trigger.getAttribute("data-service-modal");
+      var data = SERVICES[key];
+      if (!data || !sModal) return;
+      sModal.querySelector(".mig-smodal__eyebrow").textContent = data.eyebrow;
+      sModal.querySelector(".mig-smodal__title").textContent = data.title;
+      sModal.querySelector(".mig-smodal__img").src = data.img;
+      sModal.querySelector(".mig-smodal__img").alt = data.title;
+      sModal.querySelector(".mig-smodal__desc").textContent = data.summary;
+      var ul = sModal.querySelector(".mig-smodal__list");
+      ul.innerHTML = "";
+      data.highlights.forEach(function (h) {
+        var li = document.createElement("li");
+        li.textContent = h;
+        ul.appendChild(li);
+      });
+      sModal.classList.add("is-open");
+      sModal.setAttribute("aria-hidden", "false");
+    });
+  });
+  if (sModal) {
+    sModal.querySelector(".mig-modal__close").addEventListener("click", closeServiceModal);
+    sModal.querySelector("[data-smodal-cta]").addEventListener("click", function () {
+      closeServiceModal();
+      var f = document.getElementById("enquiry-form");
+      if (f) f.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    sModal.addEventListener("click", function (e) { if (e.target === sModal) closeServiceModal(); });
+  }
+
+  // 9. Enquiry Form Submission (Instant Client Confirmation + WhatsApp Option)
+  var form = document.getElementById("mig-enquiry-form");
+  var statusBox = document.getElementById("mig-form-status");
+  if (form && statusBox) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      var name = form.querySelector("[name='client_name']").value.trim();
+      var phone = form.querySelector("[name='phone']").value.trim();
+      var email = form.querySelector("[name='email']").value.trim();
+      var evType = form.querySelector("[name='event_type']").value;
+      var city = form.querySelector("[name='city']").value.trim();
+
+      statusBox.className = "mig-form-status is-success";
+      statusBox.innerHTML =
+        "<strong>Thank you, " + name.replace(/</g, "&lt;") + "!</strong> Your <em>" + evType +
+        "</em> enquiry has been prepared. Our Bengaluru &amp; UAE production team will reach out to <strong>" +
+        phone.replace(/</g, "&lt;") + "</strong> within 24 hours. " +
+        '<a href="https://wa.me/916366225477?text=' +
+        encodeURIComponent("Hi MIG Events, I'm " + name + " (" + phone + ", " + email + "). Looking for " + evType + (city ? " in " + city : "") + ".") +
+        '" target="_blank" rel="noopener">Send instantly via WhatsApp &rarr;</a>';
+      form.reset();
+    });
+  }
+
+  // 10. Back to Top Visibility
+  var topBtn = document.getElementById("mig-top-btn");
+  if (topBtn) {
+    window.addEventListener("scroll", function () {
+      topBtn.classList.toggle("is-visible", window.scrollY > 500);
+    }, { passive: true });
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();

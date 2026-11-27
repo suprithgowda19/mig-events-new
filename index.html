@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIG Events and Productions — Make It Great | Bengaluru &amp; UAE</title>
+  <meta name="description" content="MIG Events and Productions specializes in corporate events, weddings, MICE, ad films &amp; celebrity PR, live concerts, and stage &amp; decor production across Bengaluru, India, and UAE." />
+  <link rel="icon" href="assets/images/2026/06/cropped-mig-32x32.png" sizes="32x32" />
+  <link rel="icon" href="assets/images/2026/06/cropped-mig-192x192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="assets/images/2026/06/cropped-mig-180x180.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="home">
+
+  <!-- Full-Page Scroll-Reactive 3D WebGL Background -->
+  <canvas id="h3d-bg" aria-hidden="true" data-scene="./js/scene.js"></canvas>
+
+  <!-- =======================================================
+       HEADER & NAVIGATION
+       ======================================================= -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-logo" href="#home" aria-label="MIG Events and Productions Home">
+        <img src="assets/images/2026/06/mig.png" alt="MIG Events and Productions" />
+      </a>
+
+      <button type="button" class="nav-toggle sr-only" aria-expanded="false" aria-label="Toggle Menu"></button>
+
+      <div class="drs-mbar">
+        <button type="button" class="drs-mbar__menu" aria-label="Open menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>Menu
+        </button>
+        <a class="drs-mbar__adm" href="#enquiry-form">
+          <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>Enquire
+        </a>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <button type="button" class="drs-mnav-close" aria-label="Close menu">&times;</button>
+        <ul class="nav-menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li class="menu-item--has-children">
+            <a href="#services">Services</a>
+            <button type="button" class="menu-item__toggle" aria-expanded="false" aria-label="Services submenu">
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <ul class="sub-menu">
+              <li><a href="#services" data-service-modal="corporate">Corporate Events</a></li>
+              <li><a href="#services" data-service-modal="weddings">Weddings &amp; Celebrations</a></li>
+              <li><a href="#services" data-service-modal="mice">MICE Solutions</a></li>
+              <li><a href="#services" data-service-modal="adfilms">Ad Films &amp; Celebrity PR</a></li>
+              <li><a href="#services" data-service-modal="liveshows">Live Shows &amp; Ticketed</a></li>
+              <li><a href="#services" data-service-modal="decor">Decor &amp; Productions</a></li>
+            </ul>
+          </li>
+          <li><a href="#portfolio">Our Works</a></li>
+          <li><a href="#spotlight">Showreel</a></li>
+          <li><a href="#clients">Clients</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-social" aria-label="Social Links">
+        <a href="https://www.facebook.com/share/19HDVgYngK/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="http://instagram.com/migeventsindia?igsh=MXNsc2Jyd3RoN2dtdw==" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/mig-events-644532415/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://wa.me/916366225477" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="drs-mnav-overlay" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- =======================================================
+         HERO SECTION (.h3d — Three.js + Motion One)
+         ======================================================= -->
+    <section class="h3d h3d-js" id="home" data-scene="./js/scene.js" aria-labelledby="h3d-title">
+      <div class="h3d__bg" aria-hidden="true">
+        <img fetchpriority="high" src="assets/images/2026/06/Hero-Music.jpg" alt="MIG Events and Productions Live Stage" />
+        <div class="h3d__overlay"></div>
+      </div>
+
+      <canvas class="h3d__scene" aria-hidden="true"></canvas>
+
+      <div class="h3d__wrap">
+        <div class="h3d__grid">
+          <div class="h3d__copy">
+            <p class="h3d__welcome">MIG EVENTS &amp; PRODUCTIONS &middot; 2026</p>
+            <h1 id="h3d-title" class="h3d__name" aria-label="MIG Events &amp; Productions">
+              <span data-split>MIG Events &amp; Productions.</span>
+            </h1>
+            <p class="h3d__tagline">Make It Great.</p>
+            <a class="h3d__badge" href="#enquiry-form">
+              <span class="h3d__dot" aria-hidden="true"></span>
+              Bookings Open &bull; <span class="h3d__nb">Bengaluru &amp; UAE</span>
+              <svg class="h3d__badge-go" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+          <div class="h3d__space" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="h3d__cue" aria-hidden="true">
+        <span>Scroll</span>
+        <i></i>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         1. HORIZONTAL PRODUCTION PHOTO STRIP
+         ======================================================= -->
+    <section class="drs-strip" aria-label="MIG Events Moments">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Make It Great</p>
+          <h2 class="sec-title">Life &amp; Productions at <em>MIG Events</em></h2>
+          <p class="sec-sub">From grand wedding pavilions and corporate summits to celebrity PR and stadium-grade stage setups.</p>
+        </div>
+      </div>
+
+      <div class="drs-strip__wall">
+        <div class="drs-photo-track">
+          <div class="drs-photo-card"><img src="assets/images/2026/06/DSC06824-scaled.jpg" alt="Wedding Decor & Pavilion" /><span>Wedding Decor</span></div>
+          <div class="drs-photo-card"><img src="assets/images/2026/06/CAM04990-scaled.jpg" alt="LED Stage & Lighting" /><span>Stage &amp; Lighting</span></div>
+          <div class="drs-photo-card"><img src="assets/images/2026/06/032A7845-scaled.jpg" alt="Celebrity & Sports PR" /><span>Celebrity PR</span></div>
+          <div class="drs-photo-card"><img src="assets/images/2026/06/CAM04176-scaled.jpg" alt="Corporate Team Engagement" /><span>Corporate Offsites</span></div>
+          <div class="drs-photo-card"><img src="assets/images/2026/06/Hero-1.2.webp" alt="Gala Dining Setup" /><span>Gala &amp; Hospitality</span></div>
+          <div class="drs-photo-card"><img src="assets/images/2026/07/DSC04829-scaled.jpg" alt="Press Conference & Panel" /><span>Press &amp; Media</span></div>
+          <div class="drs-photo-card"><img src="assets/images/2026/06/Hero-Music.jpg" alt="Live Concert Production" /><span>Live Concerts</span></div>
+          <div class="drs-photo-card"><img src="assets/images/2026/08/SDR05322-scaled.jpg" alt="Traditional Wedding Ceremonies" /><span>Ceremonies</span></div>
+          <!-- Duplicate track for seamless infinite marquee -->
+          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/06/DSC06824-scaled.jpg" alt="" /><span>Wedding Decor</span></div>
+          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/06/CAM04990-scaled.jpg" alt="" /><span>Stage &amp; Lighting</span></div>
+          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/06/032A7845-scaled.jpg" alt="" /><span>Celebrity PR</span></div>
+          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/06/CAM04176-scaled.jpg" alt="" /><span>Corporate Offsites</span></div>
+          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/06/Hero-1.2.webp" alt="" /><span>Gala &amp; Hospitality</span></div>
+          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/07/DSC04829-scaled.jpg" alt="" /><span>Press &amp; Media</span></div>
+          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/06/Hero-Music.jpg" alt="" /><span>Live Concerts</span></div>
+          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/08/SDR05322-scaled.jpg" alt="" /><span>Ceremonies</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         2. SPLIT: 6 EVENT VERTICALS + ENQUIRY FORM
+         ======================================================= -->
+    <section class="sec sec--soft" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Our Expertise</p>
+          <h2 class="sec-title">Magical Moments, <em>Every Time</em></h2>
+          <p class="sec-sub">End-to-end event management, venue sourcing, décor, stage setup, audio-visual production, and on-site execution.</p>
+        </div>
+
+        <div class="drs-acc__grid">
+          <div class="drs-acc__cards">
+            <article class="acc-card" data-service-modal="corporate">
+              <div class="acc-card__top">
+                <div class="acc-card__thumb"><img src="assets/images/2026/06/Corporate-Hero.webp" alt="Corporate Events" /></div>
+                <h3>Corporate Events</h3>
+              </div>
+              <p>Annual Day celebrations, product launches, dealer meets, conferences, and brand activations tailored to your business goals.</p>
+              <span class="acc-card__more">Explore vertical <i class="fa-solid fa-arrow-right"></i></span>
+            </article>
+
+            <article class="acc-card" data-service-modal="weddings">
+              <div class="acc-card__top">
+                <div class="acc-card__thumb"><img src="assets/images/2026/06/wedding-hero.webp" alt="Weddings" /></div>
+                <h3>Weddings &amp; Engagements</h3>
+              </div>
+              <p>From Haldi, Mehendi, and Sangeet nights to destination weddings crafted around your unique love story.</p>
+              <span class="acc-card__more">Explore vertical <i class="fa-solid fa-arrow-right"></i></span>
+            </article>
+
+            <article class="acc-card" data-service-modal="mice">
+              <div class="acc-card__top">
+                <div class="acc-card__thumb"><img src="assets/images/2026/06/About-4-scaled-2.webp" alt="MICE" /></div>
+                <h3>MICE Solutions</h3>
+              </div>
+              <p>Meetings, incentives, international conferences, offsites, exhibitions, and gala awards managed end-to-end.</p>
+              <span class="acc-card__more">Explore vertical <i class="fa-solid fa-arrow-right"></i></span>
+            </article>
+
+            <article class="acc-card" data-service-modal="adfilms">
+              <div class="acc-card__top">
+                <div class="acc-card__thumb"><img src="assets/images/2026/07/DSC04829-scaled.jpg" alt="Ad Films &amp; PR Celebrity" /></div>
+                <h3>Ad Films &amp; Celebrity PR</h3>
+              </div>
+              <p>TV commercials, brand films, press conferences, influencer campaigns, and high-profile celebrity collaborations.</p>
+              <span class="acc-card__more">Explore vertical <i class="fa-solid fa-arrow-right"></i></span>
+            </article>
+
+            <article class="acc-card" data-service-modal="liveshows">
+              <div class="acc-card__top">
+                <div class="acc-card__thumb"><img src="assets/images/2026/06/Hero-Music.jpg" alt="Live Shows &amp; Ticketed" /></div>
+                <h3>Live Shows &amp; Ticketed</h3>
+              </div>
+              <p>High-energy concerts, comedy nights, cultural festivals, artist booking, ticketing, and crowd logistics.</p>
+              <span class="acc-card__more">Explore vertical <i class="fa-solid fa-arrow-right"></i></span>
+            </article>
+
+            <article class="acc-card" data-service-modal="decor">
+              <div class="acc-card__top">
+                <div class="acc-card__thumb"><img src="assets/images/2026/06/CAM04990-scaled.jpg" alt="Decor &amp; Productions" /></div>
+                <h3>Decor &amp; Productions</h3>
+              </div>
+              <p>In-house stage &amp; set fabrication, concert audio, lighting design, LED walls, projection, and truss rigging.</p>
+              <span class="acc-card__more">Explore vertical <i class="fa-solid fa-arrow-right"></i></span>
+            </article>
+          </div>
+
+          <div class="drs-form-card" id="enquiry-form">
+            <h3>Start Planning Your <em>Event</em></h3>
+            <p class="drs-form-card__sub">Share your vision with our Bengaluru &amp; UAE production experts.</p>
+
+            <form id="mig-enquiry-form" class="mig-form" novalidate>
+              <div class="mig-field">
+                <label for="f-name">Your Name <span>*</span></label>
+                <input id="f-name" name="client_name" type="text" placeholder="Full name or company" required />
+              </div>
+
+              <div class="mig-form__row2">
+                <div class="mig-field">
+                  <label for="f-phone">Phone / WhatsApp <span>*</span></label>
+                  <input id="f-phone" name="phone" type="tel" placeholder="+91 / +971 number" required />
+                </div>
+                <div class="mig-field">
+                  <label for="f-email">Email <span>*</span></label>
+                  <input id="f-email" name="email" type="email" placeholder="you@company.com" required />
+                </div>
+              </div>
+
+              <div class="mig-field">
+                <label for="f-city">Event City / Venue</label>
+                <input id="f-city" name="city" type="text" placeholder="Bengaluru, Mumbai, Dubai, etc." />
+              </div>
+
+              <div class="mig-field">
+                <label for="f-type">Event Category <span>*</span></label>
+                <select id="f-type" name="event_type" required>
+                  <option value="">Select event category</option>
+                  <option value="Corporate Events">Corporate Events &amp; Launches</option>
+                  <option value="Weddings &amp; Celebrations">Weddings &amp; Engagements</option>
+                  <option value="MICE">MICE (Conferences, Incentives &amp; Exhibitions)</option>
+                  <option value="Ad Films &amp; Celebrity PR">Ad Films &amp; Celebrity PR</option>
+                  <option value="Live Shows &amp; Ticketed">Live Shows &amp; Concerts</option>
+                  <option value="Decor &amp; Productions">Decor, Stage &amp; AV Production</option>
+                </select>
+              </div>
+
+              <button type="submit" class="mig-submit">Request Event Proposal</button>
+              <p class="mig-form-note">Our event directors will reach out within 24 hours.</p>
+              <div id="mig-form-status" class="mig-form-status" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. BRAND OVERVIEW & WHY CLIENTS CHOOSE MIG (4x2 Grid)
+         ======================================================= -->
+    <section class="sec sec--white" id="about">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Brand Overview &middot; Make It Great</p>
+          <h2 class="sec-title">Polished. <em>Expressive.</em></h2>
+          <p class="sec-sub">We transform ideas into thoughtfully planned, seamlessly executed and memorable experiences across India &amp; UAE.</p>
+        </div>
+
+        <div class="brand-pillars">
+          <div class="brand-pillar">
+            <span class="brand-pillar__num">01 &middot; Vision</span>
+            <h3>Lasting Impressions</h3>
+            <p>To create meaningful experiences that leave a lasting impression.</p>
+          </div>
+          <div class="brand-pillar">
+            <span class="brand-pillar__num">02 &middot; Mission</span>
+            <h3>Ideas Brought to Life</h3>
+            <p>To bring ideas to life through strategic planning, creative design and flawless execution.</p>
+          </div>
+          <div class="brand-pillar">
+            <span class="brand-pillar__num">03 &middot; Core Values</span>
+            <h3>Five Disciplines</h3>
+            <p>Creativity &middot; Precision &middot; Collaboration &middot; Excellence &middot; Reliability</p>
+          </div>
+        </div>
+
+        <div class="features__grid reveal-stagger">
+          <div class="feature">
+            <div class="feature__icon"><i class="fa-solid fa-compass-drafting"></i></div>
+            <h3>Strategic Event Planning</h3>
+            <p>From concept to execution, we plan every timeline and cue with precision for seamless delivery.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Tailored Event Solutions</h3>
+            <p>Custom concepts designed around your brand voice, audience profile, and business objectives.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__icon"><i class="fa-solid fa-sliders"></i></div>
+            <h3>In-House AV &amp; Staging</h3>
+            <p>Complete truss rigging, LED walls, concert sound, and intelligent lighting managed under one roof.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__icon"><i class="fa-solid fa-star"></i></div>
+            <h3>Celebrity &amp; Talent Access</h3>
+            <p>Direct coordination for celebrity appearances, live artists, sports icons, and influencer PR.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__icon"><i class="fa-solid fa-globe"></i></div>
+            <h3>India &amp; UAE Footprint</h3>
+            <p>Headquartered in JP Nagar, Bengaluru with active operations in major Indian cities and Dubai.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <h3>Budget-Smart Execution</h3>
+            <p>Flexible packages customized to your budget while safeguarding world-class production quality.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__icon"><i class="fa-solid fa-bolt"></i></div>
+            <h3>Rapid Turnaround</h3>
+            <p>Agile production crews capable of mobilizing high-stakes corporate and wedding builds on tight timelines.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>99% Client Satisfaction</h3>
+            <p>Dedicated on-site show callers, hospitality leads, and backup planning for zero-stress events.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         4. OUR ACHIEVEMENTS IN NUMBERS (.h3n)
+         ======================================================= -->
+    <section class="h3n" data-h3d-tone="dark">
+      <div class="h3n__blobs" aria-hidden="true"><i></i><i></i></div>
+      <div class="h3n__wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Track Record</p>
+          <h2 class="sec-title">Our Achievements in <em>Numbers</em></h2>
+        </div>
+
+        <ul class="h3n__grid">
+          <li>
+            <span class="h3n__count" data-to="2000" data-suffix="+">0+</span>
+            <span class="h3n__label">Happy Clients</span>
+          </li>
+          <li>
+            <span class="h3n__count" data-to="2100" data-suffix="+">0+</span>
+            <span class="h3n__label">Events Completed</span>
+          </li>
+          <li>
+            <span class="h3n__count" data-to="15" data-suffix="+">0+</span>
+            <span class="h3n__label">Years of Experience</span>
+          </li>
+          <li>
+            <span class="h3n__count" data-to="99" data-suffix="%">0%</span>
+            <span class="h3n__label">Satisfaction Rate</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         5. BENTO EVENT GALLERY (.h3c — 3D Tilt Cards)
+         ======================================================= -->
+    <section class="h3c" id="portfolio">
+      <div class="h3c__wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Our Projects</p>
+          <h2 class="sec-title">Where Vision Meets <em>Execution</em></h2>
+          <p class="sec-sub">Explore live concerts, corporate summits, bespoke weddings, celebrity panels, and large-scale stage builds.</p>
+        </div>
+
+        <div class="h3c__gallery">
+          <figure class="h3c__g h3c__wide">
+            <img src="assets/images/2026/06/CAM04990-scaled.jpg" alt="LED Stage &amp; Truss Lighting Production" />
+            <figcaption>Stage &amp; LED Production</figcaption>
+          </figure>
+          <figure class="h3c__g">
+            <img src="assets/images/2026/06/DSC06824-scaled.jpg" alt="Grand Wedding Pavilion" />
+            <figcaption>Luxury Weddings</figcaption>
+          </figure>
+          <figure class="h3c__g">
+            <img src="assets/images/2026/06/032A7845-scaled.jpg" alt="Cricket &amp; Sports Celebrity Event" />
+            <figcaption>Celebrity &amp; Sports PR</figcaption>
+          </figure>
+          <figure class="h3c__g">
+            <img src="assets/images/2026/06/CAM04176-scaled.jpg" alt="Corporate Team Offsite" />
+            <figcaption>Corporate Offsites</figcaption>
+          </figure>
+          <figure class="h3c__g">
+            <img src="assets/images/2026/06/Hero-Music.jpg" alt="Live Music Concert" />
+            <figcaption>Concerts &amp; Live Shows</figcaption>
+          </figure>
+          <figure class="h3c__g h3c__wide">
+            <img src="assets/images/2026/07/DSC04829-scaled.jpg" alt="Brand &amp; Celebrity Launch Panel" />
+            <figcaption>Celebrity Product Launches</figcaption>
+          </figure>
+          <figure class="h3c__g">
+            <img src="assets/images/2026/06/About-4-scaled-2.webp" alt="Gala Celebrations &amp; Parties" />
+            <figcaption>Gala Nights &amp; Socials</figcaption>
+          </figure>
+          <figure class="h3c__g">
+            <img src="assets/images/2026/06/Hero-1.2.webp" alt="Banquet &amp; Floral Decor" />
+            <figcaption>Bespoke Decor</figcaption>
+          </figure>
+        </div>
+
+        <div class="h3c__cta">
+          <a class="btn-pill" href="#enquiry-form">Plan a Similar Event <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         6. SPECIALTY SHOWCASE & CLIENT TRUST LOGOS (.h3i)
+         ======================================================= -->
+    <section class="sec sec--soft" id="clients">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Featured Capabilities</p>
+          <h2 class="sec-title">Crafting <em>Signature Experiences</em></h2>
+          <p class="sec-sub">Specialists in high-visibility brand events, destination celebrations, and technical production.</p>
+        </div>
+
+        <div class="h3i__grid">
+          <article class="h3i__card">
+            <div class="h3i__thumb"><img src="assets/images/2026/06/service-2.webp" alt="Corporate Conferences &amp; Brand Activations" /></div>
+            <div class="h3i__body">
+              <h3>Corporate Summits &amp; Activations</h3>
+              <p>Dealer meets, annual days, leadership summits, and multi-city brand activations built for measurable impact.</p>
+              <button type="button" class="btn-pill" data-service-modal="corporate">Learn More</button>
+            </div>
+          </article>
+
+          <article class="h3i__card">
+            <div class="h3i__thumb"><img src="assets/images/2026/06/wedding-hero.webp" alt="Destination Weddings &amp; Sangeet" /></div>
+            <div class="h3i__body">
+              <h3>Weddings &amp; Cultural Ceremonies</h3>
+              <p>Complete orchestration of Engagement, Haldi, Mehendi, Sangeet, and Royal Wedding receptions.</p>
+              <button type="button" class="btn-pill" data-service-modal="weddings">Learn More</button>
+            </div>
+          </article>
+
+          <article class="h3i__card">
+            <div class="h3i__thumb"><img src="assets/images/2026/06/service-7.webp" alt="Stage Fabrication &amp; Audio Visual" /></div>
+            <div class="h3i__body">
+              <h3>Truss, Lighting &amp; AV Production</h3>
+              <p>Custom set design, kinetic LED walls, line-array audio, and precision show-calling for indoor and arena venues.</p>
+              <button type="button" class="btn-pill" data-service-modal="decor">Learn More</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="client-logos-strip">
+          <div class="sec-head" style="margin-bottom: 24px;">
+            <p class="eyebrow">Our Clients</p>
+            <h2 class="sec-title" style="font-size: clamp(24px, 2.8vw, 34px);">Clients in Our <em>Journey</em></h2>
+          </div>
+          <div class="client-logos-grid">
+            <div class="client-logo-box"><img src="assets/images/2026/07/1.png" alt="Hewlett Packard Enterprise" /></div>
+            <div class="client-logo-box"><img src="assets/images/2026/07/5-300x184.png" alt="Microsoft" /></div>
+            <div class="client-logo-box"><img src="assets/images/2026/07/8-300x184.png" alt="Mercedes-Benz" /></div>
+            <div class="client-logo-box"><img src="assets/images/2026/07/11.png" alt="Siemens" /></div>
+            <div class="client-logo-box"><img src="assets/images/2026/07/2.png" alt="Wells Fargo" /></div>
+            <div class="client-logo-box"><img src="assets/images/2026/07/10.png" alt="KIA" /></div>
+            <div class="client-logo-box"><img src="assets/images/2026/07/6.png" alt="Prestige Group" /></div>
+            <div class="client-logo-box"><img src="assets/images/2026/07/9.png" alt="Zydus" /></div>
+            <div class="client-logo-box"><img src="assets/images/2026/07/7.png" alt="Snyder" /></div>
+            <div class="client-logo-box"><img src="assets/images/2026/07/4-300x184.png" alt="Stratosphere" /></div>
+            <div class="client-logo-box"><img src="assets/images/2026/07/3-300x184.png" alt="Everfine" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         7. DARK FEATURE SPOTLIGHT (.drs-wr — Orbs, Stars & Video Reels)
+         ======================================================= -->
+    <section class="drs-wr" id="spotlight" data-h3d-tone="dark">
+      <div class="drs-wr__bg" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+      </div>
+
+      <div class="drs-wr__wrap">
+        <div class="drs-wr__top">
+          <div>
+            <p class="drs-wr__eyebrow">
+              <i class="fa-solid fa-clapperboard"></i> Live Production Showreel &bull; India &amp; UAE
+            </p>
+            <h2>2,100+ Events. <em>One Powerhouse.</em></h2>
+            <p class="drs-wr__lead">
+              From blockbuster concerts and celebrity cricket meets to enterprise MICE summits and destination weddings, MIG Events combines creative storytelling with precision execution.
+            </p>
+
+            <div class="drs-wr__pills">
+              <span>Bengaluru HQ</span>
+              <span>Dubai / UAE Operations</span>
+              <span>In-House AV &amp; Truss</span>
+            </div>
+
+            <div class="drs-wr__stats">
+              <div class="drs-wr__stat">
+                <strong><span class="drs-wr__c" data-to="2100">0</span>+</strong>
+                <span>Events Delivered</span>
+              </div>
+              <div class="drs-wr__stat">
+                <strong><span class="drs-wr__c" data-to="15">0</span>+</strong>
+                <span>Years of Craft</span>
+              </div>
+              <div class="drs-wr__stat">
+                <strong><span class="drs-wr__c" data-to="99">0</span>%</strong>
+                <span>Client Satisfaction</span>
+              </div>
+            </div>
+
+            <div class="drs-wr__actions">
+              <button type="button" class="btn-pill" data-wr-play>Watch Showreel <i class="fa-solid fa-play"></i></button>
+              <a class="btn-outline-light" href="#enquiry-form">Book a Consultation</a>
+            </div>
+          </div>
+
+          <div class="drs-wr__media">
+            <div class="drs-wr__badge">MIG<br />MAKE IT<br />GREAT</div>
+            <div class="drs-wr__video" data-wr-video="kuK1UTwHbLk" tabindex="0" role="button" aria-label="Play MIG Events Showreel">
+              <img src="assets/images/2026/06/CAM04990-scaled.jpg" alt="MIG Events Stage Production Showreel" />
+              <div class="drs-wr__play"><span><i class="fa-solid fa-play"></i></span></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="drs-wr__strip-title">Watch Event Highlights &amp; Reels</p>
+        <div class="drs-wr__cards">
+          <button type="button" class="drs-wr__card" data-yt-modal="z_ZBbpztbgA" data-yt-title="Corporate &amp; MICE Showcase">
+            <div class="drs-wr__card-img">
+              <img src="assets/images/2026/06/Corporate-Hero.webp" alt="Corporate &amp; MICE Showcase" />
+              <i class="fa-solid fa-play"></i>
+            </div>
+            <div class="drs-wr__card-body">
+              <strong>Corporate &amp; MICE Showcase</strong>
+              <span>Summits &amp; Brand Launches</span>
+            </div>
+          </button>
+
+          <button type="button" class="drs-wr__card" data-yt-modal="EvXZ0maRskA" data-yt-title="Wedding Celebrations Reel">
+            <div class="drs-wr__card-img">
+              <img src="assets/images/2026/06/DSC06824-scaled.jpg" alt="Wedding Celebrations Reel" />
+              <i class="fa-solid fa-play"></i>
+            </div>
+            <div class="drs-wr__card-body">
+              <strong>Wedding Celebrations</strong>
+              <span>Sangeet, Haldi &amp; Receptions</span>
+            </div>
+          </button>
+
+          <button type="button" class="drs-wr__card" data-yt-modal="JHRUHYMgGoM" data-yt-title="Ad Films &amp; Celebrity PR">
+            <div class="drs-wr__card-img">
+              <img src="assets/images/2026/07/DSC04829-scaled.jpg" alt="Ad Films &amp; Celebrity PR" />
+              <i class="fa-solid fa-play"></i>
+            </div>
+            <div class="drs-wr__card-body">
+              <strong>Ad Films &amp; Celebrity PR</strong>
+              <span>Media &amp; Talent Campaigns</span>
+            </div>
+          </button>
+
+          <button type="button" class="drs-wr__card" data-yt-modal="IPAtKjsM_RI" data-yt-title="Live Shows &amp; Concerts">
+            <div class="drs-wr__card-img">
+              <img src="assets/images/2026/06/Hero-Music.jpg" alt="Live Shows &amp; Concerts" />
+              <i class="fa-solid fa-play"></i>
+            </div>
+            <div class="drs-wr__card-body">
+              <strong>Live Shows &amp; Concerts</strong>
+              <span>Ticketed Arenas &amp; Festivals</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         8. CLIENT TESTIMONIALS SLIDER & MARQUEE (.drs-ps + .h3t)
+         ======================================================= -->
+    <section class="sec sec--white" id="testimonials">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Testimonials</p>
+          <h2 class="sec-title">What Our <em>Clients Say</em></h2>
+          <p class="sec-sub">Real feedback from families and corporate teams who trusted MIG Events to make their moments unforgettable.</p>
+        </div>
+
+        <div class="drs-ps">
+          <div class="drs-ps__wrap">
+            <div class="drs-ps__track">
+              <div class="drs-ps__slide">
+                <div class="drs-ps__avatar">GD</div>
+                <div>
+                  <div class="drs-ps__stars" aria-label="5 out of 5 stars">★★★★★</div>
+                  <p class="drs-ps__quote">“The team is dedicated and looks to perfection in every detail. From the way they organise the sangeeth to the wedding, the little details all are taken care with utmost care. Thank you MIG for giving your 100 percent.”</p>
+                  <div class="drs-ps__author">Guruprasad Dasappa</div>
+                  <div class="drs-ps__role">Wedding &amp; Sangeet Celebration</div>
+                </div>
+              </div>
+
+              <div class="drs-ps__slide">
+                <div class="drs-ps__avatar">VK</div>
+                <div>
+                  <div class="drs-ps__stars" aria-label="5 out of 5 stars">★★★★★</div>
+                  <p class="drs-ps__quote">“Thanks Team MIG for making our dream wedding possible. Positive vibes from the first meeting at office — best event planners, their energy is unmatched and it feels like they put their soul into even the smallest thing.”</p>
+                  <div class="drs-ps__author">Vikas</div>
+                  <div class="drs-ps__role">Dream Wedding Planning</div>
+                </div>
+              </div>
+
+              <div class="drs-ps__slide">
+                <div class="drs-ps__avatar">SP</div>
+                <div>
+                  <div class="drs-ps__stars" aria-label="5 out of 5 stars">★★★★★</div>
+                  <p class="drs-ps__quote">“All went well as per the plan. Venue selection was awesome — video, photo shoot, food, guest welcome, hotel room arrangement and everything was awesome. These guys even keep a backup of all your memories.”</p>
+                  <div class="drs-ps__author">Santosh Kumar Panigrahi</div>
+                  <div class="drs-ps__role">End-to-End Wedding Hospitality</div>
+                </div>
+              </div>
+
+              <div class="drs-ps__slide">
+                <div class="drs-ps__avatar">TK</div>
+                <div>
+                  <div class="drs-ps__stars" aria-label="5 out of 5 stars">★★★★★</div>
+                  <p class="drs-ps__quote">“I am very thankful to MIG Events for making my marriage so special and perfect. My marriage was postponed due to Covid-19 and we only had 5 days to arrange everything — Suman and team pulled it off flawlessly.”</p>
+                  <div class="drs-ps__author">Tanuja Kumari P</div>
+                  <div class="drs-ps__role">Rapid-Turnaround Wedding Execution</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="drs-ps__controls">
+            <button type="button" class="drs-ps__nav drs-ps__prev" aria-label="Previous testimonial"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="drs-ps__dots">
+              <button type="button" class="drs-ps__dot is-on" aria-label="Slide 1"></button>
+              <button type="button" class="drs-ps__dot" aria-label="Slide 2"></button>
+              <button type="button" class="drs-ps__dot" aria-label="Slide 3"></button>
+              <button type="button" class="drs-ps__dot" aria-label="Slide 4"></button>
+            </div>
+            <button type="button" class="drs-ps__nav drs-ps__next" aria-label="Next testimonial"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="h3t" aria-label="Client Voices Marquee">
+      <div class="h3t__head">
+        <p class="eyebrow">Trusted Across Verticals</p>
+        <h2 class="sec-title">Stories From <em>2,000+ Happy Clients</em></h2>
+      </div>
+      <div class="h3t__wall">
+        <div class="h3t__track">
+          <figure class="h3t__card">
+            <svg class="h3t__q" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2H5v2h1a4 4 0 004-4V7zm10 0h-4a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2h-1v2h1a4 4 0 004-4V7z"/></svg>
+            <p>“The team is dedicated and looks to perfection in every detail — from Sangeet to the wedding. The food and hospitality organised were great. Totally satisfied.”</p>
+            <figcaption><strong>Guruprasad Dasappa</strong><span>Weddings &amp; Private Events</span></figcaption>
+          </figure>
+          <figure class="h3t__card">
+            <svg class="h3t__q" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2H5v2h1a4 4 0 004-4V7zm10 0h-4a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2h-1v2h1a4 4 0 004-4V7z"/></svg>
+            <p>“Positive vibes from our very first meeting. Creative minds and tireless effort in shaping everything exactly how we envisioned.”</p>
+            <figcaption><strong>Vikas</strong><span>Dream Wedding Execution</span></figcaption>
+          </figure>
+          <figure class="h3t__card">
+            <svg class="h3t__q" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2H5v2h1a4 4 0 004-4V7zm10 0h-4a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2h-1v2h1a4 4 0 004-4V7z"/></svg>
+            <p>“Venue selection, photo/video team, guest welcome, hotel room coordination — everything went smoothly as per plan.”</p>
+            <figcaption><strong>Santosh Kumar Panigrahi</strong><span>Hospitality &amp; Production</span></figcaption>
+          </figure>
+          <figure class="h3t__card">
+            <svg class="h3t__q" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2H5v2h1a4 4 0 004-4V7zm10 0h-4a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2h-1v2h1a4 4 0 004-4V7z"/></svg>
+            <p>“We had only 5 days to arrange everything after rescheduling, and Suman &amp; Team MIG delivered a magical, stress-free celebration.”</p>
+            <figcaption><strong>Tanuja Kumari P</strong><span>Urgent Wedding Turnaround</span></figcaption>
+          </figure>
+          <!-- Duplicate for smooth infinite loop -->
+          <figure class="h3t__card" aria-hidden="true">
+            <svg class="h3t__q" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2H5v2h1a4 4 0 004-4V7zm10 0h-4a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2h-1v2h1a4 4 0 004-4V7z"/></svg>
+            <p>“The team is dedicated and looks to perfection in every detail — from Sangeet to the wedding. The food and hospitality organised were great. Totally satisfied.”</p>
+            <figcaption><strong>Guruprasad Dasappa</strong><span>Weddings &amp; Private Events</span></figcaption>
+          </figure>
+          <figure class="h3t__card" aria-hidden="true">
+            <svg class="h3t__q" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2H5v2h1a4 4 0 004-4V7zm10 0h-4a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2h-1v2h1a4 4 0 004-4V7z"/></svg>
+            <p>“Positive vibes from our very first meeting. Creative minds and tireless effort in shaping everything exactly how we envisioned.”</p>
+            <figcaption><strong>Vikas</strong><span>Dream Wedding Execution</span></figcaption>
+          </figure>
+          <figure class="h3t__card" aria-hidden="true">
+            <svg class="h3t__q" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2H5v2h1a4 4 0 004-4V7zm10 0h-4a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2h-1v2h1a4 4 0 004-4V7z"/></svg>
+            <p>“Venue selection, photo/video team, guest welcome, hotel room coordination — everything went smoothly as per plan.”</p>
+            <figcaption><strong>Santosh Kumar Panigrahi</strong><span>Hospitality &amp; Production</span></figcaption>
+          </figure>
+          <figure class="h3t__card" aria-hidden="true">
+            <svg class="h3t__q" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2H5v2h1a4 4 0 004-4V7zm10 0h-4a2 2 0 00-2 2v4a2 2 0 002 2h2v2a2 2 0 01-2 2h-1v2h1a4 4 0 004-4V7z"/></svg>
+            <p>“We had only 5 days to arrange everything after rescheduling, and Suman &amp; Team MIG delivered a magical, stress-free celebration.”</p>
+            <figcaption><strong>Tanuja Kumari P</strong><span>Urgent Wedding Turnaround</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         9. FREQUENTLY ASKED QUESTIONS (.h3f)
+         ======================================================= -->
+    <section class="h3f" id="faq">
+      <div class="h3f__wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Questions</p>
+          <h2 class="sec-title">Frequently Asked <em>Questions</em></h2>
+        </div>
+
+        <div class="h3f__list">
+          <details open>
+            <summary>What services do you offer?</summary>
+            <p>We provide end-to-end event management services, including event planning, venue sourcing, décor, stage setup, audio-visual production, entertainment, artist management, catering coordination, logistics, branding, and on-site event execution.</p>
+          </details>
+          <details>
+            <summary>Do you provide complete event planning or only specific services?</summary>
+            <p>We offer both. You can choose complete event management or hire us for specific services such as décor, production, entertainment, venue management, or event coordination.</p>
+          </details>
+          <details>
+            <summary>Which locations do you serve?</summary>
+            <p>We are based in Bengaluru and execute events in all the major cities in India, as well as international destinations including the UAE, depending on your project requirements.</p>
+          </details>
+          <details>
+            <summary>Can you manage last-minute events?</summary>
+            <p>Depending on the scope and availability, we can execute urgent projects. Contact us as early as possible, and we'll do our best to accommodate your requirements.</p>
+          </details>
+          <details>
+            <summary>Can you work within my budget?</summary>
+            <p>Yes. We believe every event can be customised to suit your budget while maintaining quality and delivering a memorable experience.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================
+       10. DARK STAGE BACKDROP + FROSTED GLASS FOOTER
+       ======================================================= -->
+  <footer class="mig-footer" id="contact" data-h3d-tone="dark">
+    <img class="mig-footer__bg" src="assets/images/2026/06/CAM04990-scaled.jpg" alt="" aria-hidden="true" />
+
+    <div class="mig-footer__glass">
+      <div class="mig-footer__grid">
+        <div>
+          <img class="mig-footer__logo" src="assets/images/2026/06/mig1.png" alt="MIG Events and Productions" />
+          <p>
+            Creating experiences. Crafting moments. Making every detail matter. From concept to execution across Bengaluru, India &amp; UAE.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#portfolio">Our Works</a></li>
+            <li><a href="#clients">Clients</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#enquiry-form">Start Planning</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services" data-service-modal="corporate">Corporate Events</a></li>
+            <li><a href="#services" data-service-modal="weddings">Weddings &amp; Celebrations</a></li>
+            <li><a href="#services" data-service-modal="mice">MICE Solutions</a></li>
+            <li><a href="#services" data-service-modal="adfilms">Ad Films &amp; Celebrity PR</a></li>
+            <li><a href="#services" data-service-modal="liveshows">Live Shows &amp; Ticketed</a></li>
+            <li><a href="#services" data-service-modal="decor">Decor &amp; Productions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <ul>
+            <li><strong>India:</strong> <a href="tel:+916366225477">+91 63662 25477</a> / <a href="tel:+919535169323">+91 95351 69323</a></li>
+            <li><strong>UAE:</strong> <a href="tel:+971562473873">+971 5624 73873</a></li>
+            <li><strong>Email:</strong> <a href="mailto:info@migeventsandproductions.com">info@migeventsandproductions.com</a></li>
+            <li><strong>Address:</strong> 56, 3rd Main Road Marenahalli, JP Nagar Phase 2, Bengaluru, 560078 Karnataka, India</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mig-footer__bottom">
+      <span>&copy; 2026 MIG Events and Productions. All Rights Reserved.</span>
+      <span>Make It Great &bull; Bengaluru &amp; UAE</span>
+    </div>
+  </footer>
+
+  <!-- =======================================================
+       RIGHT-EDGE QUICK ACTIONS DOCK & LEFT FLOATING ACTIONS
+       ======================================================= -->
+  <aside class="quick-dock" aria-label="Quick Actions">
+    <a class="qd-enquire" href="#enquiry-form"><i class="fa-solid fa-file-signature"></i><span>Enquire</span></a>
+    <a class="qd-call" href="tel:+916366225477"><i class="fa-solid fa-phone"></i><span>Call</span></a>
+    <a class="qd-wa" href="https://wa.me/916366225477?text=Hi%2C%20I%20have%20an%20event%20enquiry." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+    <a class="qd-mail" href="mailto:info@migeventsandproductions.com"><i class="fa-solid fa-envelope"></i><span>Email</span></a>
+    <a class="qd-loc" href="#contact"><i class="fa-solid fa-location-dot"></i><span>Location</span></a>
+  </aside>
+
+  <div class="floating-left">
+    <button type="button" id="mig-top-btn" class="float-top" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    <a class="float-wa" href="https://wa.me/916366225477?text=Hi%2C%20I%20have%20an%20event%20enquiry." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <!-- =======================================================
+       SERVICE DETAIL MODAL & VIDEO REEL MODAL
+       ======================================================= -->
+  <div id="mig-service-modal" class="mig-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="mig-modal__dialog">
+      <button type="button" class="mig-modal__close" aria-label="Close">&times;</button>
+      <img class="mig-smodal__img" src="assets/images/2026/06/Corporate-Hero.webp" alt="MIG Event Vertical" />
+      <div class="mig-smodal__body">
+        <p class="mig-smodal__eyebrow"></p>
+        <h3 class="mig-smodal__title"></h3>
+        <p class="mig-smodal__desc"></p>
+        <ul class="mig-smodal__list"></ul>
+        <button type="button" class="btn-pill" data-smodal-cta>Plan This Event With MIG <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mig-video-modal" class="mig-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="mig-modal__dialog mig-modal__dialog--video">
+      <button type="button" class="mig-modal__close" aria-label="Close video">&times;</button>
+      <div id="mig-video-frame" class="mig-video-frame"></div>
+    </div>
+  </div>
+
+  <script src="js/motion.min.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/hero3d.js"></script>
+  <script src="js/bg3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
