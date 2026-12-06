@@ -682,7 +682,7 @@
   }
 
   /* ---------------------------------------------------------
-     9. SYNCED HERO CAROUSEL & BENTO MOSAIC SPOTLIGHT
+     9. SYNCED HERO CAROUSEL & EDITORIAL CELEBRITY STAGE
      --------------------------------------------------------- */
   var heroSection = document.getElementById("home");
   var heroSlides = document.querySelectorAll("#heroSlides .h3d__slide");
@@ -691,38 +691,40 @@
   var heroNextBtn = document.getElementById("heroNext");
   var heroCaption = document.getElementById("heroSlideCaption");
 
-  var bentoGrid = document.getElementById("bentoGrid");
-  var bentoTiles = document.querySelectorAll("#bentoGrid .mig-tile");
-  var bentoSyncLabel = document.getElementById("bentoSyncLabel");
-  var bentoToggle = document.getElementById("bentoToggle");
-  var bentoPrev = document.getElementById("bentoPrev");
-  var bentoNext = document.getElementById("bentoNext");
+  var celebStage = document.getElementById("celebStage");
+  var stageSlides = document.querySelectorAll("#celebStage .mig-stage__slide");
+  var stageTabs = document.querySelectorAll("#celebStage .mig-stage__tab");
+  var stageCaptionTitle = document.getElementById("stageCaptionTitle");
+  var stageCaptionSub = document.getElementById("stageCaptionSub");
+  var stagePrevBtn = document.getElementById("stagePrev");
+  var stageNextBtn = document.getElementById("stageNext");
+  var stageToggleBtn = document.getElementById("stageToggle");
 
-  if (bentoTiles.length && "IntersectionObserver" in window) {
-    var centerTile = document.querySelector(".mig-tile--sehwag");
-    bentoTiles.forEach(function (tile, idx) {
-      tile.classList.add("mig-reveal-ready");
-      var distDelay = tile === centerTile ? 0 : (tile.hasAttribute("data-sync") ? 90 : 170 + ((idx % 4) * 35));
-      tile.style.transitionDelay = distDelay + "ms";
+  var edCards = document.querySelectorAll(".mig-edcard");
+  if (edCards.length && "IntersectionObserver" in window) {
+    edCards.forEach(function (card, idx) {
+      card.classList.add("mig-reveal-ready");
+      card.style.transitionDelay = ((idx % 3) * 85) + "ms";
     });
-    var bentoObs = new IntersectionObserver(function (entries) {
+    var edObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          bentoTiles.forEach(function (tile) { tile.classList.add("is-in"); });
-          bentoObs.unobserve(entry.target);
+          entry.target.classList.add("is-in");
+          edObs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1 });
-    if (bentoGrid) bentoObs.observe(bentoGrid);
+    }, { threshold: 0.14 });
+    edCards.forEach(function (card) { edObs.observe(card); });
   }
 
   if (heroSlides.length > 1) {
-    var activeSyncIdx = 0;
-    var syncAutoTimer = null;
-    var syncPausedByUser = false;
+    var activeHeroIdx = 0;
+    var activeStageIdx = 0;
+    var syncTimer = null;
+    var syncPaused = false;
     var touchStartX = null;
 
-    var applySyncState = function (idx) {
+    var setHeroSlide = function (idx) {
       var nextIdx = (idx + heroSlides.length) % heroSlides.length;
       heroSlides.forEach(function (slide, i) {
         slide.classList.toggle("is-active", i === nextIdx);
@@ -732,215 +734,104 @@
         dot.classList.toggle("is-active", on);
         dot.setAttribute("aria-selected", on ? "true" : "false");
       });
-      var caption = heroSlides[nextIdx].getAttribute("data-caption") || "";
-      if (heroCaption) heroCaption.textContent = caption;
+      if (heroCaption) heroCaption.textContent = heroSlides[nextIdx].getAttribute("data-caption") || "";
+      activeHeroIdx = nextIdx;
+    };
 
-      bentoTiles.forEach(function (tile) {
-        var match = tile.getAttribute("data-sync") === String(nextIdx);
-        tile.classList.toggle("is-spotlight", match);
-        if (match && bentoSyncLabel) {
-          bentoSyncLabel.textContent = tile.getAttribute("data-title") || caption;
+    var setStageSlide = function (idx) {
+      if (!stageSlides.length) return;
+      var nextIdx = (idx + stageSlides.length) % stageSlides.length;
+      stageSlides.forEach(function (slide, i) {
+        slide.classList.toggle("is-active", i === nextIdx);
+      });
+      stageTabs.forEach(function (tab, i) {
+        var on = i === nextIdx;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        // Retrigger smooth progress animation on tab selection
+        var bar = tab.querySelector(".mig-stage__tab-bar");
+        if (bar && on) {
+          bar.style.animation = "none";
+          void bar.offsetWidth;
+          bar.style.animation = "";
         }
       });
-
-      activeSyncIdx = nextIdx;
+      if (stageCaptionTitle) stageCaptionTitle.textContent = stageSlides[nextIdx].getAttribute("data-title") || "";
+      if (stageCaptionSub) stageCaptionSub.textContent = stageSlides[nextIdx].getAttribute("data-sub") || "";
+      activeStageIdx = nextIdx;
     };
 
-    var stopMasterSync = function () {
-      if (syncAutoTimer) {
-        clearInterval(syncAutoTimer);
-        syncAutoTimer = null;
+    var stopSyncClock = function () {
+      if (syncTimer) {
+        clearInterval(syncTimer);
+        syncTimer = null;
       }
+      if (celebStage) celebStage.classList.add("is-paused");
     };
 
-    var startMasterSync = function () {
-      stopMasterSync();
-      if (syncPausedByUser) return;
-      syncAutoTimer = setInterval(function () {
-        applySyncState(activeSyncIdx + 1);
+    var startSyncClock = function () {
+      stopSyncClock();
+      if (syncPaused) return;
+      if (celebStage) celebStage.classList.remove("is-paused");
+      syncTimer = setInterval(function () {
+        setHeroSlide(activeHeroIdx + 1);
+        setStageSlide(activeStageIdx + 1);
       }, 4500);
     };
 
-    var stepSync = function (delta) {
-      applySyncState(activeSyncIdx + delta);
-      startMasterSync();
-    };
+    if (heroPrevBtn) heroPrevBtn.addEventListener("click", function () { setHeroSlide(activeHeroIdx - 1); startSyncClock(); });
+    if (heroNextBtn) heroNextBtn.addEventListener("click", function () { setHeroSlide(activeHeroIdx + 1); startSyncClock(); });
+    heroDots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        var t = parseInt(dot.getAttribute("data-slide"), 10);
+        if (!isNaN(t)) { setHeroSlide(t); startSyncClock(); }
+      });
+    });
 
-    if (heroPrevBtn) heroPrevBtn.addEventListener("click", function () { stepSync(-1); });
-    if (heroNextBtn) heroNextBtn.addEventListener("click", function () { stepSync(1); });
-    if (bentoPrev) bentoPrev.addEventListener("click", function () { stepSync(-1); });
-    if (bentoNext) bentoNext.addEventListener("click", function () { stepSync(1); });
+    if (stagePrevBtn) stagePrevBtn.addEventListener("click", function () { setStageSlide(activeStageIdx - 1); startSyncClock(); });
+    if (stageNextBtn) stageNextBtn.addEventListener("click", function () { setStageSlide(activeStageIdx + 1); startSyncClock(); });
+    stageTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var t = parseInt(tab.getAttribute("data-stage"), 10);
+        if (!isNaN(t)) { setStageSlide(t); startSyncClock(); }
+      });
+    });
 
-    if (bentoToggle) {
-      bentoToggle.addEventListener("click", function () {
-        syncPausedByUser = !syncPausedByUser;
-        bentoToggle.setAttribute("aria-pressed", syncPausedByUser ? "true" : "false");
-        bentoToggle.setAttribute("aria-label", syncPausedByUser ? "Resume showcase sync" : "Pause showcase sync");
-        bentoToggle.innerHTML = syncPausedByUser
-          ? '<i class="fa-solid fa-play"></i>'
-          : '<i class="fa-solid fa-pause"></i>';
-        if (syncPausedByUser) stopMasterSync();
-        else startMasterSync();
+    if (stageToggleBtn) {
+      stageToggleBtn.addEventListener("click", function () {
+        syncPaused = !syncPaused;
+        stageToggleBtn.setAttribute("aria-pressed", syncPaused ? "true" : "false");
+        stageToggleBtn.setAttribute("aria-label", syncPaused ? "Resume celebrity spotlight" : "Pause celebrity spotlight");
+        stageToggleBtn.innerHTML = syncPaused ? '<i class="fa-solid fa-play"></i>' : '<i class="fa-solid fa-pause"></i>';
+        if (syncPaused) stopSyncClock();
+        else startSyncClock();
       });
     }
 
-    bentoTiles.forEach(function (tile) {
-      tile.addEventListener("click", function () {
-        var s = parseInt(tile.getAttribute("data-sync"), 10);
-        if (!isNaN(s)) {
-          applySyncState(s);
-          startMasterSync();
-        }
-      });
-    });
-
-    heroDots.forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        var target = parseInt(dot.getAttribute("data-slide"), 10);
-        if (!isNaN(target)) {
-          applySyncState(target);
-          startMasterSync();
-        }
-      });
-    });
-
     if (heroSection) {
-      heroSection.addEventListener("mouseenter", stopMasterSync);
-      heroSection.addEventListener("mouseleave", startMasterSync);
+      heroSection.addEventListener("mouseenter", stopSyncClock);
+      heroSection.addEventListener("mouseleave", startSyncClock);
       heroSection.addEventListener("touchstart", function (e) {
-        if (e.touches && e.touches.length === 1) {
-          touchStartX = e.touches[0].clientX;
-        }
+        if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
       }, { passive: true });
       heroSection.addEventListener("touchend", function (e) {
         if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
         var dx = e.changedTouches[0].clientX - touchStartX;
         touchStartX = null;
         if (Math.abs(dx) > 45) {
-          stepSync(dx < 0 ? 1 : -1);
+          setHeroSlide(activeHeroIdx + (dx < 0 ? 1 : -1));
+          startSyncClock();
         }
       }, { passive: true });
     }
 
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stopMasterSync();
-      else startMasterSync();
+      if (document.hidden) stopSyncClock();
+      else startSyncClock();
     });
 
-    applySyncState(0);
-    startMasterSync();
-  }
-
-  /* ---------------------------------------------------------
-     10. AUTO & MANUAL SCROLLING UNIFORM PRODUCTION FILMSTRIP
-     --------------------------------------------------------- */
-  var railViewport = document.getElementById("galleryRailViewport");
-  var railTrack = document.getElementById("galleryRailTrack");
-  var railPrev = document.getElementById("railPrev");
-  var railNext = document.getElementById("railNext");
-  var railToggle = document.getElementById("railToggle");
-
-  if (railViewport && railTrack) {
-    var firstGroup = railTrack.querySelector(".mig-rail__group");
-    if (firstGroup) {
-      var cloneGroup = firstGroup.cloneNode(true);
-      cloneGroup.setAttribute("aria-hidden", "true");
-      railTrack.appendChild(cloneGroup);
-    }
-
-    var userPaused = false;
-    var interactionPausedUntil = 0;
-    var isHovering = false;
-    var isDragging = false;
-    var dragStartX = 0;
-    var dragStartScroll = 0;
-    var lastFrameTs = null;
-    var railSpeedPxPerSec = 42;
-
-    var pauseBriefly = function (ms) {
-      interactionPausedUntil = performance.now() + (ms || 1800);
-    };
-
-    var wrapRailScroll = function () {
-      var loopWidth = railTrack.scrollWidth / 2;
-      if (!loopWidth || loopWidth < 50) return;
-      if (railViewport.scrollLeft >= loopWidth) {
-        railViewport.scrollLeft -= loopWidth;
-      } else if (railViewport.scrollLeft <= 0 && loopWidth > 0) {
-        railViewport.scrollLeft += loopWidth;
-      }
-    };
-
-    var stepRail = function (ts) {
-      if (lastFrameTs === null) lastFrameTs = ts;
-      var dt = Math.min(50, ts - lastFrameTs);
-      lastFrameTs = ts;
-
-      if (!userPaused && !isHovering && !isDragging && !document.hidden && ts > interactionPausedUntil) {
-        railViewport.scrollLeft += (railSpeedPxPerSec * dt) / 1000;
-        wrapRailScroll();
-      }
-      requestAnimationFrame(stepRail);
-    };
-    requestAnimationFrame(stepRail);
-
-    railViewport.addEventListener("mouseenter", function () { isHovering = true; });
-    railViewport.addEventListener("mouseleave", function () { isHovering = false; });
-
-    railViewport.addEventListener("pointerdown", function (e) {
-      if (e.button !== 0 && e.pointerType === "mouse") return;
-      isDragging = true;
-      dragStartX = e.clientX;
-      dragStartScroll = railViewport.scrollLeft;
-      railViewport.classList.add("is-dragging");
-      pauseBriefly(2000);
-    });
-
-    window.addEventListener("pointermove", function (e) {
-      if (!isDragging) return;
-      var dx = e.clientX - dragStartX;
-      railViewport.scrollLeft = dragStartScroll - dx;
-      wrapRailScroll();
-    });
-
-    window.addEventListener("pointerup", function () {
-      if (!isDragging) return;
-      isDragging = false;
-      railViewport.classList.remove("is-dragging");
-      pauseBriefly(1600);
-    });
-
-    railViewport.addEventListener("touchstart", function () { pauseBriefly(2400); }, { passive: true });
-    railViewport.addEventListener("touchend", function () { pauseBriefly(1800); }, { passive: true });
-    railViewport.addEventListener("wheel", function (e) {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
-        pauseBriefly(1800);
-        setTimeout(wrapRailScroll, 20);
-      }
-    }, { passive: true });
-
-    var scrollRailBy = function (delta) {
-      pauseBriefly(2200);
-      var loopWidth = railTrack.scrollWidth / 2;
-      if (delta < 0 && railViewport.scrollLeft + delta < 0 && loopWidth > 0) {
-        railViewport.scrollLeft += loopWidth;
-      }
-      railViewport.scrollBy({ left: delta, behavior: "smooth" });
-      setTimeout(wrapRailScroll, 480);
-    };
-
-    if (railPrev) railPrev.addEventListener("click", function () { scrollRailBy(-360); });
-    if (railNext) railNext.addEventListener("click", function () { scrollRailBy(360); });
-
-    if (railToggle) {
-      railToggle.addEventListener("click", function () {
-        userPaused = !userPaused;
-        railToggle.setAttribute("aria-pressed", userPaused ? "true" : "false");
-        railToggle.setAttribute("aria-label", userPaused ? "Resume auto scroll" : "Pause auto scroll");
-        railToggle.innerHTML = userPaused
-          ? '<i class="fa-solid fa-play"></i>'
-          : '<i class="fa-solid fa-pause"></i>';
-      });
-    }
+    setHeroSlide(0);
+    setStageSlide(0);
+    startSyncClock();
   }
 })();

@@ -195,7 +195,7 @@
     });
   }, idleStart);
 
-  scroll(animate(".h3d__copy", { y: [0, -70 * scale], opacity: [1, 0] }, { ease: "linear" }), {
+  scroll(animate(".h3d__copy", { opacity: [1, 0] }, { ease: "linear" }), {
     target: hero,
     offset: ["start start", "center start"]
   });

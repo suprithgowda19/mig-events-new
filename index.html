@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="css/style.css?v=20261206g" />
+  <link rel="stylesheet" href="css/style.css?v=20261206j" />
 </head>
 <body class="home">
 
@@ -84,20 +84,20 @@
           <figure class="h3d__slide is-active" data-caption="Live Concerts &amp; Arena Productions">
             <img fetchpriority="high" src="assets/images/2026/06/Hero-Music.jpg" alt="MIG Events and Productions Live Concert Stage" />
           </figure>
-          <figure class="h3d__slide is-portrait" data-caption="Virender Sehwag, Michael Vaughan &amp; Chaminda Vaas">
-            <img src="assets/images/2026/06/032A7845-scaled.jpg" alt="Virender Sehwag, Michael Vaughan and Chaminda Vaas on MIG Events stage" />
-          </figure>
-          <figure class="h3d__slide is-portrait" data-caption="Yuzvendra Chahal · Celebrity Cricket &amp; Sports IP">
-            <img src="assets/images/2026/07/DSC04829-scaled.jpg" alt="Yuzvendra Chahal at MIG Events panel" />
-          </figure>
-          <figure class="h3d__slide is-portrait" data-caption="Sanjay Dutt &amp; Krithi Shetty · Red Carpet Launch">
-            <img src="assets/images/2026/07/DSC08613-scaled.jpg" alt="Sanjay Dutt and Krithi Shetty at MIG VIP launch" />
-          </figure>
           <figure class="h3d__slide" data-caption="Mega LED Walls, Truss &amp; Stage Production">
             <img src="assets/images/2026/07/DSC03549-scaled.jpg" alt="Mega LED wall and truss stage production by MIG Events" />
           </figure>
+          <figure class="h3d__slide" data-caption="Arena Rig, Audio &amp; Concert Production">
+            <img src="assets/images/2026/06/CAM04990-scaled.jpg" alt="Concert lighting rig and crowd at MIG Events" />
+          </figure>
           <figure class="h3d__slide" data-caption="Luxury Weddings &amp; Bespoke Floral Decor">
             <img src="assets/images/2026/06/DSC06824-scaled.jpg" alt="Luxury floral wedding decor by MIG Events" />
+          </figure>
+          <figure class="h3d__slide" data-caption="Experiential Stage &amp; Beam Lighting Design">
+            <img src="assets/images/2026/07/CAM04869-scaled.jpg" alt="Stage beam lighting production by MIG Events" />
+          </figure>
+          <figure class="h3d__slide" data-caption="Crystal Chandelier &amp; Gala Architecture">
+            <img src="assets/images/2026/08/KGP07365-scaled.jpg" alt="Crystal chandelier wedding walkway by MIG Events" />
           </figure>
         </div>
         <div class="h3d__overlay"></div>
@@ -145,7 +145,7 @@
     </section>
 
     <!-- =======================================================
-         1. CELEBRITY & CRICKET LEGENDS HIGHLIGHT GALLERY
+         1. CELEBRITY SPOTLIGHT DECK + EDITORIAL GALLERY
          ======================================================= -->
     <section class="sec sec--white mig-celeb" id="highlights" aria-label="Celebrity &amp; Star Highlights">
       <div class="wrap">
@@ -154,150 +154,118 @@
           <h2 class="sec-title">Headliners on the <em>MIG Stage</em></h2>
         </div>
 
-        <div class="mig-bento-bar" aria-label="Gallery Sync Controls">
-          <div class="mig-bento-bar__info">
-            <span class="mig-bento-bar__badge"><i class="mig-bento-bar__dot" aria-hidden="true"></i> Synced Showcase</span>
-            <span class="mig-bento-bar__now" id="bentoSyncLabel">Live Concerts &amp; Arena Productions</span>
-          </div>
-          <div class="mig-rail__actions">
-            <button type="button" class="mig-rail__btn" id="bentoToggle" aria-pressed="false" aria-label="Pause showcase sync">
-              <i class="fa-solid fa-pause"></i>
-            </button>
-            <button type="button" class="mig-rail__btn" id="bentoPrev" aria-label="Previous spotlight tile">
-              <i class="fa-solid fa-chevron-left"></i>
-            </button>
-            <button type="button" class="mig-rail__btn" id="bentoNext" aria-label="Next spotlight tile">
-              <i class="fa-solid fa-chevron-right"></i>
-            </button>
-          </div>
-        </div>
-
-        <div class="mig-bento-frame">
-          <div class="mig-bento" id="bentoGrid">
-            <!-- Row 1: Two Massive Highlighted Celebrity Headliner Cards (7 + 5 = 12 cols) -->
-            <figure class="mig-tile mig-tile--sehwag mig-tile--featured" data-sync="1" data-title="Virender Sehwag, Michael Vaughan &amp; Chaminda Vaas">
-              <img src="assets/images/2026/06/032A7845-scaled.jpg" alt="Virender Sehwag, Michael Vaughan &amp; Chaminda Vaas at MIG Sports Event" />
-              <span class="mig-tile__tag"><i class="mig-tile__tag-dot" aria-hidden="true"></i> Cricket Legends</span>
-              <figcaption><strong>Virender Sehwag, Michael Vaughan &amp; Chaminda Vaas</strong><span>Cricket Legends Forum</span></figcaption>
-            </figure>
-
-            <figure class="mig-tile mig-tile--chahal mig-tile--featured" data-sync="2" data-title="Yuzvendra Chahal · Brand Launch &amp; Press">
-              <img src="assets/images/2026/07/DSC04829-scaled.jpg" alt="Yuzvendra Chahal on stage at MIG Brand Launch" />
-              <span class="mig-tile__tag"><i class="mig-tile__tag-dot" aria-hidden="true"></i> Star Headliner</span>
-              <figcaption><strong>Yuzvendra Chahal</strong><span>Brand Launch &amp; Press Panel</span></figcaption>
-            </figure>
-
-            <!-- Row 2: 4 + 4 + 2 + 2 = 12 cols -->
-            <figure class="mig-tile mig-tile--span4" data-sync="3" data-title="Sanjay Dutt &amp; Krithi Shetty · Stratosphere VIP">
-              <img src="assets/images/2026/07/DSC08613-scaled.jpg" alt="Sanjay Dutt and Krithi Shetty at Stratosphere Red Carpet" />
-              <figcaption><strong>Sanjay Dutt &amp; Krithi Shetty</strong><span>Stratosphere VIP Launch</span></figcaption>
-            </figure>
-
-            <figure class="mig-tile mig-tile--span4" data-title="Yuzvendra Chahal · Kalpaa Cricket League">
-              <img src="assets/images/2026/08/DSC08001-scaled.jpg" alt="Yuzvendra Chahal at Annual Sports Meet stage" />
-              <figcaption><strong>Yuzvendra Chahal · Kalpaa</strong><span>Annual Cricket League</span></figcaption>
-            </figure>
-
-            <figure class="mig-tile mig-tile--span2" data-title="Kris Srikkanth &amp; Leaders">
-              <img src="assets/images/2026/07/032A9893-scaled.jpg" alt="Kris Srikkanth and Mentors Academy Leadership Panel" />
-              <figcaption><strong>Kris Srikkanth</strong><span>GEMS Summit</span></figcaption>
-            </figure>
-
-            <figure class="mig-tile mig-tile--span2" data-title="Film &amp; Press Campaigns">
-              <img src="assets/images/2026/07/WhatsApp-Image-2026-07-26-at-10.28.48-PM.jpeg" alt="Celebrity Actress Press Conference &amp; Media PR" />
-              <figcaption><strong>Celebrity PR</strong><span>Media Campaigns</span></figcaption>
-            </figure>
-
-            <!-- Row 3: Six 2-col tiles (6 x 2 = 12 cols) -->
-            <figure class="mig-tile mig-tile--span2" data-sync="5" data-title="Luxury Royal Floral Wedding Decor">
-              <img src="assets/images/2026/06/DSC06824-scaled.jpg" alt="Wedding Decor &amp; Pavilion" />
-              <figcaption><strong>Wedding Decor</strong></figcaption>
-            </figure>
-
-            <figure class="mig-tile mig-tile--span2" data-sync="4" data-title="LED Stage &amp; Truss Lighting">
-              <img src="assets/images/2026/07/CAM04869-scaled.jpg" alt="LED Stage &amp; Truss Lighting" />
-              <figcaption><strong>Stage &amp; Truss</strong></figcaption>
-            </figure>
-
-            <figure class="mig-tile mig-tile--span2" data-sync="0" data-title="Live Concerts &amp; Arena Productions">
-              <img src="assets/images/2026/06/CAM04990-scaled.jpg" alt="Concert Stage Lighting &amp; DJ Setup" />
-              <figcaption><strong>Arena Live</strong></figcaption>
-            </figure>
-
-            <figure class="mig-tile mig-tile--span2" data-title="Glasshouse Gala Decor">
-              <img src="assets/images/2026/07/DSC06768-scaled.jpg" alt="Glasshouse Floral Pavilion" />
-              <figcaption><strong>Glasshouse Gala</strong></figcaption>
-            </figure>
-
-            <figure class="mig-tile mig-tile--span2" data-title="Temple Mandap Architecture">
-              <img src="assets/images/2026/07/SDR04401-scaled.jpg" alt="Traditional Temple Mandap Setup" />
-              <figcaption><strong>Temple Mandap</strong></figcaption>
-            </figure>
-
-            <figure class="mig-tile mig-tile--span2" data-title="Corporate Team Offsites">
-              <img src="assets/images/2026/07/CAM04251-scaled.jpg" alt="Corporate Team Offsites" />
-              <figcaption><strong>Corporate Offsites</strong></figcaption>
-            </figure>
-
-            <!-- Row 4: Five remaining showcase tiles cleanly balanced (4 + 2 + 2 + 2 + 2 = 12 cols) -->
-            <figure class="mig-tile mig-tile--span4" data-title="Mega LED Wall &amp; Exhibition Productions">
-              <img src="assets/images/2026/07/DSC03549-scaled.jpg" alt="Mega LED Wall and Stage Rig" />
-              <figcaption><strong>Mega LED Stage Wall</strong><span>Concert &amp; Corporate Production</span></figcaption>
-            </figure>
-            <figure class="mig-tile mig-tile--span2" data-title="Sparkler Wedding Entries">
-              <img src="assets/images/2026/07/DSC03924-scaled.jpg" alt="Evening Wedding Sparkler Entry" />
-              <figcaption><strong>Sparkler Entry</strong></figcaption>
-            </figure>
-            <figure class="mig-tile mig-tile--span2" data-title="Crystal Chandelier Aisles">
-              <img src="assets/images/2026/08/KGP07365-scaled.jpg" alt="Crystal Chandelier Walkway" />
-              <figcaption><strong>Chandelier Aisle</strong></figcaption>
-            </figure>
-            <figure class="mig-tile mig-tile--span2" data-title="Illuminated Floral Walkways">
-              <img src="assets/images/2026/07/SDR03574-scaled.jpg" alt="Illuminated Floral Entrance Arches" />
-              <figcaption><strong>Floral Walkways</strong></figcaption>
-            </figure>
-            <figure class="mig-tile mig-tile--span2" data-title="Bespoke Banquet Styling">
-              <img src="assets/images/2026/06/Hero-1.2.webp" alt="Banquet Table &amp; Floral Centerpieces" />
-              <figcaption><strong>Banquet Styling</strong></figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="mig-rail mig-rail--compact" id="galleryRailSection" aria-label="Auto and Manual Production Filmstrip">
-          <div class="mig-rail__head">
-            <div class="mig-rail__meta">
-              <span class="mig-rail__tag"><i class="fa-solid fa-film" aria-hidden="true"></i> Production Reel</span>
-              <span class="mig-rail__hint">Synced glide &middot; Drag, scroll, or use arrows</span>
+        <div class="mig-stage" id="celebStage">
+          <div class="mig-stage__main">
+            <div class="mig-stage__viewport">
+              <figure class="mig-stage__slide is-active" data-title="Virender Sehwag, Michael Vaughan &amp; Chaminda Vaas" data-sub="Cricket Legends Forum · Bengaluru">
+                <img src="assets/images/2026/06/032A7845-scaled.jpg" alt="Virender Sehwag, Michael Vaughan &amp; Chaminda Vaas at MIG Sports Event" />
+              </figure>
+              <figure class="mig-stage__slide" data-title="Yuzvendra Chahal" data-sub="Brand Launch &amp; Press Panel">
+                <img src="assets/images/2026/07/DSC04829-scaled.jpg" alt="Yuzvendra Chahal on stage at MIG Brand Launch" />
+              </figure>
+              <figure class="mig-stage__slide" data-title="Sanjay Dutt &amp; Krithi Shetty" data-sub="Stratosphere VIP Red Carpet Launch">
+                <img src="assets/images/2026/07/DSC08613-scaled.jpg" alt="Sanjay Dutt and Krithi Shetty at Stratosphere Red Carpet" />
+              </figure>
+              <figure class="mig-stage__slide" data-title="Yuzvendra Chahal · Kalpaa" data-sub="Annual Celebrity Cricket League">
+                <img src="assets/images/2026/08/DSC08001-scaled.jpg" alt="Yuzvendra Chahal at Annual Sports Meet stage" />
+              </figure>
+              <figure class="mig-stage__slide" data-title="Kris Srikkanth &amp; Leaders" data-sub="GEMS &amp; Mentors Leadership Summit">
+                <img src="assets/images/2026/07/032A9893-scaled.jpg" alt="Kris Srikkanth and Mentors Academy Leadership Panel" />
+              </figure>
             </div>
-            <div class="mig-rail__actions">
-              <button type="button" class="mig-rail__btn" id="railToggle" aria-pressed="false" aria-label="Pause auto scroll">
-                <i class="fa-solid fa-pause"></i>
-              </button>
-              <button type="button" class="mig-rail__btn" id="railPrev" aria-label="Scroll gallery left">
-                <i class="fa-solid fa-arrow-left"></i>
-              </button>
-              <button type="button" class="mig-rail__btn" id="railNext" aria-label="Scroll gallery right">
-                <i class="fa-solid fa-arrow-right"></i>
-              </button>
-            </div>
-          </div>
 
-          <div class="mig-rail__viewport" id="galleryRailViewport" tabindex="0">
-            <div class="mig-rail__track" id="galleryRailTrack">
-              <div class="mig-rail__group">
-                <figure class="mig-card"><img src="assets/images/2026/06/032A7845-scaled.jpg" alt="Cricket Legends Forum" /><figcaption><span>Legends</span><strong>Sehwag, Vaughan &amp; Vaas</strong></figcaption></figure>
-                <figure class="mig-card"><img src="assets/images/2026/07/DSC04829-scaled.jpg" alt="Yuzvendra Chahal Panel" /><figcaption><span>Headliner</span><strong>Yuzvendra Chahal</strong></figcaption></figure>
-                <figure class="mig-card"><img src="assets/images/2026/07/DSC08613-scaled.jpg" alt="Sanjay Dutt and Krithi Shetty" /><figcaption><span>Red Carpet</span><strong>Sanjay Dutt &amp; Krithi Shetty</strong></figcaption></figure>
-                <figure class="mig-card"><img src="assets/images/2026/08/DSC08001-scaled.jpg" alt="Yuzvendra Chahal Sports Meet" /><figcaption><span>Sports IP</span><strong>Yuzvendra Chahal · Kalpaa</strong></figcaption></figure>
-                <figure class="mig-card"><img src="assets/images/2026/07/DSC03549-scaled.jpg" alt="Mega LED Stage Wall" /><figcaption><span>Stagecraft</span><strong>Mega LED Stage Wall</strong></figcaption></figure>
-                <figure class="mig-card"><img src="assets/images/2026/06/DSC06824-scaled.jpg" alt="Royal Floral Pavilion" /><figcaption><span>Weddings</span><strong>Royal Floral Pavilion</strong></figcaption></figure>
-                <figure class="mig-card"><img src="assets/images/2026/07/CAM04869-scaled.jpg" alt="Truss Lighting Show" /><figcaption><span>Live Shows</span><strong>Truss &amp; Beam Show</strong></figcaption></figure>
-                <figure class="mig-card"><img src="assets/images/2026/07/DSC06768-scaled.jpg" alt="Glasshouse Gala Decor" /><figcaption><span>Hospitality</span><strong>Glasshouse Gala</strong></figcaption></figure>
-                <figure class="mig-card"><img src="assets/images/2026/07/CAM04251-scaled.jpg" alt="Corporate Team Offsites" /><figcaption><span>Corporate</span><strong>Executive Offsites</strong></figcaption></figure>
-                <figure class="mig-card"><img src="assets/images/2026/08/SDR05322-scaled.jpg" alt="Traditional Ceremony Moments" /><figcaption><span>Traditions</span><strong>Cultural Ceremonies</strong></figcaption></figure>
+            <div class="mig-stage__footer">
+              <div class="mig-stage__caption">
+                <strong id="stageCaptionTitle">Virender Sehwag, Michael Vaughan &amp; Chaminda Vaas</strong>
+                <span id="stageCaptionSub">Cricket Legends Forum &middot; Bengaluru</span>
+              </div>
+              <div class="mig-stage__controls">
+                <button type="button" class="mig-rail__btn" id="stageToggle" aria-pressed="false" aria-label="Pause celebrity spotlight">
+                  <i class="fa-solid fa-pause"></i>
+                </button>
+                <button type="button" class="mig-rail__btn" id="stagePrev" aria-label="Previous celebrity spotlight">
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" class="mig-rail__btn" id="stageNext" aria-label="Next celebrity spotlight">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
               </div>
             </div>
           </div>
+
+          <div class="mig-stage__list" role="tablist" aria-label="Select Celebrity Collaboration">
+            <button type="button" class="mig-stage__tab is-active" data-stage="0" role="tab" aria-selected="true">
+              <img src="assets/images/2026/06/032A7845-scaled.jpg" alt="" />
+              <div class="mig-stage__tab-text">
+                <strong>Sehwag, Vaughan &amp; Vaas</strong>
+                <span>Cricket Legends Forum</span>
+              </div>
+              <i class="mig-stage__tab-bar" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" class="mig-stage__tab" data-stage="1" role="tab" aria-selected="false">
+              <img src="assets/images/2026/07/DSC04829-scaled.jpg" alt="" />
+              <div class="mig-stage__tab-text">
+                <strong>Yuzvendra Chahal</strong>
+                <span>Brand Launch &amp; Press Panel</span>
+              </div>
+              <i class="mig-stage__tab-bar" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" class="mig-stage__tab" data-stage="2" role="tab" aria-selected="false">
+              <img src="assets/images/2026/07/DSC08613-scaled.jpg" alt="" />
+              <div class="mig-stage__tab-text">
+                <strong>Sanjay Dutt &amp; Krithi Shetty</strong>
+                <span>Stratosphere VIP Launch</span>
+              </div>
+              <i class="mig-stage__tab-bar" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" class="mig-stage__tab" data-stage="3" role="tab" aria-selected="false">
+              <img src="assets/images/2026/08/DSC08001-scaled.jpg" alt="" />
+              <div class="mig-stage__tab-text">
+                <strong>Yuzvendra Chahal · Kalpaa</strong>
+                <span>Annual Cricket League</span>
+              </div>
+              <i class="mig-stage__tab-bar" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" class="mig-stage__tab" data-stage="4" role="tab" aria-selected="false">
+              <img src="assets/images/2026/07/032A9893-scaled.jpg" alt="" />
+              <div class="mig-stage__tab-text">
+                <strong>Kris Srikkanth &amp; Leaders</strong>
+                <span>GEMS &amp; Mentors Summit</span>
+              </div>
+              <i class="mig-stage__tab-bar" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="mig-edgrid" aria-label="Featured Production Highlights">
+          <figure class="mig-edcard">
+            <div class="mig-edcard__media"><img src="assets/images/2026/07/DSC03549-scaled.jpg" alt="Mega LED Wall and Stage Production" /></div>
+            <figcaption><span>Stagecraft &amp; AV</span><strong>Mega LED Wall &amp; Arena Truss</strong></figcaption>
+          </figure>
+          <figure class="mig-edcard">
+            <div class="mig-edcard__media"><img src="assets/images/2026/06/DSC06824-scaled.jpg" alt="Royal Floral Wedding Pavilion" /></div>
+            <figcaption><span>Luxury Weddings</span><strong>Royal Floral Pavilion Decor</strong></figcaption>
+          </figure>
+          <figure class="mig-edcard">
+            <div class="mig-edcard__media"><img src="assets/images/2026/07/WhatsApp-Image-2026-07-26-at-10.28.48-PM.jpeg" alt="Film &amp; Press Campaigns" /></div>
+            <figcaption><span>Celebrity PR</span><strong>Film &amp; Press Campaigns</strong></figcaption>
+          </figure>
+          <figure class="mig-edcard">
+            <div class="mig-edcard__media"><img src="assets/images/2026/07/CAM04869-scaled.jpg" alt="Concert Stage &amp; Beam Lighting" /></div>
+            <figcaption><span>Live Shows</span><strong>Concert Rig &amp; Beam Lighting</strong></figcaption>
+          </figure>
+          <figure class="mig-edcard">
+            <div class="mig-edcard__media"><img src="assets/images/2026/07/DSC06768-scaled.jpg" alt="Glasshouse Floral Gala" /></div>
+            <figcaption><span>Hospitality</span><strong>Glasshouse Floral Gala</strong></figcaption>
+          </figure>
+          <figure class="mig-edcard">
+            <div class="mig-edcard__media"><img src="assets/images/2026/07/CAM04251-scaled.jpg" alt="Executive Corporate Offsites" /></div>
+            <figcaption><span>Corporate</span><strong>Executive Team Offsites</strong></figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -881,7 +849,7 @@
   </div>
 
   <script src="js/motion.min.js"></script>
-  <script src="js/hero3d.js?v=20261206g"></script>
-  <script src="js/app.js?v=20261206g"></script>
+  <script src="js/hero3d.js?v=20261206j"></script>
+  <script src="js/app.js?v=20261206j"></script>
 </body>
 </html>
