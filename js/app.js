@@ -680,4 +680,267 @@
       revealObs.observe(revealSection);
     }
   }
+
+  /* ---------------------------------------------------------
+     9. SYNCED HERO CAROUSEL & BENTO MOSAIC SPOTLIGHT
+     --------------------------------------------------------- */
+  var heroSection = document.getElementById("home");
+  var heroSlides = document.querySelectorAll("#heroSlides .h3d__slide");
+  var heroDots = document.querySelectorAll("#heroDots .h3d__dot-btn");
+  var heroPrevBtn = document.getElementById("heroPrev");
+  var heroNextBtn = document.getElementById("heroNext");
+  var heroCaption = document.getElementById("heroSlideCaption");
+
+  var bentoGrid = document.getElementById("bentoGrid");
+  var bentoTiles = document.querySelectorAll("#bentoGrid .mig-tile");
+  var bentoSyncLabel = document.getElementById("bentoSyncLabel");
+  var bentoToggle = document.getElementById("bentoToggle");
+  var bentoPrev = document.getElementById("bentoPrev");
+  var bentoNext = document.getElementById("bentoNext");
+
+  if (bentoTiles.length && "IntersectionObserver" in window) {
+    var centerTile = document.querySelector(".mig-tile--center");
+    bentoTiles.forEach(function (tile, idx) {
+      tile.classList.add("mig-reveal-ready");
+      var distDelay = tile === centerTile ? 0 : (tile.hasAttribute("data-sync") ? 90 : 170 + ((idx % 4) * 35));
+      tile.style.transitionDelay = distDelay + "ms";
+    });
+    var bentoObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          bentoTiles.forEach(function (tile) { tile.classList.add("is-in"); });
+          bentoObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    if (bentoGrid) bentoObs.observe(bentoGrid);
+  }
+
+  if (heroSlides.length > 1) {
+    var activeSyncIdx = 0;
+    var syncAutoTimer = null;
+    var syncPausedByUser = false;
+    var touchStartX = null;
+
+    var applySyncState = function (idx) {
+      var nextIdx = (idx + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach(function (slide, i) {
+        slide.classList.toggle("is-active", i === nextIdx);
+      });
+      heroDots.forEach(function (dot, i) {
+        var on = i === nextIdx;
+        dot.classList.toggle("is-active", on);
+        dot.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      var caption = heroSlides[nextIdx].getAttribute("data-caption") || "";
+      if (heroCaption) heroCaption.textContent = caption;
+
+      bentoTiles.forEach(function (tile) {
+        var match = tile.getAttribute("data-sync") === String(nextIdx);
+        tile.classList.toggle("is-spotlight", match);
+        if (match && bentoSyncLabel) {
+          bentoSyncLabel.textContent = tile.getAttribute("data-title") || caption;
+        }
+      });
+
+      activeSyncIdx = nextIdx;
+    };
+
+    var stopMasterSync = function () {
+      if (syncAutoTimer) {
+        clearInterval(syncAutoTimer);
+        syncAutoTimer = null;
+      }
+    };
+
+    var startMasterSync = function () {
+      stopMasterSync();
+      if (syncPausedByUser) return;
+      syncAutoTimer = setInterval(function () {
+        applySyncState(activeSyncIdx + 1);
+      }, 4500);
+    };
+
+    var stepSync = function (delta) {
+      applySyncState(activeSyncIdx + delta);
+      startMasterSync();
+    };
+
+    if (heroPrevBtn) heroPrevBtn.addEventListener("click", function () { stepSync(-1); });
+    if (heroNextBtn) heroNextBtn.addEventListener("click", function () { stepSync(1); });
+    if (bentoPrev) bentoPrev.addEventListener("click", function () { stepSync(-1); });
+    if (bentoNext) bentoNext.addEventListener("click", function () { stepSync(1); });
+
+    if (bentoToggle) {
+      bentoToggle.addEventListener("click", function () {
+        syncPausedByUser = !syncPausedByUser;
+        bentoToggle.setAttribute("aria-pressed", syncPausedByUser ? "true" : "false");
+        bentoToggle.setAttribute("aria-label", syncPausedByUser ? "Resume showcase sync" : "Pause showcase sync");
+        bentoToggle.innerHTML = syncPausedByUser
+          ? '<i class="fa-solid fa-play"></i>'
+          : '<i class="fa-solid fa-pause"></i>';
+        if (syncPausedByUser) stopMasterSync();
+        else startMasterSync();
+      });
+    }
+
+    bentoTiles.forEach(function (tile) {
+      tile.addEventListener("click", function () {
+        var s = parseInt(tile.getAttribute("data-sync"), 10);
+        if (!isNaN(s)) {
+          applySyncState(s);
+          startMasterSync();
+        }
+      });
+    });
+
+    heroDots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        var target = parseInt(dot.getAttribute("data-slide"), 10);
+        if (!isNaN(target)) {
+          applySyncState(target);
+          startMasterSync();
+        }
+      });
+    });
+
+    if (heroSection) {
+      heroSection.addEventListener("mouseenter", stopMasterSync);
+      heroSection.addEventListener("mouseleave", startMasterSync);
+      heroSection.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+        }
+      }, { passive: true });
+      heroSection.addEventListener("touchend", function (e) {
+        if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 45) {
+          stepSync(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stopMasterSync();
+      else startMasterSync();
+    });
+
+    applySyncState(0);
+    startMasterSync();
+  }
+
+  /* ---------------------------------------------------------
+     10. AUTO & MANUAL SCROLLING UNIFORM PRODUCTION FILMSTRIP
+     --------------------------------------------------------- */
+  var railViewport = document.getElementById("galleryRailViewport");
+  var railTrack = document.getElementById("galleryRailTrack");
+  var railPrev = document.getElementById("railPrev");
+  var railNext = document.getElementById("railNext");
+  var railToggle = document.getElementById("railToggle");
+
+  if (railViewport && railTrack) {
+    var firstGroup = railTrack.querySelector(".mig-rail__group");
+    if (firstGroup) {
+      var cloneGroup = firstGroup.cloneNode(true);
+      cloneGroup.setAttribute("aria-hidden", "true");
+      railTrack.appendChild(cloneGroup);
+    }
+
+    var userPaused = false;
+    var interactionPausedUntil = 0;
+    var isHovering = false;
+    var isDragging = false;
+    var dragStartX = 0;
+    var dragStartScroll = 0;
+    var lastFrameTs = null;
+    var railSpeedPxPerSec = 42;
+
+    var pauseBriefly = function (ms) {
+      interactionPausedUntil = performance.now() + (ms || 1800);
+    };
+
+    var wrapRailScroll = function () {
+      var loopWidth = railTrack.scrollWidth / 2;
+      if (!loopWidth || loopWidth < 50) return;
+      if (railViewport.scrollLeft >= loopWidth) {
+        railViewport.scrollLeft -= loopWidth;
+      } else if (railViewport.scrollLeft <= 0 && loopWidth > 0) {
+        railViewport.scrollLeft += loopWidth;
+      }
+    };
+
+    var stepRail = function (ts) {
+      if (lastFrameTs === null) lastFrameTs = ts;
+      var dt = Math.min(50, ts - lastFrameTs);
+      lastFrameTs = ts;
+
+      if (!userPaused && !isHovering && !isDragging && !document.hidden && ts > interactionPausedUntil) {
+        railViewport.scrollLeft += (railSpeedPxPerSec * dt) / 1000;
+        wrapRailScroll();
+      }
+      requestAnimationFrame(stepRail);
+    };
+    requestAnimationFrame(stepRail);
+
+    railViewport.addEventListener("mouseenter", function () { isHovering = true; });
+    railViewport.addEventListener("mouseleave", function () { isHovering = false; });
+
+    railViewport.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      isDragging = true;
+      dragStartX = e.clientX;
+      dragStartScroll = railViewport.scrollLeft;
+      railViewport.classList.add("is-dragging");
+      pauseBriefly(2000);
+    });
+
+    window.addEventListener("pointermove", function (e) {
+      if (!isDragging) return;
+      var dx = e.clientX - dragStartX;
+      railViewport.scrollLeft = dragStartScroll - dx;
+      wrapRailScroll();
+    });
+
+    window.addEventListener("pointerup", function () {
+      if (!isDragging) return;
+      isDragging = false;
+      railViewport.classList.remove("is-dragging");
+      pauseBriefly(1600);
+    });
+
+    railViewport.addEventListener("touchstart", function () { pauseBriefly(2400); }, { passive: true });
+    railViewport.addEventListener("touchend", function () { pauseBriefly(1800); }, { passive: true });
+    railViewport.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
+        pauseBriefly(1800);
+        setTimeout(wrapRailScroll, 20);
+      }
+    }, { passive: true });
+
+    var scrollRailBy = function (delta) {
+      pauseBriefly(2200);
+      var loopWidth = railTrack.scrollWidth / 2;
+      if (delta < 0 && railViewport.scrollLeft + delta < 0 && loopWidth > 0) {
+        railViewport.scrollLeft += loopWidth;
+      }
+      railViewport.scrollBy({ left: delta, behavior: "smooth" });
+      setTimeout(wrapRailScroll, 480);
+    };
+
+    if (railPrev) railPrev.addEventListener("click", function () { scrollRailBy(-360); });
+    if (railNext) railNext.addEventListener("click", function () { scrollRailBy(360); });
+
+    if (railToggle) {
+      railToggle.addEventListener("click", function () {
+        userPaused = !userPaused;
+        railToggle.setAttribute("aria-pressed", userPaused ? "true" : "false");
+        railToggle.setAttribute("aria-label", userPaused ? "Resume auto scroll" : "Pause auto scroll");
+        railToggle.innerHTML = userPaused
+          ? '<i class="fa-solid fa-play"></i>'
+          : '<i class="fa-solid fa-pause"></i>';
+      });
+    }
+  }
 })();

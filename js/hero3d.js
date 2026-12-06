@@ -19,66 +19,8 @@
   window.__h3dReduce = reduceMotion;
   var isMobile = window.matchMedia("(max-width: 960px)").matches || (navigator.deviceMemory && navigator.deviceMemory <= 2);
   var easeOut = [0.2, 0.7, 0.2, 1];
-  var heroProg = 0;
-  var pageProg = 0;
-  var sceneApi = null;
-
-  function syncScroll() {
-    if (sceneApi) sceneApi.setScroll(pageProg, heroProg);
-  }
-
-  async function boot3D() {
-    try {
-      var initFn = window.__migInitScene;
-      if (!initFn) {
-        var sceneUrl = new URL(hero.getAttribute("data-scene"), document.baseURI).href;
-        var mod = await import(sceneUrl);
-        initFn = mod.initScene;
-      }
-      sceneApi = await initFn({
-        canvas: qs(".h3d__scene"),
-        container: hero,
-        reduceMotion: reduceMotion,
-        isMobile: isMobile
-      });
-      if (!sceneApi) {
-        hero.classList.add("h3d-no-webgl");
-        return;
-      }
-      window.__h3dScene = sceneApi;
-      syncScroll();
-      hero.classList.add("h3d-scene-on");
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (entries) {
-          entries[0].isIntersecting ? sceneApi.resume() : sceneApi.pause();
-        }, { threshold: 0 }).observe(hero);
-      }
-    } catch (err) {
-      console.warn("3D scene failed", err);
-      hero.classList.add("h3d-no-webgl");
-    }
-  }
-
-  var booted = false;
-  function scheduleBoot() {
-    if (booted) return;
-    booted = true;
-    boot3D();
-  }
-  scheduleBoot();
-
-  function updateHeroScroll() {
-    var docEl = document.documentElement;
-    var maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
-    pageProg = Math.min(1, Math.max(0, (window.pageYOffset || 0) / maxScroll));
-    var r = hero.getBoundingClientRect();
-    heroProg = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
-    syncScroll();
-  }
-  window.addEventListener("scroll", updateHeroScroll, { passive: true });
-  window.addEventListener("resize", updateHeroScroll, { passive: true });
-  updateHeroScroll();
-  if (!reduceMotion) {
+  var cueEl = qs(".h3d__cue");
+  if (!reduceMotion && cueEl) {
     scroll(animate(".h3d__cue", { opacity: [1, 0] }, { ease: "linear" }), { target: hero, offset: ["start start", "140px start"] });
   }
 

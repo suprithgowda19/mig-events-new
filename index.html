@@ -13,12 +13,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261206f" />
 </head>
 <body class="home">
-
-  <!-- Full-Page Scroll-Reactive 3D WebGL Background -->
-  <canvas id="h3d-bg" aria-hidden="true" data-scene="./js/scene.js"></canvas>
 
   <!-- =======================================================
        HEADER & NAVIGATION
@@ -63,7 +60,6 @@
           <li><a href="#spotlight">Showreel</a></li>
           <li><a href="#clients">Clients</a></li>
           <li><a href="#testimonials">Testimonials</a></li>
-          <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact Us</a></li>
         </ul>
       </nav>
@@ -80,15 +76,32 @@
 
   <main>
     <!-- =======================================================
-         HERO SECTION (.h3d — Three.js + Motion One)
+         HERO SECTION (Motion One Typography + Full-Bleed Photo Carousel)
          ======================================================= -->
-    <section class="h3d h3d-js" id="home" data-scene="./js/scene.js" aria-labelledby="h3d-title">
+    <section class="h3d h3d-js" id="home" aria-labelledby="h3d-title">
       <div class="h3d__bg" aria-hidden="true">
-        <img fetchpriority="high" src="assets/images/2026/06/Hero-Music.jpg" alt="MIG Events and Productions Live Stage" />
+        <div class="h3d__slides" id="heroSlides">
+          <figure class="h3d__slide is-active" data-caption="Live Concerts &amp; Arena Productions">
+            <img fetchpriority="high" src="assets/images/2026/06/Hero-Music.jpg" alt="MIG Events and Productions Live Concert Stage" />
+          </figure>
+          <figure class="h3d__slide is-portrait" data-caption="Virender Sehwag, Michael Vaughan &amp; Chaminda Vaas">
+            <img src="assets/images/2026/06/032A7845-scaled.jpg" alt="Virender Sehwag, Michael Vaughan and Chaminda Vaas on MIG Events stage" />
+          </figure>
+          <figure class="h3d__slide is-portrait" data-caption="Yuzvendra Chahal · Celebrity Cricket &amp; Sports IP">
+            <img src="assets/images/2026/07/DSC04829-scaled.jpg" alt="Yuzvendra Chahal at MIG Events panel" />
+          </figure>
+          <figure class="h3d__slide is-portrait" data-caption="Sanjay Dutt &amp; Krithi Shetty · Red Carpet Launch">
+            <img src="assets/images/2026/07/DSC08613-scaled.jpg" alt="Sanjay Dutt and Krithi Shetty at MIG VIP launch" />
+          </figure>
+          <figure class="h3d__slide" data-caption="Mega LED Walls, Truss &amp; Stage Production">
+            <img src="assets/images/2026/07/DSC03549-scaled.jpg" alt="Mega LED wall and truss stage production by MIG Events" />
+          </figure>
+          <figure class="h3d__slide" data-caption="Luxury Weddings &amp; Bespoke Floral Decor">
+            <img src="assets/images/2026/06/DSC06824-scaled.jpg" alt="Luxury floral wedding decor by MIG Events" />
+          </figure>
+        </div>
         <div class="h3d__overlay"></div>
       </div>
-
-      <canvas class="h3d__scene" aria-hidden="true"></canvas>
 
       <div class="h3d__wrap">
         <div class="h3d__grid">
@@ -110,9 +123,24 @@
         </div>
       </div>
 
-      <div class="h3d__cue" aria-hidden="true">
-        <span>Scroll</span>
-        <i></i>
+      <div class="h3d__carousel-bar" id="heroCarousel" role="region" aria-label="Featured Events Carousel">
+        <span class="h3d__slide-caption" id="heroSlideCaption">Live Concerts &amp; Arena Productions</span>
+        <div class="h3d__carousel-controls">
+          <button type="button" class="h3d__nav-btn" id="heroPrev" aria-label="Previous slide">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <div class="h3d__dots" id="heroDots" role="tablist" aria-label="Slide pagination">
+            <button type="button" class="h3d__dot-btn is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+            <button type="button" class="h3d__dot-btn" data-slide="1" role="tab" aria-selected="false" aria-label="Slide 2"></button>
+            <button type="button" class="h3d__dot-btn" data-slide="2" role="tab" aria-selected="false" aria-label="Slide 3"></button>
+            <button type="button" class="h3d__dot-btn" data-slide="3" role="tab" aria-selected="false" aria-label="Slide 4"></button>
+            <button type="button" class="h3d__dot-btn" data-slide="4" role="tab" aria-selected="false" aria-label="Slide 5"></button>
+            <button type="button" class="h3d__dot-btn" data-slide="5" role="tab" aria-selected="false" aria-label="Slide 6"></button>
+          </div>
+          <button type="button" class="h3d__nav-btn" id="heroNext" aria-label="Next slide">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -126,82 +154,156 @@
           <h2 class="sec-title">Headliners on the <em>MIG Stage</em></h2>
         </div>
 
-        <div class="mig-celeb__grid">
-          <figure class="mig-celeb__card mig-celeb__card--wide">
-            <img src="assets/images/2026/06/032A7845-scaled.jpg" alt="Virender Sehwag, Michael Vaughan &amp; Chaminda Vaas at MIG Sports Event" />
-            <figcaption>
-              <strong>Virender Sehwag, Michael Vaughan &amp; Chaminda Vaas</strong>
-              <span>Cricket Legends Forum</span>
-            </figcaption>
-          </figure>
-
-          <figure class="mig-celeb__card mig-celeb__card--wide">
-            <img src="assets/images/2026/07/DSC04829-scaled.jpg" alt="Yuzvendra Chahal on stage at MIG Brand Launch" />
-            <figcaption>
-              <strong>Yuzvendra Chahal</strong>
-              <span>Brand Launch &amp; Press Panel</span>
-            </figcaption>
-          </figure>
-
-          <figure class="mig-celeb__card">
-            <img src="assets/images/2026/07/DSC08613-scaled.jpg" alt="Sanjay Dutt and Krithi Shetty at Stratosphere Red Carpet" />
-            <figcaption>
-              <strong>Sanjay Dutt &amp; Krithi Shetty</strong>
-              <span>Stratosphere VIP Launch</span>
-            </figcaption>
-          </figure>
-
-          <figure class="mig-celeb__card">
-            <img src="assets/images/2026/08/DSC08001-scaled.jpg" alt="Yuzvendra Chahal at Annual Sports Meet stage" />
-            <figcaption>
-              <strong>Yuzvendra Chahal · Kalpaa</strong>
-              <span>Annual Cricket League</span>
-            </figcaption>
-          </figure>
-
-          <figure class="mig-celeb__card">
-            <img src="assets/images/2026/07/032A9893-scaled.jpg" alt="Kris Srikkanth and Mentors Academy Leadership Panel" />
-            <figcaption>
-              <strong>Kris Srikkanth &amp; Leaders</strong>
-              <span>GEMS &amp; Mentors Summit</span>
-            </figcaption>
-          </figure>
-
-          <figure class="mig-celeb__card">
-            <img src="assets/images/2026/07/WhatsApp-Image-2026-07-26-at-10.28.48-PM.jpeg" alt="Celebrity Actress Press Conference &amp; Media PR" />
-            <figcaption>
-              <strong>Film &amp; Press Campaigns</strong>
-              <span>Celebrity Media PR</span>
-            </figcaption>
-          </figure>
+        <div class="mig-bento-bar" aria-label="Gallery Sync Controls">
+          <div class="mig-bento-bar__info">
+            <span class="mig-bento-bar__badge"><i class="mig-bento-bar__dot" aria-hidden="true"></i> Synced Showcase</span>
+            <span class="mig-bento-bar__now" id="bentoSyncLabel">Live Concerts &amp; Arena Productions</span>
+          </div>
+          <div class="mig-rail__actions">
+            <button type="button" class="mig-rail__btn" id="bentoToggle" aria-pressed="false" aria-label="Pause showcase sync">
+              <i class="fa-solid fa-pause"></i>
+            </button>
+            <button type="button" class="mig-rail__btn" id="bentoPrev" aria-label="Previous spotlight tile">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="mig-rail__btn" id="bentoNext" aria-label="Next spotlight tile">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
         </div>
-      </div>
 
-      <div class="drs-strip__wall mig-celeb__strip">
-        <div class="drs-photo-track">
-          <div class="drs-photo-card"><img src="assets/images/2026/06/DSC06824-scaled.jpg" alt="Wedding Decor &amp; Pavilion" /><span>Wedding Decor</span></div>
-          <div class="drs-photo-card"><img src="assets/images/2026/07/CAM04869-scaled.jpg" alt="LED Stage &amp; Truss Lighting" /><span>Stage &amp; Lighting</span></div>
-          <div class="drs-photo-card"><img src="assets/images/2026/07/DSC06768-scaled.jpg" alt="Glasshouse Floral Pavilion" /><span>Gala &amp; Hospitality</span></div>
-          <div class="drs-photo-card"><img src="assets/images/2026/07/CAM04251-scaled.jpg" alt="Corporate Team Offsites" /><span>Corporate Offsites</span></div>
-          <div class="drs-photo-card"><img src="assets/images/2026/07/DSC03924-scaled.jpg" alt="Evening Wedding Sparkler Entry" /><span>Wedding Entries</span></div>
-          <div class="drs-photo-card"><img src="assets/images/2026/07/SDR04401-scaled.jpg" alt="Traditional Temple Mandap Setup" /><span>Heritage Mandaps</span></div>
-          <div class="drs-photo-card"><img src="assets/images/2026/08/KGP07365-scaled.jpg" alt="Crystal Chandelier Walkway" /><span>Bespoke Aisles</span></div>
-          <div class="drs-photo-card"><img src="assets/images/2026/06/CAM04990-scaled.jpg" alt="Concert Stage Lighting &amp; DJ Setup" /><span>Live Productions</span></div>
-          <!-- Duplicate track for seamless infinite marquee -->
-          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/06/DSC06824-scaled.jpg" alt="" /><span>Wedding Decor</span></div>
-          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/07/CAM04869-scaled.jpg" alt="" /><span>Stage &amp; Lighting</span></div>
-          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/07/DSC06768-scaled.jpg" alt="" /><span>Gala &amp; Hospitality</span></div>
-          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/07/CAM04251-scaled.jpg" alt="" /><span>Corporate Offsites</span></div>
-          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/07/DSC03924-scaled.jpg" alt="" /><span>Wedding Entries</span></div>
-          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/07/SDR04401-scaled.jpg" alt="" /><span>Heritage Mandaps</span></div>
-          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/08/KGP07365-scaled.jpg" alt="" /><span>Bespoke Aisles</span></div>
-          <div class="drs-photo-card" aria-hidden="true"><img src="assets/images/2026/06/CAM04990-scaled.jpg" alt="" /><span>Live Productions</span></div>
+        <div class="mig-bento-frame">
+          <div class="mig-bento" id="bentoGrid">
+            <!-- Col 1-2 Row 1 (2x1) -->
+            <figure class="mig-tile mig-tile--c1r1 mig-tile--2x1" data-sync="3" data-title="Sanjay Dutt &amp; Krithi Shetty · Stratosphere VIP">
+              <img src="assets/images/2026/07/DSC08613-scaled.jpg" alt="Sanjay Dutt and Krithi Shetty at Stratosphere Red Carpet" />
+              <figcaption><strong>Sanjay Dutt &amp; Krithi Shetty</strong><span>Stratosphere VIP</span></figcaption>
+            </figure>
+
+            <!-- Col 3-4 Row 1-2 (2x2 CENTERPIECE) -->
+            <figure class="mig-tile mig-tile--center mig-tile--2x2" data-sync="1" data-title="Virender Sehwag, Michael Vaughan &amp; Chaminda Vaas">
+              <img src="assets/images/2026/06/032A7845-scaled.jpg" alt="Virender Sehwag, Michael Vaughan &amp; Chaminda Vaas at MIG Sports Event" />
+              <figcaption><strong>Virender Sehwag, Michael Vaughan &amp; Chaminda Vaas</strong><span>Cricket Legends Forum</span></figcaption>
+            </figure>
+
+            <!-- Col 5-6 Row 1 (2x1) -->
+            <figure class="mig-tile mig-tile--c5r1 mig-tile--2x1" data-sync="2" data-title="Yuzvendra Chahal · Brand Launch &amp; Press">
+              <img src="assets/images/2026/07/DSC04829-scaled.jpg" alt="Yuzvendra Chahal on stage at MIG Brand Launch" />
+              <figcaption><strong>Yuzvendra Chahal</strong><span>Brand Launch Panel</span></figcaption>
+            </figure>
+
+            <!-- Col 1-2 Row 2 (1x1 + 1x1) -->
+            <figure class="mig-tile mig-tile--c1r2" data-title="Kris Srikkanth &amp; Leaders">
+              <img src="assets/images/2026/07/032A9893-scaled.jpg" alt="Kris Srikkanth and Mentors Academy Leadership Panel" />
+              <figcaption><strong>Kris Srikkanth</strong><span>GEMS Summit</span></figcaption>
+            </figure>
+
+            <figure class="mig-tile mig-tile--c2r2" data-title="Film &amp; Press Campaigns">
+              <img src="assets/images/2026/07/WhatsApp-Image-2026-07-26-at-10.28.48-PM.jpeg" alt="Celebrity Actress Press Conference &amp; Media PR" />
+              <figcaption><strong>Celebrity PR</strong><span>Media Campaigns</span></figcaption>
+            </figure>
+
+            <!-- Col 5-6 Row 2 (2x1) -->
+            <figure class="mig-tile mig-tile--c5r2 mig-tile--2x1" data-title="Yuzvendra Chahal · Kalpaa Cricket League">
+              <img src="assets/images/2026/08/DSC08001-scaled.jpg" alt="Yuzvendra Chahal at Annual Sports Meet stage" />
+              <figcaption><strong>Yuzvendra Chahal · Kalpaa</strong><span>Annual Cricket League</span></figcaption>
+            </figure>
+
+            <!-- Row 3 (1+1 + 2x1 below center + 1+1 = 6) -->
+            <figure class="mig-tile mig-tile--c1r3" data-sync="5" data-title="Luxury Royal Floral Wedding Decor">
+              <img src="assets/images/2026/06/DSC06824-scaled.jpg" alt="Wedding Decor &amp; Pavilion" />
+              <figcaption><strong>Wedding Decor</strong></figcaption>
+            </figure>
+
+            <figure class="mig-tile mig-tile--c2r3" data-sync="4" data-title="LED Stage &amp; Truss Lighting">
+              <img src="assets/images/2026/07/CAM04869-scaled.jpg" alt="LED Stage &amp; Truss Lighting" />
+              <figcaption><strong>Stage &amp; Truss</strong></figcaption>
+            </figure>
+
+            <figure class="mig-tile mig-tile--c3r3 mig-tile--2x1" data-sync="0" data-title="Live Concerts &amp; Arena Productions">
+              <img src="assets/images/2026/06/CAM04990-scaled.jpg" alt="Concert Stage Lighting &amp; DJ Setup" />
+              <figcaption><strong>Arena Live Productions</strong><span>Concerts &amp; Mega Rig</span></figcaption>
+            </figure>
+
+            <figure class="mig-tile mig-tile--c5r3" data-title="Glasshouse Gala Decor">
+              <img src="assets/images/2026/07/DSC06768-scaled.jpg" alt="Glasshouse Floral Pavilion" />
+              <figcaption><strong>Glasshouse Gala</strong></figcaption>
+            </figure>
+
+            <figure class="mig-tile mig-tile--c6r3" data-title="Temple Mandap Architecture">
+              <img src="assets/images/2026/07/SDR04401-scaled.jpg" alt="Traditional Temple Mandap Setup" />
+              <figcaption><strong>Temple Mandap</strong></figcaption>
+            </figure>
+
+            <!-- Row 4 (6 uniform 1x1 tiles) -->
+            <figure class="mig-tile mig-tile--r4" data-title="Corporate Team Offsites">
+              <img src="assets/images/2026/07/CAM04251-scaled.jpg" alt="Corporate Team Offsites" />
+              <figcaption><strong>Corporate Offsites</strong></figcaption>
+            </figure>
+            <figure class="mig-tile mig-tile--r4" data-title="Sparkler Wedding Entries">
+              <img src="assets/images/2026/07/DSC03924-scaled.jpg" alt="Evening Wedding Sparkler Entry" />
+              <figcaption><strong>Sparkler Entry</strong></figcaption>
+            </figure>
+            <figure class="mig-tile mig-tile--r4" data-title="Crystal Chandelier Aisles">
+              <img src="assets/images/2026/08/KGP07365-scaled.jpg" alt="Crystal Chandelier Walkway" />
+              <figcaption><strong>Chandelier Aisle</strong></figcaption>
+            </figure>
+            <figure class="mig-tile mig-tile--r4" data-title="Illuminated Floral Walkways">
+              <img src="assets/images/2026/07/SDR03574-scaled.jpg" alt="Illuminated Floral Entrance Arches" />
+              <figcaption><strong>Floral Walkways</strong></figcaption>
+            </figure>
+            <figure class="mig-tile mig-tile--r4" data-title="Golden Welcome Sculptures">
+              <img src="assets/images/2026/07/SDR04413-scaled.jpg" alt="Carved Golden Ganesha Welcome Sculpture" />
+              <figcaption><strong>Sculptures</strong></figcaption>
+            </figure>
+            <figure class="mig-tile mig-tile--r4" data-title="Bespoke Banquet Styling">
+              <img src="assets/images/2026/06/Hero-1.2.webp" alt="Banquet Table &amp; Floral Centerpieces" />
+              <figcaption><strong>Banquet Styling</strong></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="mig-rail mig-rail--compact" id="galleryRailSection" aria-label="Auto and Manual Production Filmstrip">
+          <div class="mig-rail__head">
+            <div class="mig-rail__meta">
+              <span class="mig-rail__tag"><i class="fa-solid fa-film" aria-hidden="true"></i> Production Reel</span>
+              <span class="mig-rail__hint">Synced glide &middot; Drag, scroll, or use arrows</span>
+            </div>
+            <div class="mig-rail__actions">
+              <button type="button" class="mig-rail__btn" id="railToggle" aria-pressed="false" aria-label="Pause auto scroll">
+                <i class="fa-solid fa-pause"></i>
+              </button>
+              <button type="button" class="mig-rail__btn" id="railPrev" aria-label="Scroll gallery left">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <button type="button" class="mig-rail__btn" id="railNext" aria-label="Scroll gallery right">
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="mig-rail__viewport" id="galleryRailViewport" tabindex="0">
+            <div class="mig-rail__track" id="galleryRailTrack">
+              <div class="mig-rail__group">
+                <figure class="mig-card"><img src="assets/images/2026/06/032A7845-scaled.jpg" alt="Cricket Legends Forum" /><figcaption><span>Legends</span><strong>Sehwag, Vaughan &amp; Vaas</strong></figcaption></figure>
+                <figure class="mig-card"><img src="assets/images/2026/07/DSC04829-scaled.jpg" alt="Yuzvendra Chahal Panel" /><figcaption><span>Headliner</span><strong>Yuzvendra Chahal</strong></figcaption></figure>
+                <figure class="mig-card"><img src="assets/images/2026/07/DSC08613-scaled.jpg" alt="Sanjay Dutt and Krithi Shetty" /><figcaption><span>Red Carpet</span><strong>Sanjay Dutt &amp; Krithi Shetty</strong></figcaption></figure>
+                <figure class="mig-card"><img src="assets/images/2026/08/DSC08001-scaled.jpg" alt="Yuzvendra Chahal Sports Meet" /><figcaption><span>Sports IP</span><strong>Yuzvendra Chahal · Kalpaa</strong></figcaption></figure>
+                <figure class="mig-card"><img src="assets/images/2026/07/DSC03549-scaled.jpg" alt="Mega LED Stage Wall" /><figcaption><span>Stagecraft</span><strong>Mega LED Stage Wall</strong></figcaption></figure>
+                <figure class="mig-card"><img src="assets/images/2026/06/DSC06824-scaled.jpg" alt="Royal Floral Pavilion" /><figcaption><span>Weddings</span><strong>Royal Floral Pavilion</strong></figcaption></figure>
+                <figure class="mig-card"><img src="assets/images/2026/07/CAM04869-scaled.jpg" alt="Truss Lighting Show" /><figcaption><span>Live Shows</span><strong>Truss &amp; Beam Show</strong></figcaption></figure>
+                <figure class="mig-card"><img src="assets/images/2026/07/DSC06768-scaled.jpg" alt="Glasshouse Gala Decor" /><figcaption><span>Hospitality</span><strong>Glasshouse Gala</strong></figcaption></figure>
+                <figure class="mig-card"><img src="assets/images/2026/07/CAM04251-scaled.jpg" alt="Corporate Team Offsites" /><figcaption><span>Corporate</span><strong>Executive Offsites</strong></figcaption></figure>
+                <figure class="mig-card"><img src="assets/images/2026/08/SDR05322-scaled.jpg" alt="Traditional Ceremony Moments" /><figcaption><span>Traditions</span><strong>Cultural Ceremonies</strong></figcaption></figure>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =======================================================
-         2. SPLIT: 6 EVENT VERTICALS + ENQUIRY FORM
+         2. SPLIT: PHOTO-LED VERTICALS + ENQUIRY FORM
          ======================================================= -->
     <section class="sec sec--soft" id="services">
       <div class="wrap">
@@ -213,57 +315,51 @@
         <div class="drs-acc__grid">
           <div class="drs-acc__cards">
             <article class="acc-card" data-service-modal="corporate">
-              <div class="acc-card__top">
-                <div class="acc-card__thumb"><img src="assets/images/2026/06/Corporate-Hero.webp" alt="Corporate Events" /></div>
+              <div class="acc-card__thumb"><img src="assets/images/2026/06/Corporate-Hero.webp" alt="Corporate Events" /></div>
+              <div class="acc-card__body">
                 <h3>Corporate Events</h3>
+                <span class="acc-card__more">View scope <i class="fa-solid fa-arrow-right"></i></span>
               </div>
-              <p>Summits, product launches, dealer meets, and annual days.</p>
-              <span class="acc-card__more">View scope <i class="fa-solid fa-arrow-right"></i></span>
             </article>
 
             <article class="acc-card" data-service-modal="weddings">
-              <div class="acc-card__top">
-                <div class="acc-card__thumb"><img src="assets/images/2026/06/wedding-hero.webp" alt="Weddings" /></div>
+              <div class="acc-card__thumb"><img src="assets/images/2026/06/wedding-hero.webp" alt="Weddings" /></div>
+              <div class="acc-card__body">
                 <h3>Weddings &amp; Engagements</h3>
+                <span class="acc-card__more">View scope <i class="fa-solid fa-arrow-right"></i></span>
               </div>
-              <p>Haldi, Sangeet nights, floral mandaps, and destination weddings.</p>
-              <span class="acc-card__more">View scope <i class="fa-solid fa-arrow-right"></i></span>
             </article>
 
             <article class="acc-card" data-service-modal="mice">
-              <div class="acc-card__top">
-                <div class="acc-card__thumb"><img src="assets/images/2026/06/About-4-scaled-2.webp" alt="MICE" /></div>
+              <div class="acc-card__thumb"><img src="assets/images/2026/06/About-4-scaled-2.webp" alt="MICE" /></div>
+              <div class="acc-card__body">
                 <h3>MICE Solutions</h3>
+                <span class="acc-card__more">View scope <i class="fa-solid fa-arrow-right"></i></span>
               </div>
-              <p>International conferences, offsites, exhibitions, and gala awards.</p>
-              <span class="acc-card__more">View scope <i class="fa-solid fa-arrow-right"></i></span>
             </article>
 
             <article class="acc-card" data-service-modal="adfilms">
-              <div class="acc-card__top">
-                <div class="acc-card__thumb"><img src="assets/images/2026/08/DSC00444-scaled.jpg" alt="Ad Films &amp; Celebrity PR" /></div>
+              <div class="acc-card__thumb"><img src="assets/images/2026/08/DSC00444-scaled.jpg" alt="Ad Films &amp; Celebrity PR" /></div>
+              <div class="acc-card__body">
                 <h3>Ad Films &amp; Celebrity PR</h3>
+                <span class="acc-card__more">View scope <i class="fa-solid fa-arrow-right"></i></span>
               </div>
-              <p>Celebrity bookings, press meets, brand films, and talent tours.</p>
-              <span class="acc-card__more">View scope <i class="fa-solid fa-arrow-right"></i></span>
             </article>
 
             <article class="acc-card" data-service-modal="liveshows">
-              <div class="acc-card__top">
-                <div class="acc-card__thumb"><img src="assets/images/2026/07/CAM04980-scaled.jpg" alt="Live Shows &amp; Ticketed" /></div>
+              <div class="acc-card__thumb"><img src="assets/images/2026/07/CAM04980-scaled.jpg" alt="Live Shows &amp; Ticketed" /></div>
+              <div class="acc-card__body">
                 <h3>Live Shows &amp; Ticketed</h3>
+                <span class="acc-card__more">View scope <i class="fa-solid fa-arrow-right"></i></span>
               </div>
-              <p>Concerts, arena festivals, artist management, and crowd ops.</p>
-              <span class="acc-card__more">View scope <i class="fa-solid fa-arrow-right"></i></span>
             </article>
 
             <article class="acc-card" data-service-modal="decor">
-              <div class="acc-card__top">
-                <div class="acc-card__thumb"><img src="assets/images/2026/08/RFP01274-scaled.jpg" alt="Decor &amp; Productions" /></div>
+              <div class="acc-card__thumb"><img src="assets/images/2026/08/RFP01274-scaled.jpg" alt="Decor &amp; Productions" /></div>
+              <div class="acc-card__body">
                 <h3>Decor &amp; Productions</h3>
+                <span class="acc-card__more">View scope <i class="fa-solid fa-arrow-right"></i></span>
               </div>
-              <p>In-house trusses, concert line-arrays, LED walls, and lighting.</p>
-              <span class="acc-card__more">View scope <i class="fa-solid fa-arrow-right"></i></span>
             </article>
           </div>
 
@@ -316,39 +412,9 @@
     </section>
 
     <!-- =======================================================
-         3. ABOUT MIG & CLIENTS IN OUR JOURNEY (Concise)
+         3. OUR ACHIEVEMENTS IN NUMBERS (.h3n)
          ======================================================= -->
-    <section class="sec sec--white" id="about">
-      <div class="wrap">
-        <div class="features__grid reveal-stagger">
-          <div class="feature">
-            <div class="feature__icon"><i class="fa-solid fa-sliders"></i></div>
-            <h3>In-House AV &amp; Staging</h3>
-            <p>Truss rigging, LED walls, concert sound, and lighting under one roof.</p>
-          </div>
-          <div class="feature">
-            <div class="feature__icon"><i class="fa-solid fa-star"></i></div>
-            <h3>Celebrity &amp; Talent PR</h3>
-            <p>Direct coordination for cricket legends, film stars, and live artists.</p>
-          </div>
-          <div class="feature">
-            <div class="feature__icon"><i class="fa-solid fa-globe"></i></div>
-            <h3>India &amp; UAE Delivery</h3>
-            <p>Bengaluru headquarters executing across major Indian cities and Dubai.</p>
-          </div>
-          <div class="feature">
-            <div class="feature__icon"><i class="fa-solid fa-bolt"></i></div>
-            <h3>Turnkey Show-Calling</h3>
-            <p>Rapid load-ins, hospitality, and dedicated on-site production leads.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================
-         4. OUR ACHIEVEMENTS IN NUMBERS (.h3n)
-         ======================================================= -->
-    <section class="h3n" data-h3d-tone="dark">
+    <section class="h3n" id="about" data-h3d-tone="dark">
       <div class="h3n__wrap">
         <div class="sec-head">
           <p class="eyebrow">Track Record</p>
@@ -609,42 +675,7 @@
     </section>
 
     <!-- =======================================================
-         9. FREQUENTLY ASKED QUESTIONS (.h3f)
-         ======================================================= -->
-    <section class="h3f" id="faq">
-      <div class="h3f__wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Questions</p>
-          <h2 class="sec-title">Common <em>Questions</em></h2>
-        </div>
-
-        <div class="h3f__list">
-          <details open>
-            <summary>What services do you offer?</summary>
-            <p>We provide end-to-end event management services, including event planning, venue sourcing, décor, stage setup, audio-visual production, entertainment, artist management, catering coordination, logistics, branding, and on-site event execution.</p>
-          </details>
-          <details>
-            <summary>Do you provide complete event planning or only specific services?</summary>
-            <p>We offer both. You can choose complete event management or hire us for specific services such as décor, production, entertainment, venue management, or event coordination.</p>
-          </details>
-          <details>
-            <summary>Which locations do you serve?</summary>
-            <p>We are based in Bengaluru and execute events in all the major cities in India, as well as international destinations including the UAE, depending on your project requirements.</p>
-          </details>
-          <details>
-            <summary>Can you manage last-minute events?</summary>
-            <p>Depending on the scope and availability, we can execute urgent projects. Contact us as early as possible, and we'll do our best to accommodate your requirements.</p>
-          </details>
-          <details>
-            <summary>Can you work within my budget?</summary>
-            <p>Yes. We believe every event can be customised to suit your budget while maintaining quality and delivering a memorable experience.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================
-         10. BEFORE & AFTER TRANSFORMATION REVEAL SLIDER (.mig-reveal)
+         7. BEFORE & AFTER TRANSFORMATION REVEAL SLIDER (.mig-reveal)
          ======================================================= -->
     <section class="mig-reveal" id="transformationSlider">
       <div class="mig-reveal__wrap">
@@ -758,7 +789,7 @@
             <li><a href="#services"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Services</a></li>
             <li><a href="#portfolio"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Our Works</a></li>
             <li><a href="#clients"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Clients</a></li>
-            <li><a href="#faq"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> FAQ</a></li>
+            <li><a href="#testimonials"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Testimonials</a></li>
           </ul>
         </div>
 
@@ -850,9 +881,7 @@
   </div>
 
   <script src="js/motion.min.js"></script>
-  <script src="js/scene.js"></script>
-  <script src="js/hero3d.js"></script>
-  <script src="js/bg3d.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/hero3d.js?v=20261206f"></script>
+  <script src="js/app.js?v=20261206f"></script>
 </body>
 </html>
