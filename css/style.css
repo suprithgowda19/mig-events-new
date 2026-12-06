@@ -379,7 +379,7 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: var(--navy-deep);
+  background: transparent;
   color: #fff;
   z-index: 1;
   padding: 72px 0 118px;
@@ -402,13 +402,14 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   margin: 0;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.75s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.75s ease;
+  transition: opacity 0s linear 0.75s, visibility 0s linear 0.75s;
   z-index: 0;
 }
 
 .h3d__slide.is-active {
   opacity: 1;
   visibility: visible;
+  transition: opacity 0.75s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
   z-index: 1;
 }
 
@@ -446,9 +447,7 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
 
 .h3d__overlay {
   z-index: 2;
-  background:
-    linear-gradient(90deg, rgba(38, 4, 24, 0.90) 0%, rgba(38, 4, 24, 0.72) 40%, rgba(56, 6, 38, 0.22) 74%, rgba(38, 4, 24, 0.34) 100%),
-    linear-gradient(180deg, rgba(24, 4, 16, 0.42) 0%, rgba(56, 6, 38, 0) 28%, rgba(24, 4, 16, 0.76) 100%);
+  background: transparent;
   pointer-events: none;
 }
 
@@ -468,7 +467,9 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   gap: 24px;
 }
 
+/* Hero foreground text hidden without deleting markup — remove `display: none;` to unhide later */
 .h3d__copy {
+  display: none;
   max-width: 650px;
 }
 
@@ -555,8 +556,9 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   margin: 0 0 10px;
   font-size: clamp(18px, 2vw, 24px);
   font-weight: 700;
-  color: #e7e4e7;
+  color: #ffffff;
   letter-spacing: 0.02em;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.72), 0 1px 3px rgba(0, 0, 0, 0.85);
 }
 
 .h3d__name {
@@ -566,7 +568,7 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   font-weight: 800;
   letter-spacing: -0.025em;
   color: #ffffff;
-  text-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.72), 0 2px 6px rgba(0, 0, 0, 0.85);
 }
 
 .h3d__name .word,
@@ -589,7 +591,8 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: 0.01em;
-  color: rgba(255, 255, 255, 0.94);
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.72), 0 1px 4px rgba(0, 0, 0, 0.85);
 }
 
 .h3d-js .h3d__tagline,
