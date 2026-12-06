@@ -699,7 +699,7 @@
   var bentoNext = document.getElementById("bentoNext");
 
   if (bentoTiles.length && "IntersectionObserver" in window) {
-    var centerTile = document.querySelector(".mig-tile--center");
+    var centerTile = document.querySelector(".mig-tile--sehwag");
     bentoTiles.forEach(function (tile, idx) {
       tile.classList.add("mig-reveal-ready");
       var distDelay = tile === centerTile ? 0 : (tile.hasAttribute("data-sync") ? 90 : 170 + ((idx % 4) * 35));

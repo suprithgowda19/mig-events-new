@@ -849,7 +849,7 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
 }
 
 #highlights .wrap {
-  max-width: 1400px;
+  max-width: 1440px;
 }
 
 .mig-bento-frame {
@@ -862,24 +862,63 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
 
 .mig-bento {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-auto-rows: clamp(190px, 16vw, 228px);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 12px;
 }
 
-/* Explicit 6x4 Desktop Bento Matrix matching reference mosaic proportions */
-@media (min-width: 961px) {
-  .mig-tile--c1r1 { grid-column: 1 / span 2; grid-row: 1; }
-  .mig-tile--center { grid-column: 3 / span 2; grid-row: 1 / span 2; }
-  .mig-tile--c5r1 { grid-column: 5 / span 2; grid-row: 1; }
-  .mig-tile--c1r2 { grid-column: 1; grid-row: 2; }
-  .mig-tile--c2r2 { grid-column: 2; grid-row: 2; }
-  .mig-tile--c5r2 { grid-column: 5 / span 2; grid-row: 2; }
-  .mig-tile--c1r3 { grid-column: 1; grid-row: 3; }
-  .mig-tile--c2r3 { grid-column: 2; grid-row: 3; }
-  .mig-tile--c3r3 { grid-column: 3 / span 2; grid-row: 3; }
-  .mig-tile--c5r3 { grid-column: 5; grid-row: 3; }
-  .mig-tile--c6r3 { grid-column: 6; grid-row: 3; }
+/* Top Highlighted Celebrity Headliners: Wide & Full Uncropped Proportions */
+.mig-tile--sehwag {
+  grid-column: span 7;
+  height: clamp(320px, 30vw, 450px);
+}
+
+.mig-tile--chahal {
+  grid-column: span 5;
+  height: clamp(320px, 30vw, 450px);
+}
+
+.mig-tile--span4 {
+  grid-column: span 4;
+  height: clamp(240px, 21vw, 310px);
+}
+
+.mig-tile--span2 {
+  grid-column: span 2;
+  height: clamp(210px, 18vw, 270px);
+}
+
+.mig-tile--featured {
+  border-color: rgba(240, 75, 43, 0.52);
+  box-shadow: 0 0 0 1px rgba(240, 75, 43, 0.25), 0 22px 46px -18px rgba(0, 0, 0, 0.55);
+}
+
+.mig-tile__tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(24, 4, 16, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mig-tile__tag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 0 rgba(240, 75, 43, 0.8);
+  animation: h3dPulse 2.2s infinite;
 }
 
 .mig-tile {
@@ -967,9 +1006,14 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   letter-spacing: -0.01em;
 }
 
-.mig-tile--2x1 figcaption strong,
-.mig-tile--2x2 figcaption strong {
-  font-size: clamp(14px, 1.3vw, 17px);
+.mig-tile--sehwag figcaption strong,
+.mig-tile--chahal figcaption strong {
+  font-size: clamp(16px, 1.45vw, 20px);
+  font-weight: 800;
+}
+
+.mig-tile--span4 figcaption strong {
+  font-size: clamp(14px, 1.25vw, 17px);
   font-weight: 800;
 }
 
@@ -984,14 +1028,19 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
 @media (max-width: 960px) {
   .mig-bento {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: 192px;
   }
-  .mig-tile--2x2 {
-    grid-column: span 2;
-    grid-row: span 2;
+  .mig-tile--sehwag,
+  .mig-tile--chahal {
+    grid-column: span 4;
+    height: clamp(250px, 46vw, 340px);
   }
-  .mig-tile--2x1 {
+  .mig-tile--span4 {
     grid-column: span 2;
+    height: 220px;
+  }
+  .mig-tile--span2 {
+    grid-column: span 2;
+    height: 200px;
   }
 }
 
@@ -1002,15 +1051,17 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   }
   .mig-bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 174px;
     gap: 9px;
   }
-  .mig-tile--2x2 {
+  .mig-tile--sehwag,
+  .mig-tile--chahal,
+  .mig-tile--span4 {
     grid-column: span 2;
-    grid-row: span 2;
+    height: 240px;
   }
-  .mig-tile--2x1 {
-    grid-column: span 2;
+  .mig-tile--span2 {
+    grid-column: span 1;
+    height: 175px;
   }
 }
 
