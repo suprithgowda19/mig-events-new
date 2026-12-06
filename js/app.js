@@ -776,8 +776,14 @@
       syncTimer = setInterval(function () {
         setHeroSlide(activeHeroIdx + 1);
         setStageSlide(activeStageIdx + 1);
-      }, 4500);
+      }, 3000);
     };
+
+    var heroBar = document.getElementById("heroCarousel");
+    if (heroBar) {
+      heroBar.addEventListener("mouseenter", stopSyncClock);
+      heroBar.addEventListener("mouseleave", startSyncClock);
+    }
 
     if (heroPrevBtn) heroPrevBtn.addEventListener("click", function () { setHeroSlide(activeHeroIdx - 1); startSyncClock(); });
     if (heroNextBtn) heroNextBtn.addEventListener("click", function () { setHeroSlide(activeHeroIdx + 1); startSyncClock(); });
@@ -809,8 +815,6 @@
     }
 
     if (heroSection) {
-      heroSection.addEventListener("mouseenter", stopSyncClock);
-      heroSection.addEventListener("mouseleave", startSyncClock);
       heroSection.addEventListener("touchstart", function (e) {
         if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
       }, { passive: true });

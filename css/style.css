@@ -402,7 +402,7 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   margin: 0;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.1s ease;
+  transition: opacity 0.75s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.75s ease;
   z-index: 0;
 }
 
@@ -417,27 +417,27 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
-  filter: saturate(1.06);
+  filter: saturate(1.08);
   transform: scale(1);
   will-change: transform;
 }
 
 .h3d__slide.is-active:nth-child(odd) img {
-  animation: migKenBurnsA 7.5s ease-out forwards;
+  animation: migKenBurnsA 3.6s linear forwards;
 }
 
 .h3d__slide.is-active:nth-child(even) img {
-  animation: migKenBurnsB 7.5s ease-out forwards;
+  animation: migKenBurnsB 3.6s linear forwards;
 }
 
 @keyframes migKenBurnsA {
-  0% { transform: scale(1) translate3d(0, 0, 0); }
-  100% { transform: scale(1.08) translate3d(-1.2%, -0.6%, 0); }
+  0% { transform: scale(1.01) translate3d(0.6%, 0, 0); }
+  100% { transform: scale(1.08) translate3d(-1.1%, -0.4%, 0); }
 }
 
 @keyframes migKenBurnsB {
-  0% { transform: scale(1.07) translate3d(1.1%, -0.5%, 0); }
-  100% { transform: scale(1) translate3d(0, 0, 0); }
+  0% { transform: scale(1.08) translate3d(-0.8%, -0.4%, 0); }
+  100% { transform: scale(1.01) translate3d(0.8%, 0, 0); }
 }
 
 .h3d__slide.is-portrait img {
@@ -968,7 +968,7 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
 }
 
 .mig-stage__tab.is-active .mig-stage__tab-bar {
-  animation: migTabProgress 4.5s linear forwards;
+  animation: migTabProgress 3s linear forwards;
 }
 
 .mig-stage.is-paused .mig-stage__tab.is-active .mig-stage__tab-bar {
