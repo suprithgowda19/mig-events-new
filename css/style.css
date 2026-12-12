@@ -1043,6 +1043,158 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   ABOUT MIG EVENTS (.mig-about — Below Headliners)
+   ========================================================= */
+.mig-about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.mig-about__copy .sec-title {
+  margin-bottom: 14px;
+}
+
+.mig-about__lead {
+  margin: 0 0 24px;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.68;
+  color: var(--muted);
+  max-width: 580px;
+}
+
+.mig-about__pillars {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.mig-about__pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 28px -22px rgba(44, 7, 30, 0.25);
+  transition: transform 0.25s var(--ease), border-color 0.25s ease;
+}
+
+.mig-about__pillar:hover {
+  transform: translateY(-2px);
+  border-color: rgba(240, 75, 43, 0.42);
+}
+
+.mig-about__icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--berry-tint);
+  color: var(--berry);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+
+.mig-about__pillar h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.mig-about__pillar p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.mig-about__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mig-about__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(44, 7, 30, 0.12);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.mig-about__meta strong {
+  color: var(--orange);
+  font-weight: 800;
+}
+
+.mig-about__media {
+  position: relative;
+  padding-bottom: 34px;
+  padding-left: 24px;
+}
+
+.mig-about__primary {
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 28px 60px -28px rgba(44, 7, 30, 0.34);
+  border: 1px solid rgba(44, 7, 30, 0.1);
+}
+
+.mig-about__primary img,
+.mig-about__secondary img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.mig-about__secondary {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 42%;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  box-shadow: 0 20px 44px -18px rgba(24, 4, 16, 0.42);
+}
+
+@media (max-width: 960px) {
+  .mig-about__grid {
+    grid-template-columns: 1fr;
+  }
+  .mig-about__media {
+    max-width: 560px;
+    padding-bottom: 24px;
+    padding-left: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .mig-about__media {
+    padding-bottom: 0;
+    padding-left: 0;
+  }
+  .mig-about__secondary {
+    display: none;
+  }
+}
 .mig-rail__actions {
   display: flex;
   align-items: center;
@@ -1517,7 +1669,7 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   position: relative;
   z-index: 1;
   padding: var(--sec) 0;
-  background: var(--soft-bg);
+  background: #ffffff;
 }
 
 .h3c__wrap {
