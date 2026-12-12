@@ -76,7 +76,7 @@
     reveals.forEach(function (el) { el.classList.add("is-visible", "is-in"); });
   }
 
-  // 3. Bento Portfolio 3D Tilt on Desktop Pointer
+  // 3. Bento Portfolio Enlarge + Subtle 3D Tilt on Desktop Pointer
   var bento = document.querySelector(".h3c");
   if (bento && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     bento.querySelectorAll(".h3c__g").forEach(function (card) {
@@ -85,8 +85,8 @@
         var rect = card.getBoundingClientRect();
         var x = (e.clientX - rect.left) / rect.width - 0.5;
         var y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transition = "box-shadow .35s";
-        card.style.transform = "perspective(900px) rotateY(" + (x * 10).toFixed(2) + "deg) rotateX(" + (-y * 10).toFixed(2) + "deg)";
+        card.style.transition = "transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease";
+        card.style.transform = "perspective(900px) translateY(-6px) scale(1.22) rotateY(" + (x * 6).toFixed(2) + "deg) rotateX(" + (-y * 6).toFixed(2) + "deg)";
       });
       card.addEventListener("pointerleave", function () {
         card.style.transition = "";
