@@ -2586,7 +2586,7 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
 }
 
 /* =========================================================
-   9. FAQ ACCORDION (.h3f)
+   9. FAQ ACCORDION (.h3f — Left Intro + Right Questions Split)
    ========================================================= */
 .h3f {
   position: relative;
@@ -2596,9 +2596,91 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
 }
 
 .h3f__wrap {
-  max-width: 880px;
+  max-width: var(--maxw);
   margin: 0 auto;
   padding: 0 clamp(18px, 4vw, 40px);
+}
+
+.h3f__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+  gap: clamp(28px, 4.5vw, 60px);
+  align-items: start;
+}
+
+.h3f__intro {
+  position: sticky;
+  top: 104px;
+}
+
+.h3f__intro .sec-title {
+  margin-bottom: 14px;
+}
+
+.h3f__sub {
+  margin: 0 0 24px;
+  font-size: clamp(14.5px, 1.15vw, 16px);
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+.h3f__help {
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: var(--soft);
+  border: 1px solid rgba(44, 7, 30, 0.09);
+  display: grid;
+  gap: 8px;
+}
+
+.h3f__help strong {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.h3f__help p {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.h3f__help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.h3f__help-actions .btn-pill {
+  padding: 11px 20px;
+  font-size: 13.5px;
+}
+
+.h3f__wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(44, 7, 30, 0.14);
+  color: var(--navy);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.h3f__wa i {
+  color: #16a34a;
+  font-size: 15px;
+}
+
+.h3f__wa:hover {
+  border-color: rgba(240, 75, 43, 0.45);
+  transform: translateY(-2px);
 }
 
 .h3f__list {
@@ -2654,6 +2736,16 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   font-size: 14.5px;
   line-height: 1.65;
   color: var(--muted);
+}
+
+@media (max-width: 920px) {
+  .h3f__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .h3f__intro {
+    position: static;
+  }
 }
 
 /* =========================================================
