@@ -281,7 +281,7 @@
     corporate: {
       eyebrow: "Corporate Events",
       title: "Corporate Events & Brand Experiences",
-      img: "assets/images/2026/07/CAM04898-scaled.jpg",
+      img: "assets/images/2026/07/032A9893-scaled.jpg",
       summary: "MIG Events specializes in delivering innovative corporate event solutions that strengthen brands, engage audiences, and create memorable experiences. From conferences and product launches to annual celebrations and employee engagement programs, we execute every event with creativity, precision, and professionalism.",
       highlights: ["Annual Day Celebration", "Brand Activations", "Conferences & Summits", "Dealer & Distributor Meets", "Product Launches", "RNR & Family Day", "Leadership Summits"]
     },
@@ -295,7 +295,7 @@
     mice: {
       eyebrow: "MICE Solutions",
       title: "Meetings, Incentives, Conferences & Exhibitions",
-      img: "assets/images/2026/07/CAM04251-scaled.jpg",
+      img: "assets/images/2026/07/DSC06768-scaled.jpg",
       summary: "We deliver seamless MICE experiences designed to connect people, strengthen business relationships, and achieve corporate objectives. From venue selection, travel, and accommodation to delegate management, branding, production, and on-ground execution, every touchpoint is handled end-to-end.",
       highlights: ["Board & Leadership Meets", "Management Retreats & Offsites", "International Conferences", "Incentive Travel & Corporate Tours", "Exhibitions & Trade Shows", "Gala Dinners & Awards Nights"]
     },
@@ -309,7 +309,7 @@
     liveshows: {
       eyebrow: "Live Shows & Ticketed",
       title: "Live Concerts, Comedy & Ticketed Shows",
-      img: "assets/images/2026/06/CAM04990-scaled.jpg",
+      img: "assets/images/2026/06/Hero-Music.jpg",
       summary: "We craft high-energy live shows and ticketed experiences that bring massive audiences together through entertainment, music, and unforgettable moments. From artist management and ticketing to mega-stage production, promotions, and crowd logistics, every show delivers seamless impact.",
       highlights: ["Live Concerts & Music Festivals", "Comedy & Cultural Shows", "Artist & Talent Management", "Influencer Campaigns", "Ticketing & Venue Operations", "Full Stage & Crowd Logistics"]
     },
