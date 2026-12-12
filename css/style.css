@@ -2168,18 +2168,18 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
 .mig-clients-group {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding-right: 18px;
+  gap: 20px;
+  padding-right: 20px;
 }
 
 .client-logo-box {
   flex: none;
-  width: 196px;
-  height: 92px;
+  width: 248px;
+  height: 122px;
   background: #ffffff;
   border: 1px solid rgba(44, 7, 30, 0.09);
-  border-radius: 16px;
-  padding: 14px 22px;
+  border-radius: 18px;
+  padding: 10px 14px;
   display: grid;
   place-items: center;
   box-shadow: 0 12px 28px -22px rgba(44, 7, 30, 0.22);
@@ -2193,21 +2193,24 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
 }
 
 .client-logo-box img {
-  max-height: 52px;
-  max-width: 144px;
-  width: auto;
+  width: 100%;
+  height: 100%;
+  max-height: 98px;
+  max-width: 214px;
   object-fit: contain;
 }
 
 @media (max-width: 600px) {
   .client-logo-box {
-    width: 160px;
-    height: 76px;
-    padding: 10px 16px;
+    width: 188px;
+    height: 96px;
+    padding: 8px 12px;
   }
   .client-logo-box img {
-    max-height: 42px;
-    max-width: 120px;
+    width: 100%;
+    height: 100%;
+    max-height: 78px;
+    max-width: 162px;
   }
 }
 
