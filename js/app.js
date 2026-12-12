@@ -295,7 +295,7 @@
     mice: {
       eyebrow: "MICE Solutions",
       title: "Meetings, Incentives, Conferences & Exhibitions",
-      img: "assets/images/2026/07/DSC06768-scaled.jpg",
+      img: "assets/images/2026/07/CAM04898-scaled.jpg",
       summary: "We deliver seamless MICE experiences designed to connect people, strengthen business relationships, and achieve corporate objectives. From venue selection, travel, and accommodation to delegate management, branding, production, and on-ground execution, every touchpoint is handled end-to-end.",
       highlights: ["Board & Leadership Meets", "Management Retreats & Offsites", "International Conferences", "Incentive Travel & Corporate Tours", "Exhibitions & Trade Shows", "Gala Dinners & Awards Nights"]
     },
