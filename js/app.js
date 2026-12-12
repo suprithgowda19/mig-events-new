@@ -281,42 +281,42 @@
     corporate: {
       eyebrow: "Corporate Events",
       title: "Corporate Events & Brand Experiences",
-      img: "assets/images/2026/06/Corporate-Hero.webp",
+      img: "assets/images/2026/07/CAM04898-scaled.jpg",
       summary: "MIG Events specializes in delivering innovative corporate event solutions that strengthen brands, engage audiences, and create memorable experiences. From conferences and product launches to annual celebrations and employee engagement programs, we execute every event with creativity, precision, and professionalism.",
       highlights: ["Annual Day Celebration", "Brand Activations", "Conferences & Summits", "Dealer & Distributor Meets", "Product Launches", "RNR & Family Day", "Leadership Summits"]
     },
     weddings: {
       eyebrow: "Weddings & Celebrations",
       title: "Complete Wedding Planning & Management",
-      img: "assets/images/2026/06/wedding-hero.webp",
+      img: "assets/images/2026/06/DSC06824-scaled.jpg",
       summary: "MIG Events creates unforgettable wedding celebrations with elegant planning, creative décor, seamless coordination, and memorable experiences. From intimate ceremonies to grand destination weddings, our experienced team handles every ritual and production detail so your family enjoys every moment stress-free.",
       highlights: ["Engagement Ceremony", "Haldi Ceremony", "Mehendi Ceremony", "Sangeet Night", "Wedding Ceremony", "Destination Weddings", "Stage, Floral & DJ Production"]
     },
     mice: {
       eyebrow: "MICE Solutions",
       title: "Meetings, Incentives, Conferences & Exhibitions",
-      img: "assets/images/2026/06/About-4-scaled-2.webp",
+      img: "assets/images/2026/07/CAM04251-scaled.jpg",
       summary: "We deliver seamless MICE experiences designed to connect people, strengthen business relationships, and achieve corporate objectives. From venue selection, travel, and accommodation to delegate management, branding, production, and on-ground execution, every touchpoint is handled end-to-end.",
       highlights: ["Board & Leadership Meets", "Management Retreats & Offsites", "International Conferences", "Incentive Travel & Corporate Tours", "Exhibitions & Trade Shows", "Gala Dinners & Awards Nights"]
     },
     adfilms: {
       eyebrow: "Ad Films & Celebrity PR",
       title: "Media, Ad Films & Celebrity Management",
-      img: "assets/images/2026/07/DSC04829-scaled.jpg",
+      img: "assets/images/2026/07/DSC08613-scaled.jpg",
       summary: "MIG Events creates powerful ad films and celebrity-led campaigns that capture attention, strengthen brand identity, and connect with audiences. From concept development and shoot production to celebrity collaborations, press conferences, and PR, we build campaigns that get noticed.",
       highlights: ["Ad Film Production", "TV Commercials", "Brand & Corporate Films", "Celebrity Meet & Greet", "Press Conferences", "Celebrity Endorsements & Launches"]
     },
     liveshows: {
       eyebrow: "Live Shows & Ticketed",
       title: "Live Concerts, Comedy & Ticketed Shows",
-      img: "assets/images/2026/06/Hero-Music.jpg",
+      img: "assets/images/2026/06/CAM04990-scaled.jpg",
       summary: "We craft high-energy live shows and ticketed experiences that bring massive audiences together through entertainment, music, and unforgettable moments. From artist management and ticketing to mega-stage production, promotions, and crowd logistics, every show delivers seamless impact.",
       highlights: ["Live Concerts & Music Festivals", "Comedy & Cultural Shows", "Artist & Talent Management", "Influencer Campaigns", "Ticketing & Venue Operations", "Full Stage & Crowd Logistics"]
     },
     decor: {
       eyebrow: "Decor & Productions",
       title: "Stage Design, Lighting, Sound & AV Production",
-      img: "assets/images/2026/06/CAM04990-scaled.jpg",
+      img: "assets/images/2026/07/DSC03549-scaled.jpg",
       summary: "MIG Events transforms venues into extraordinary environments. From custom stage fabrication and floral/thematic décor to trussing, concert-grade audio, intelligent lighting design, LED walls, and projection mapping, our in-house production team brings every element together.",
       highlights: ["Sound & Audio Production", "Stage & Set Fabrication", "Lighting & Light Design", "LED Walls & Visual Display", "AV & Projection Mapping", "Truss & Rigging"]
     }
