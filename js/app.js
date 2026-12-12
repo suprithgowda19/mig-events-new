@@ -700,23 +700,6 @@
   var stageNextBtn = document.getElementById("stageNext");
   var stageToggleBtn = document.getElementById("stageToggle");
 
-  var edCards = document.querySelectorAll(".mig-edcard");
-  if (edCards.length && "IntersectionObserver" in window) {
-    edCards.forEach(function (card, idx) {
-      card.classList.add("mig-reveal-ready");
-      card.style.transitionDelay = ((idx % 3) * 85) + "ms";
-    });
-    var edObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          edObs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.14 });
-    edCards.forEach(function (card) { edObs.observe(card); });
-  }
-
   if (heroSlides.length > 1) {
     var activeHeroIdx = 0;
     var activeStageIdx = 0;

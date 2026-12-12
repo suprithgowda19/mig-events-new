@@ -1022,75 +1022,6 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   100% { width: 100%; }
 }
 
-/* Pure Clean Editorial 3-Col Gallery Below Stage */
-.mig-edgrid {
-  margin-top: clamp(36px, 4.5vw, 56px);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.mig-edcard {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.mig-edcard.mig-reveal-ready {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-.mig-edcard.mig-reveal-ready.is-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.mig-edcard__media {
-  aspect-ratio: 16 / 10;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #f5f2f4;
-  border: 1px solid rgba(44, 7, 30, 0.08);
-  box-shadow: 0 18px 40px -28px rgba(44, 7, 30, 0.24);
-}
-
-.mig-edcard__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.mig-edcard:hover .mig-edcard__media img {
-  transform: scale(1.05);
-}
-
-.mig-edcard figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 0 2px;
-}
-
-.mig-edcard figcaption span {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--berry);
-}
-
-.mig-edcard figcaption strong {
-  font-size: 15.5px;
-  font-weight: 800;
-  color: var(--navy);
-  letter-spacing: -0.01em;
-}
-
 @media (max-width: 960px) {
   .mig-stage {
     grid-template-columns: 1fr;
@@ -1099,10 +1030,6 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-  }
-  .mig-edgrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
   }
 }
 
@@ -1114,10 +1041,6 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   }
   .mig-stage__list {
     grid-template-columns: 1fr;
-  }
-  .mig-edgrid {
-    grid-template-columns: 1fr;
-    gap: 20px;
   }
 }
 .mig-rail__actions {
@@ -1594,7 +1517,7 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   position: relative;
   z-index: 1;
   padding: var(--sec) 0;
-  background: #ffffff;
+  background: var(--soft-bg);
 }
 
 .h3c__wrap {
