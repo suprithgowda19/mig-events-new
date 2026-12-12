@@ -221,25 +221,65 @@
     }
   }
 
-  // 6. Client Quote Slider (.drs-ps)
+  // 6. Client Quote 3-Card Infinite Slider (.drs-ps)
   var ps = document.querySelector(".drs-ps");
   if (ps) {
     var track = ps.querySelector(".drs-ps__track");
+    var origSlides = Array.prototype.slice.call(track.querySelectorAll(".drs-ps__slide"));
     var dots = ps.querySelectorAll(".drs-ps__dot");
     var prevBtn = ps.querySelector(".drs-ps__prev");
     var nextBtn = ps.querySelector(".drs-ps__next");
-    var total = dots.length;
+    var total = origSlides.length;
     var cur = 0;
     var timer = null;
 
-    function goSlide(idx) {
-      cur = (idx + total) % total;
-      track.style.transform = "translateX(-" + (cur * 100) + "%)";
-      dots.forEach(function (d, i) { d.classList.toggle("is-on", i === cur); });
+    // Clone first 3 slides so desktop 3-card view loops seamlessly past card 4
+    var cloneCount = Math.min(3, total);
+    for (var ci = 0; ci < cloneCount; ci++) {
+      var clone = origSlides[ci].cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
     }
+
+    function stepWidth() {
+      var gap = parseFloat(getComputedStyle(track).gap) || 20;
+      return origSlides[0].getBoundingClientRect().width + gap;
+    }
+
+    function applyOffset(idx, animate) {
+      if (!animate) track.style.transition = "none";
+      else track.style.transition = "";
+      track.style.transform = "translate3d(-" + (idx * stepWidth()) + "px, 0, 0)";
+      if (!animate) {
+        void track.offsetWidth;
+        track.style.transition = "";
+      }
+      var dotIdx = ((idx % total) + total) % total;
+      dots.forEach(function (d, i) { d.classList.toggle("is-on", i === dotIdx); });
+    }
+
+    function goSlide(idx) {
+      if (idx < 0) {
+        applyOffset(total, false);
+        cur = total - 1;
+        applyOffset(cur, true);
+        return;
+      }
+      cur = idx;
+      applyOffset(cur, true);
+    }
+
+    track.addEventListener("transitionend", function (e) {
+      if (e.target !== track || e.propertyName !== "transform") return;
+      if (cur >= total) {
+        cur = cur % total;
+        applyOffset(cur, false);
+      }
+    });
+
     function restartTimer() {
       clearInterval(timer);
-      timer = setInterval(function () { goSlide(cur + 1); }, 6500);
+      timer = setInterval(function () { goSlide(cur + 1); }, 4500);
     }
 
     dots.forEach(function (d, i) {
@@ -247,6 +287,7 @@
     });
     if (prevBtn) prevBtn.addEventListener("click", function () { goSlide(cur - 1); restartTimer(); });
     if (nextBtn) nextBtn.addEventListener("click", function () { goSlide(cur + 1); restartTimer(); });
+    window.addEventListener("resize", function () { applyOffset(cur, false); });
     ps.addEventListener("mouseenter", function () { clearInterval(timer); });
     ps.addEventListener("mouseleave", restartTimer);
     restartTimer();
