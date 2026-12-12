@@ -901,4 +901,151 @@
     startHeroClock();
     startStageClock();
   }
+
+  // 10. Lively Directional Scroll Choreography (Headings from Top, Images & Cards from Sides)
+  (function initScrollChoreography() {
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || typeof Element.prototype.animate !== "function" || !("IntersectionObserver" in window)) {
+      return;
+    }
+
+    var ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+    var items = [];
+
+    function enqueue(el, fromX, fromY, scaleFrom, delayMs, durationMs) {
+      if (!el) return;
+      items.push({
+        el: el,
+        from: "translate3d(" + fromX + "px, " + fromY + "px, 0) scale(" + (scaleFrom || 1) + ")",
+        delay: delayMs || 0,
+        duration: durationMs || 720,
+        done: false
+      });
+    }
+
+    function enqueueGroup(selector, getOffset, stepDelayMs, durationMs) {
+      var list = document.querySelectorAll(selector);
+      for (var i = 0; i < list.length; i++) {
+        var o = getOffset(i, list[i]);
+        enqueue(list[i], o.x || 0, o.y || 0, o.s || 1, i * (stepDelayMs || 75), durationMs || 700);
+      }
+    }
+
+    // Section headings drop gracefully from top
+    enqueueGroup(".sec-head, .mig-about__top, .mig-reveal__head", function () {
+      return { x: 0, y: -22, s: 0.98 };
+    }, 0, 650);
+
+    // #highlights — left video viewport glides from left, playlist cards cascade from right
+    enqueue(document.querySelector(".mig-stage__main"), -42, 0, 0.98, 40, 760);
+    enqueueGroup(".mig-stage__tab", function () { return { x: 40, y: 0, s: 0.98 }; }, 75, 650);
+
+    // #about — copy & metrics flow from left, MIG showcase photo sweeps in from right
+    enqueueGroup(".mig-about__lead, .mig-about__body", function () { return { x: -28, y: 0, s: 1 }; }, 90, 680);
+    enqueueGroup(".mig-about__metric", function () { return { x: 0, y: 24, s: 0.95 }; }, 85, 620);
+    enqueue(document.querySelector(".mig-about__showcase"), 46, 0, 0.96, 120, 820);
+    enqueue(document.querySelector(".mig-about__regions"), 0, 22, 0.98, 180, 650);
+
+    // #services — 6 category cards alternate diagonally from left/right, dark form glides from right
+    enqueueGroup(".acc-card", function (idx) {
+      return { x: idx % 2 === 0 ? -30 : 30, y: 24, s: 0.95 };
+    }, 70, 680);
+    enqueue(document.querySelector(".drs-form-card"), 44, 0, 0.97, 140, 780);
+
+    // #clients — top marquee sweeps from left, bottom marquee sweeps from right
+    enqueueGroup(".mig-clients-row", function (idx) {
+      return { x: idx === 0 ? -48 : 48, y: 0, s: 1 };
+    }, 100, 760);
+
+    // #spotlight — left editorial & CTAs glide from left, showreel video sweeps from right
+    enqueueGroup("#spotlight .drs-wr__eyebrow, #spotlight h2, #spotlight .drs-wr__lead, #spotlight .drs-wr__pills, #spotlight .drs-wr__actions", function () {
+      return { x: -34, y: 0, s: 1 };
+    }, 75, 680);
+    enqueue(document.querySelector(".drs-wr__video"), 48, 0, 0.95, 140, 820);
+
+    // #testimonials — 3-card slider stage glides up crisply (track JS stays free to slide!)
+    enqueue(document.querySelector(".drs-ps__wrap"), 0, 32, 0.97, 80, 720);
+    enqueue(document.querySelector(".drs-ps__controls"), 0, 18, 1, 180, 560);
+
+    // #transformationSlider — before/after reveal rises and settles cleanly
+    enqueue(document.querySelector(".mig-reveal__stage"), 0, 36, 0.96, 100, 780);
+
+    // #faq — left sticky intro from left, FAQ items cascade from right
+    enqueue(document.querySelector(".h3f__intro"), -36, 0, 0.98, 60, 720);
+    enqueueGroup(".h3f details", function () { return { x: 34, y: 0, s: 0.98 }; }, 70, 640);
+
+    // #contact footer — 4 columns rise in sequence
+    enqueueGroup(".mig-footer__col", function () { return { x: 0, y: 26, s: 0.98 }; }, 85, 640);
+
+    function playItem(item) {
+      if (item.done) return;
+      item.done = true;
+      var anim = item.el.animate(
+        [
+          { opacity: 0, transform: item.from },
+          { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" }
+        ],
+        {
+          duration: item.duration,
+          delay: item.delay,
+          easing: ease,
+          fill: "both"
+        }
+      );
+      anim.onfinish = function () {
+        item.el.style.opacity = "";
+        try { anim.cancel(); } catch (e) {}
+      };
+    }
+
+    var map = new WeakMap();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var pending = [];
+
+    items.forEach(function (item) {
+      var rect = item.el.getBoundingClientRect();
+      // Elements already in or scrolled past initial viewport animate/settle immediately
+      if (rect.top <= vh * 0.94 && rect.bottom >= 0) {
+        item.el.style.opacity = "0";
+        requestAnimationFrame(function () { playItem(item); });
+      } else if (rect.bottom < 0) {
+        item.done = true;
+      } else {
+        item.el.style.opacity = "0";
+        map.set(item.el, item);
+        pending.push(item);
+      }
+    });
+
+    if (!pending.length) return;
+
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var item = map.get(entry.target);
+        if (item) playItem(item);
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -3% 0px" });
+
+    pending.forEach(function (item) { obs.observe(item.el); });
+
+    // Safety sweep if fast-scrolling past targets (e.g. jump links)
+    var sweepTimer = null;
+    window.addEventListener("scroll", function () {
+      if (sweepTimer) return;
+      sweepTimer = setTimeout(function () {
+        sweepTimer = null;
+        var curH = window.innerHeight || document.documentElement.clientHeight;
+        pending.forEach(function (item) {
+          if (item.done) return;
+          var r = item.el.getBoundingClientRect();
+          if (r.top <= curH * 0.98) {
+            playItem(item);
+            obs.unobserve(item.el);
+          }
+        });
+      }, 140);
+    }, { passive: true });
+  })();
 })();
