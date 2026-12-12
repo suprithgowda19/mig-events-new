@@ -720,9 +720,11 @@
   if (heroSlides.length > 1) {
     var activeHeroIdx = 0;
     var activeStageIdx = 0;
-    var syncTimer = null;
-    var syncPaused = false;
+    var heroTimer = null;
+    var stageTimer = null;
+    var stagePaused = false;
     var touchStartX = null;
+    var stageVideoFrame = document.getElementById("stageVideoFrame");
 
     var setHeroSlide = function (idx) {
       var nextIdx = (idx + heroSlides.length) % heroSlides.length;
@@ -741,6 +743,7 @@
     var setStageSlide = function (idx) {
       if (!stageSlides.length) return;
       var nextIdx = (idx + stageSlides.length) % stageSlides.length;
+      var activeEl = stageSlides[nextIdx];
       stageSlides.forEach(function (slide, i) {
         slide.classList.toggle("is-active", i === nextIdx);
       });
@@ -748,7 +751,6 @@
         var on = i === nextIdx;
         tab.classList.toggle("is-active", on);
         tab.setAttribute("aria-selected", on ? "true" : "false");
-        // Retrigger smooth progress animation on tab selection
         var bar = tab.querySelector(".mig-stage__tab-bar");
         if (bar && on) {
           bar.style.animation = "none";
@@ -756,61 +758,92 @@
           bar.style.animation = "";
         }
       });
-      if (stageCaptionTitle) stageCaptionTitle.textContent = stageSlides[nextIdx].getAttribute("data-title") || "";
-      if (stageCaptionSub) stageCaptionSub.textContent = stageSlides[nextIdx].getAttribute("data-sub") || "";
+      var title = activeEl.getAttribute("data-title") || "";
+      var sub = activeEl.getAttribute("data-sub") || "";
+      var videoId = activeEl.getAttribute("data-video") || "";
+      var startSec = activeEl.getAttribute("data-start") || "0";
+      if (stageCaptionTitle) stageCaptionTitle.textContent = title;
+      if (stageCaptionSub) stageCaptionSub.textContent = sub;
+      if (stageVideoFrame && videoId) {
+        var nextSrc = "https://www.youtube.com/embed/" + videoId +
+          "?autoplay=1&mute=1&loop=1&playlist=" + videoId +
+          "&start=" + startSec + "&playsinline=1&rel=0&modestbranding=1";
+        if (stageVideoFrame.getAttribute("src") !== nextSrc) {
+          stageVideoFrame.setAttribute("src", nextSrc);
+        }
+        stageVideoFrame.setAttribute("title", title + " Video");
+      }
       activeStageIdx = nextIdx;
     };
 
-    var stopSyncClock = function () {
-      if (syncTimer) {
-        clearInterval(syncTimer);
-        syncTimer = null;
+    var stopHeroClock = function () {
+      if (heroTimer) {
+        clearInterval(heroTimer);
+        heroTimer = null;
+      }
+    };
+
+    var startHeroClock = function () {
+      stopHeroClock();
+      heroTimer = setInterval(function () {
+        setHeroSlide(activeHeroIdx + 1);
+      }, 3000);
+    };
+
+    var stopStageClock = function () {
+      if (stageTimer) {
+        clearInterval(stageTimer);
+        stageTimer = null;
       }
       if (celebStage) celebStage.classList.add("is-paused");
     };
 
-    var startSyncClock = function () {
-      stopSyncClock();
-      if (syncPaused) return;
+    var startStageClock = function () {
+      stopStageClock();
+      if (stagePaused) return;
       if (celebStage) celebStage.classList.remove("is-paused");
-      syncTimer = setInterval(function () {
-        setHeroSlide(activeHeroIdx + 1);
+      stageTimer = setInterval(function () {
         setStageSlide(activeStageIdx + 1);
-      }, 3000);
+      }, 12000);
     };
 
     var heroBar = document.getElementById("heroCarousel");
     if (heroBar) {
-      heroBar.addEventListener("mouseenter", stopSyncClock);
-      heroBar.addEventListener("mouseleave", startSyncClock);
+      heroBar.addEventListener("mouseenter", stopHeroClock);
+      heroBar.addEventListener("mouseleave", startHeroClock);
     }
 
-    if (heroPrevBtn) heroPrevBtn.addEventListener("click", function () { setHeroSlide(activeHeroIdx - 1); startSyncClock(); });
-    if (heroNextBtn) heroNextBtn.addEventListener("click", function () { setHeroSlide(activeHeroIdx + 1); startSyncClock(); });
+    if (celebStage) {
+      celebStage.addEventListener("mouseenter", stopStageClock);
+      celebStage.addEventListener("mouseleave", startStageClock);
+    }
+
+    if (heroPrevBtn) heroPrevBtn.addEventListener("click", function () { setHeroSlide(activeHeroIdx - 1); startHeroClock(); });
+    if (heroNextBtn) heroNextBtn.addEventListener("click", function () { setHeroSlide(activeHeroIdx + 1); startHeroClock(); });
     heroDots.forEach(function (dot) {
       dot.addEventListener("click", function () {
         var t = parseInt(dot.getAttribute("data-slide"), 10);
-        if (!isNaN(t)) { setHeroSlide(t); startSyncClock(); }
+        if (!isNaN(t)) { setHeroSlide(t); startHeroClock(); }
       });
     });
 
-    if (stagePrevBtn) stagePrevBtn.addEventListener("click", function () { setStageSlide(activeStageIdx - 1); startSyncClock(); });
-    if (stageNextBtn) stageNextBtn.addEventListener("click", function () { setStageSlide(activeStageIdx + 1); startSyncClock(); });
+    if (stagePrevBtn) stagePrevBtn.addEventListener("click", function () { setStageSlide(activeStageIdx - 1); startStageClock(); });
+    if (stageNextBtn) stageNextBtn.addEventListener("click", function () { setStageSlide(activeStageIdx + 1); startStageClock(); });
     stageTabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
         var t = parseInt(tab.getAttribute("data-stage"), 10);
-        if (!isNaN(t)) { setStageSlide(t); startSyncClock(); }
+        if (!isNaN(t)) { setStageSlide(t); startStageClock(); }
       });
     });
 
     if (stageToggleBtn) {
       stageToggleBtn.addEventListener("click", function () {
-        syncPaused = !syncPaused;
-        stageToggleBtn.setAttribute("aria-pressed", syncPaused ? "true" : "false");
-        stageToggleBtn.setAttribute("aria-label", syncPaused ? "Resume celebrity spotlight" : "Pause celebrity spotlight");
-        stageToggleBtn.innerHTML = syncPaused ? '<i class="fa-solid fa-play"></i>' : '<i class="fa-solid fa-pause"></i>';
-        if (syncPaused) stopSyncClock();
-        else startSyncClock();
+        stagePaused = !stagePaused;
+        stageToggleBtn.setAttribute("aria-pressed", stagePaused ? "true" : "false");
+        stageToggleBtn.setAttribute("aria-label", stagePaused ? "Resume video switcher" : "Pause video switcher");
+        stageToggleBtn.innerHTML = stagePaused ? '<i class="fa-solid fa-play"></i>' : '<i class="fa-solid fa-pause"></i>';
+        if (stagePaused) stopStageClock();
+        else startStageClock();
       });
     }
 
@@ -824,18 +857,24 @@
         touchStartX = null;
         if (Math.abs(dx) > 45) {
           setHeroSlide(activeHeroIdx + (dx < 0 ? 1 : -1));
-          startSyncClock();
+          startHeroClock();
         }
       }, { passive: true });
     }
 
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stopSyncClock();
-      else startSyncClock();
+      if (document.hidden) {
+        stopHeroClock();
+        stopStageClock();
+      } else {
+        startHeroClock();
+        startStageClock();
+      }
     });
 
     setHeroSlide(0);
     setStageSlide(0);
-    startSyncClock();
+    startHeroClock();
+    startStageClock();
   }
 })();
