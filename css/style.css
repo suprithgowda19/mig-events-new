@@ -3451,7 +3451,6 @@ footer.mig-footer .mig-footer__inner {
   z-index: 1;
   padding: clamp(38px, 4.2vw, 56px) 0;
   background: var(--soft-bg);
-  border-top: 1px solid var(--line);
   color: var(--ink);
 }
 
@@ -3778,4 +3777,136 @@ footer.mig-footer .mig-footer__inner {
     font-size: 9.5px;
     gap: 6px;
   }
+}
+
+/* =========================================================
+   MIG LOGO COLOR FLOW SYSTEM — SEAMLESS CONTINUATION TRANSITIONS
+   Palette anchors pulled directly from the MIG brand mark:
+   Noir #180410 | Deep Plum #2C071E | Berry #782154 | Ember #E04426
+   Each section's bottom edge exact-matches the next section's top.
+   ========================================================= */
+#home .h3d__overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 4, 16, 0.08) 0%,
+    transparent 24%,
+    transparent 62%,
+    rgba(24, 4, 16, 0.44) 90%,
+    rgba(255, 252, 251, 0.96) 100%
+  );
+}
+
+#highlights {
+  background:
+    radial-gradient(62% 58% at 88% 42%, rgba(224, 68, 38, 0.075) 0%, transparent 70%),
+    linear-gradient(180deg, #fffcfb 0%, #fff7f4 58%, #fdf0ec 100%);
+}
+
+#about {
+  background:
+    radial-gradient(56% 52% at 14% 48%, rgba(120, 33, 84, 0.075) 0%, transparent 72%),
+    radial-gradient(48% 50% at 88% 72%, rgba(224, 68, 38, 0.065) 0%, transparent 70%),
+    linear-gradient(180deg, #fdf0ec 0%, #faf0f5 52%, #f7ebf2 100%);
+}
+
+#services {
+  background:
+    radial-gradient(50% 44% at 78% 28%, rgba(44, 7, 30, 0.045) 0%, transparent 68%),
+    radial-gradient(54% 48% at 18% 76%, rgba(224, 68, 38, 0.06) 0%, transparent 70%),
+    linear-gradient(180deg, #f7ebf2 0%, #fffaf8 54%, #fff7f4 100%);
+}
+
+#clients {
+  background:
+    radial-gradient(65% 70% at 50% 52%, rgba(120, 33, 84, 0.07) 0%, transparent 72%),
+    linear-gradient(180deg, #fff7f4 0%, #f9eef4 48%, #f5e5ef 100%);
+}
+
+#portfolio {
+  position: relative;
+  overflow-x: clip;
+  padding-bottom: clamp(68px, 6.8vw, 96px);
+  background:
+    radial-gradient(52% 45% at 22% 35%, rgba(224, 68, 38, 0.07) 0%, transparent 68%),
+    radial-gradient(48% 48% at 82% 72%, rgba(120, 33, 84, 0.08) 0%, transparent 70%),
+    linear-gradient(180deg, #f5e5ef 0%, #fbf0ec 52%, #efe0ea 100%);
+}
+
+#portfolio::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(36px, 4.2vw, 58px);
+  pointer-events: none;
+  z-index: 2;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%2326051a' d='M0,18 C360,62 1080,-10 1440,34 L1440,60 L0,60 Z'/%3E%3C/svg%3E");
+}
+
+#spotlight {
+  position: relative;
+  padding-top: clamp(46px, 5vw, 70px);
+  padding-bottom: clamp(74px, 7.2vw, 102px);
+  background:
+    radial-gradient(46% 62% at 72% 48%, rgba(224, 68, 38, 0.19) 0%, transparent 68%),
+    radial-gradient(50% 55% at 16% 24%, rgba(120, 33, 84, 0.28) 0%, transparent 70%),
+    linear-gradient(180deg, #26051a 0%, #180410 52%, #3a0b27 100%);
+}
+
+#spotlight::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(36px, 4.2vw, 58px);
+  pointer-events: none;
+  z-index: 2;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23fdf1ec' d='M0,34 C420,-6 1020,62 1440,18 L1440,60 L0,60 Z'/%3E%3C/svg%3E");
+}
+
+#testimonials {
+  background:
+    radial-gradient(55% 50% at 84% 38%, rgba(224, 68, 38, 0.065) 0%, transparent 70%),
+    linear-gradient(180deg, #fdf1ec 0%, #fcf6f8 52%, #f8ebf2 100%);
+}
+
+#transformationSlider {
+  background:
+    radial-gradient(58% 54% at 20% 42%, rgba(120, 33, 84, 0.065) 0%, transparent 72%),
+    linear-gradient(180deg, #f8ebf2 0%, #faf3f7 56%, #fcf7f9 100%);
+}
+
+#faq {
+  position: relative;
+  overflow-x: clip;
+  padding-bottom: clamp(68px, 6.8vw, 96px);
+  background:
+    radial-gradient(48% 55% at 18% 45%, rgba(224, 68, 38, 0.055) 0%, transparent 70%),
+    linear-gradient(180deg, #fcf7f9 0%, #fffcfb 54%, #f4e6ee 100%);
+}
+
+#faq::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(36px, 4.2vw, 58px);
+  pointer-events: none;
+  z-index: 2;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%232b061d' d='M0,22 C440,60 1000,-8 1440,28 L1440,60 L0,60 Z'/%3E%3C/svg%3E");
+}
+
+footer.mig-footer {
+  background:
+    linear-gradient(180deg, #2b061d 0%, rgba(56, 6, 38, 0.72) 26%, rgba(38, 3, 25, 0.88) 100%),
+    url("../assets/images/2026/06/CAM04990-scaled.jpg") center / cover no-repeat;
 }
