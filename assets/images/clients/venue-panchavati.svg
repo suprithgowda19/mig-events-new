@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
+  <rect x="20" y="24" width="56" height="52" rx="14" fill="#2C071E"/>
+  <g transform="translate(0, 0)"><path d="M28 64h40M34 64V48c0-9 6-14 14-18 8 4 14 9 14 18v16" fill="none" stroke="#E04426" stroke-width="4" stroke-linecap="round"/></g>
+  <text x="152" y="45" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-weight="800" font-size="14.5" letter-spacing="0.8" fill="#2C071E">PANCHAVATI</text>
+  <text x="152" y="61" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-weight="800" font-size="13" letter-spacing="1.2" fill="#782154">THE PAVILION</text>
+  <text x="152" y="75" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.8" fill="#E04426">ROYAL PAVILION</text>
+</svg>

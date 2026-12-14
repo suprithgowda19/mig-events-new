@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
+  <rect x="40" y="24" width="160" height="52" rx="10" fill="#003DA5"/>
+  <path d="M40 62h160v14H40z" fill="#E31837" clip-path="inset(0 round 10px)"/>
+  <text x="120" y="59" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-weight="900" font-size="38" letter-spacing="1" fill="#fff">max</text>
+</svg>

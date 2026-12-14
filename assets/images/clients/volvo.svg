@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
+  <circle cx="52" cy="54" r="24" fill="none" stroke="#1E293B" stroke-width="4.5"/>
+  <path d="M69 37l12-12m0 0h-11m11 0v11" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="26" y="45" width="52" height="17" fill="#003057"/>
+  <text x="52" y="57" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="10.5" letter-spacing="1.2" fill="#fff">VOLVO</text>
+  <text x="154" y="61" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="28" letter-spacing="4" fill="#003057">VOLVO</text>
+</svg>

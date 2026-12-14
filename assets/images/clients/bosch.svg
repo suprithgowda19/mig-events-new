@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
+  <circle cx="52" cy="50" r="27" fill="none" stroke="#64748B" stroke-width="4.5"/>
+  <circle cx="52" cy="50" r="17" fill="none" stroke="#64748B" stroke-width="3.5"/>
+  <rect x="44" y="34" width="16" height="32" fill="#fff"/>
+  <path d="M44 34v32m16-32v32" stroke="#64748B" stroke-width="3.5"/>
+  <text x="155" y="60" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-weight="900" font-size="30" letter-spacing="1.5" fill="#EA0016">BOSCH</text>
+</svg>

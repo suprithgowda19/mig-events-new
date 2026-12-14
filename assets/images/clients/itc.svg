@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
+  <polygon points="56,22 76,34 76,58 56,70 36,58 36,34" fill="#0B3D91"/>
+  <polygon points="56,31 66,57 46,57" fill="#F59E0B"/>
+  <text x="144" y="61" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-weight="900" font-size="32" letter-spacing="2" fill="#0B3D91">ITC</text>
+  <text x="144" y="75" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-weight="700" font-size="9.5" letter-spacing="3.5" fill="#475569">LIMITED</text>
+</svg>

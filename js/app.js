@@ -952,14 +952,11 @@
     }, 70, 680);
     enqueue(document.querySelector(".drs-form-card"), 44, 0, 0.97, 140, 780);
 
-    // #clients — top marquee sweeps from left, bottom marquee sweeps from right + bifurcated sector cards
-    enqueueGroup(".mig-clients-row", function (idx) {
-      return { x: idx === 0 ? -48 : 48, y: 0, s: 1 };
-    }, 100, 760);
-    enqueue(document.querySelector(".mig-sectors__tabs"), 0, 18, 0.98, 60, 560);
-    enqueueGroup(".mig-sector", function (idx) {
-      return { x: idx % 3 === 0 ? -24 : (idx % 3 === 2 ? 24 : 0), y: 26, s: 0.96 };
-    }, 70, 680);
+    // #clients — bifurcated logo shelves enter alternating left/right
+    enqueue(document.querySelector(".mig-sectors__tabs"), 0, 18, 0.98, 40, 560);
+    enqueueGroup(".mig-sector-shelf", function (idx) {
+      return { x: idx % 2 === 0 ? -38 : 38, y: 18, s: 0.98 };
+    }, 80, 720);
 
     // #spotlight — left editorial & CTAs glide from left, showreel video sweeps from right
     enqueueGroup("#spotlight .drs-wr__eyebrow, #spotlight h2, #spotlight .drs-wr__lead, #spotlight .drs-wr__pills, #spotlight .drs-wr__actions", function () {
@@ -1053,12 +1050,24 @@
     }, { passive: true });
   })();
 
-  // 11. Client Sectors & Venues Interactive Bifurcation Tabs (.mig-sectors)
+  // 11. Client Sectors & Venues Logo Shelves + Filter Tabs (.mig-sector-shelves)
   (function initClientSectorTabs() {
     var grid = document.querySelector("[data-mig-sectors-grid]");
     var tabs = document.querySelectorAll("[data-sector-filter]");
     if (!grid || !tabs.length) return;
-    var cards = Array.prototype.slice.call(grid.querySelectorAll(".mig-sector"));
+    var shelves = Array.prototype.slice.call(grid.querySelectorAll(".mig-sector-shelf"));
+
+    // Clone each single logo group once for seamless infinite scrolling
+    shelves.forEach(function (shelf) {
+      var track = shelf.querySelector(".mig-sector-shelf__track");
+      var orig = shelf.querySelector(".mig-sector-shelf__group");
+      if (track && orig) {
+        var dup = orig.cloneNode(true);
+        dup.setAttribute("aria-hidden", "true");
+        dup.querySelectorAll("img").forEach(function (img) { img.setAttribute("alt", ""); });
+        track.appendChild(dup);
+      }
+    });
 
     tabs.forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -1069,26 +1078,25 @@
           t.setAttribute("aria-selected", on ? "true" : "false");
         });
 
-        grid.classList.toggle("is-filtered", filter !== "all");
-        var shownIdx = 0;
-        cards.forEach(function (card) {
-          var match = filter === "all" || card.getAttribute("data-sector") === filter;
-          card.classList.toggle("is-hidden", !match);
+        shelves.forEach(function (shelf) {
+          var isAll = filter === "all";
+          var match = isAll || shelf.getAttribute("data-sector") === filter;
+          shelf.classList.toggle("is-hidden", !match);
+          shelf.classList.toggle("is-expanded", !isAll && match);
           if (match) {
-            card.style.opacity = "";
-            if (typeof card.animate === "function") {
-              var flAnim = card.animate(
+            shelf.style.opacity = "";
+            if (typeof shelf.animate === "function") {
+              var flAnim = shelf.animate(
                 [
-                  { opacity: 0, transform: "translate3d(0, 14px, 0) scale(0.97)" },
+                  { opacity: 0, transform: "translate3d(0, 14px, 0) scale(0.985)" },
                   { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" }
                 ],
-                { duration: 320, delay: shownIdx * 45, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+                { duration: 340, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
               );
               flAnim.onfinish = function () {
                 try { flAnim.cancel(); } catch (e) {}
               };
             }
-            shownIdx++;
           }
         });
       });
