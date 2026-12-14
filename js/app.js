@@ -952,10 +952,14 @@
     }, 70, 680);
     enqueue(document.querySelector(".drs-form-card"), 44, 0, 0.97, 140, 780);
 
-    // #clients — top marquee sweeps from left, bottom marquee sweeps from right
+    // #clients — top marquee sweeps from left, bottom marquee sweeps from right + bifurcated sector cards
     enqueueGroup(".mig-clients-row", function (idx) {
       return { x: idx === 0 ? -48 : 48, y: 0, s: 1 };
     }, 100, 760);
+    enqueue(document.querySelector(".mig-sectors__tabs"), 0, 18, 0.98, 60, 560);
+    enqueueGroup(".mig-sector", function (idx) {
+      return { x: idx % 3 === 0 ? -24 : (idx % 3 === 2 ? 24 : 0), y: 26, s: 0.96 };
+    }, 70, 680);
 
     // #spotlight — left editorial & CTAs glide from left, showreel video sweeps from right
     enqueueGroup("#spotlight .drs-wr__eyebrow, #spotlight h2, #spotlight .drs-wr__lead, #spotlight .drs-wr__pills, #spotlight .drs-wr__actions", function () {
@@ -1047,5 +1051,47 @@
         });
       }, 140);
     }, { passive: true });
+  })();
+
+  // 11. Client Sectors & Venues Interactive Bifurcation Tabs (.mig-sectors)
+  (function initClientSectorTabs() {
+    var grid = document.querySelector("[data-mig-sectors-grid]");
+    var tabs = document.querySelectorAll("[data-sector-filter]");
+    if (!grid || !tabs.length) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".mig-sector"));
+
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var filter = btn.getAttribute("data-sector-filter") || "all";
+        tabs.forEach(function (t) {
+          var on = t === btn;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+        });
+
+        grid.classList.toggle("is-filtered", filter !== "all");
+        var shownIdx = 0;
+        cards.forEach(function (card) {
+          var match = filter === "all" || card.getAttribute("data-sector") === filter;
+          card.classList.toggle("is-hidden", !match);
+          if (match) {
+            card.style.opacity = "";
+            if (typeof card.animate === "function") {
+              var flAnim = card.animate(
+                [
+                  { opacity: 0, transform: "translate3d(0, 14px, 0) scale(0.97)" },
+                  { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" }
+                ],
+                { duration: 320, delay: shownIdx * 45, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+              );
+              flAnim.onfinish = function () {
+                try { flAnim.cancel(); } catch (e) {}
+              };
+            }
+            shownIdx++;
+          }
+        });
+      });
+    });
   })();
 })();

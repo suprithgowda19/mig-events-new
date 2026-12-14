@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="css/style.css?v=20261212w" />
+  <link rel="stylesheet" href="css/style.css?v=20261214a" />
 </head>
 <body class="home">
 
@@ -509,6 +509,125 @@
             </div>
           </div>
         </div>
+
+      <div class="wrap mig-sectors" aria-label="Bifurcated client portfolio and venues">
+        <div class="mig-sectors__tabs" role="tablist" aria-label="Filter client sectors">
+          <button type="button" class="mig-sectors__tab is-active" data-sector-filter="all" role="tab" aria-selected="true">All Sectors &amp; Venues</button>
+          <button type="button" class="mig-sectors__tab" data-sector-filter="tech-auto" role="tab" aria-selected="false">Tech &amp; Automotive</button>
+          <button type="button" class="mig-sectors__tab" data-sector-filter="real-estate-retail" role="tab" aria-selected="false">Real Estate &amp; Retail</button>
+          <button type="button" class="mig-sectors__tab" data-sector-filter="corp-finance" role="tab" aria-selected="false">Corporate &amp; Finance</button>
+          <button type="button" class="mig-sectors__tab" data-sector-filter="venues" role="tab" aria-selected="false">Marquee Venues</button>
+        </div>
+
+        <div class="mig-sectors__grid" data-mig-sectors-grid>
+          <article class="mig-sector" data-sector="tech-auto">
+            <div class="mig-sector__head">
+              <span class="mig-sector__icon" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span>
+              <span class="mig-sector__count">8 Leaders</span>
+            </div>
+            <h3>Technology &amp; Enterprise Solutions</h3>
+            <ul class="mig-sector__chips">
+              <li>HP</li>
+              <li>HPE</li>
+              <li>Intel</li>
+              <li>Accenture</li>
+              <li>Wipro</li>
+              <li>Marvell</li>
+              <li>Juniper Networks</li>
+              <li>Snapwiz</li>
+            </ul>
+          </article>
+
+          <article class="mig-sector" data-sector="tech-auto">
+            <div class="mig-sector__head">
+              <span class="mig-sector__icon" aria-hidden="true"><i class="fa-solid fa-gears"></i></span>
+              <span class="mig-sector__count">8 Leaders</span>
+            </div>
+            <h3>Automotive, Industrial &amp; Engineering</h3>
+            <ul class="mig-sector__chips">
+              <li>Mercedes-Benz</li>
+              <li>Volkswagen</li>
+              <li>Volvo</li>
+              <li>Bosch</li>
+              <li>Schneider Electric</li>
+              <li>Frauscher</li>
+              <li>GE</li>
+              <li>United Technologies</li>
+            </ul>
+          </article>
+
+          <article class="mig-sector" data-sector="real-estate-retail">
+            <div class="mig-sector__head">
+              <span class="mig-sector__icon" aria-hidden="true"><i class="fa-solid fa-city"></i></span>
+              <span class="mig-sector__count">8 Leaders</span>
+            </div>
+            <h3>Real Estate &amp; Infrastructure</h3>
+            <ul class="mig-sector__chips">
+              <li>Sobha</li>
+              <li>Danube</li>
+              <li>Nakheel</li>
+              <li>Brigade Group</li>
+              <li>Trifecta</li>
+              <li>Classic Group</li>
+              <li>Kalpaa Group</li>
+              <li>Power Grid</li>
+            </ul>
+          </article>
+
+          <article class="mig-sector" data-sector="real-estate-retail">
+            <div class="mig-sector__head">
+              <span class="mig-sector__icon" aria-hidden="true"><i class="fa-solid fa-bag-shopping"></i></span>
+              <span class="mig-sector__count">8 Leaders</span>
+            </div>
+            <h3>FMCG, Lifestyle &amp; Retail</h3>
+            <ul class="mig-sector__chips">
+              <li>Coca-Cola</li>
+              <li>Nestl&eacute;</li>
+              <li>ITC</li>
+              <li>Bhima Jewellers</li>
+              <li>Westside</li>
+              <li>Lifestyle</li>
+              <li>Max Fashion</li>
+              <li>People</li>
+            </ul>
+          </article>
+
+          <article class="mig-sector" data-sector="corp-finance">
+            <div class="mig-sector__head">
+              <span class="mig-sector__icon" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
+              <span class="mig-sector__count">8 Leaders</span>
+            </div>
+            <h3>Corporate &amp; Financial Services</h3>
+            <ul class="mig-sector__chips">
+              <li>Wells Fargo</li>
+              <li>Country Club</li>
+              <li>Stratosphere</li>
+              <li>Everfine</li>
+              <li>Manipal Group</li>
+              <li>Jindal</li>
+              <li>JDA</li>
+              <li>Paktolus</li>
+            </ul>
+          </article>
+
+          <article class="mig-sector mig-sector--venue" data-sector="venues">
+            <div class="mig-sector__head">
+              <span class="mig-sector__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+              <span class="mig-sector__count">Execution Footprint</span>
+            </div>
+            <h3>Premier Destination &amp; Marquee Venues</h3>
+            <ul class="mig-sector__chips">
+              <li>Palace Grounds</li>
+              <li>The Tamarind Tree</li>
+              <li>Panchavati The Pavilion</li>
+              <li>Golden Palms Resort</li>
+              <li>J K Grand Arena</li>
+              <li>Peacock Grove</li>
+              <li>Golden Amoon Resort</li>
+            </ul>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- =======================================================
@@ -897,7 +1016,7 @@
   </div>
 
   <script src="js/motion.min.js"></script>
-  <script src="js/hero3d.js?v=20261212w"></script>
-  <script src="js/app.js?v=20261212w"></script>
+  <script src="js/hero3d.js?v=20261214a"></script>
+  <script src="js/app.js?v=20261214a"></script>
 </body>
 </html>
