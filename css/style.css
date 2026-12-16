@@ -374,20 +374,23 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
    ========================================================= */
 .h3d {
   position: relative;
-  height: clamp(500px, 74vh, 660px);
+  height: calc(100vh - 82px);
+  height: calc(100svh - 82px);
+  min-height: 540px;
   display: flex;
   align-items: center;
   overflow: hidden;
   background: transparent;
   color: #fff;
   z-index: 1;
-  padding: 24px 0 88px;
+  padding: 36px 0 96px;
 }
 
 @media (max-width: 720px) {
   .h3d {
-    height: clamp(390px, 56svh, 480px);
-    padding: 16px 0 74px;
+    height: calc(100svh - 124px);
+    min-height: 480px;
+    padding: 20px 0 84px;
   }
 }
 
