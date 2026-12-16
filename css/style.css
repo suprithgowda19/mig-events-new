@@ -140,23 +140,25 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
 .site-brand__meta {
   display: flex;
   flex-direction: column;
+  gap: 2px;
   padding-left: 16px;
   border-left: 1px solid rgba(44, 7, 30, 0.14);
-  line-height: 1.25;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
 .site-brand__meta strong {
-  font-size: 12px;
+  font-size: 16.5px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--berry);
 }
 
 .site-brand__meta span {
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
+  letter-spacing: 0.03em;
   color: var(--muted);
 }
 
@@ -363,10 +365,11 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
     padding-left: 12px;
   }
   .site-brand__meta strong {
-    font-size: 11px;
+    font-size: 14.5px;
+    letter-spacing: 0.08em;
   }
   .site-brand__meta span {
-    font-size: 10.5px;
+    font-size: 12px;
   }
   .nav-menu {
     padding: 4px 8px;
