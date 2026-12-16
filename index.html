@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="css/style.css?v=20261214c" />
+  <link rel="stylesheet" href="css/style.css?v=20261216a" />
 </head>
 <body class="home">
 
@@ -40,28 +40,28 @@
       <nav class="primary-nav" aria-label="Primary Navigation">
         <button type="button" class="drs-mnav-close" aria-label="Close menu">&times;</button>
         <ul class="nav-menu">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About Us</a></li>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about-us.html">About Us</a></li>
           <li class="menu-item--has-children">
             <a href="#services">Services</a>
             <button type="button" class="menu-item__toggle" aria-expanded="false" aria-label="Services submenu">
               <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
             </button>
             <ul class="sub-menu">
-              <li><a href="#services" data-service-modal="corporate">Corporate Events</a></li>
-              <li><a href="#services" data-service-modal="weddings">Weddings &amp; Celebrations</a></li>
-              <li><a href="#services" data-service-modal="mice">MICE Solutions</a></li>
-              <li><a href="#services" data-service-modal="adfilms">Ad Films &amp; Celebrity PR</a></li>
-              <li><a href="#services" data-service-modal="liveshows">Live Shows &amp; Ticketed</a></li>
-              <li><a href="#services" data-service-modal="decor">Decor &amp; Productions</a></li>
+              <li><a href="corporate-events.html">Corporate Events</a></li>
+              <li><a href="weddings.html">Weddings &amp; Celebrations</a></li>
+              <li><a href="mice.html">MICE Solutions</a></li>
+              <li><a href="ad-films-pr-celebrity.html">Ad Films &amp; Celebrity PR</a></li>
+              <li><a href="live-shows-and-ticketed.html">Live Shows &amp; Ticketed</a></li>
+              <li><a href="decor-productions.html">Decor &amp; Productions</a></li>
             </ul>
           </li>
-          <li><a href="#portfolio">Our Works</a></li>
+          <li><a href="our-works.html">Our Works</a></li>
           <li><a href="#spotlight">Showreel</a></li>
           <li><a href="#clients">Clients</a></li>
           <li><a href="#testimonials">Testimonials</a></li>
           <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="contact-us.html">Contact Us</a></li>
         </ul>
       </nav>
 
@@ -917,12 +917,12 @@
           <h2 class="mig-footer__heading">Quick Links</h2>
           <div class="mig-footer__divider"></div>
           <ul class="mig-footer__list">
-            <li><a href="#about"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> About Us</a></li>
+            <li><a href="about-us.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> About Us</a></li>
             <li><a href="#services"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Services</a></li>
-            <li><a href="#portfolio"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Our Works</a></li>
+            <li><a href="our-works.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Our Works</a></li>
             <li><a href="#clients"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Clients</a></li>
             <li><a href="#testimonials"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Testimonials</a></li>
-            <li><a href="#faq"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> FAQ</a></li>
+            <li><a href="contact-us.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Contact Us</a></li>
           </ul>
         </div>
 
@@ -1001,7 +1001,10 @@
         <h3 class="mig-smodal__title"></h3>
         <p class="mig-smodal__desc"></p>
         <ul class="mig-smodal__list"></ul>
-        <button type="button" class="btn-pill" data-smodal-cta>Plan This Event With MIG <i class="fa-solid fa-arrow-right"></i></button>
+        <div class="mig-smodal__actions">
+          <button type="button" class="btn-pill" data-smodal-cta>Plan This Event With MIG <i class="fa-solid fa-arrow-right"></i></button>
+          <a class="mig-smodal__link" href="corporate-events.html" data-smodal-page>Full Page Details <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
       </div>
     </div>
   </div>
@@ -1014,7 +1017,7 @@
   </div>
 
   <script src="js/motion.min.js"></script>
-  <script src="js/hero3d.js?v=20261214c"></script>
-  <script src="js/app.js?v=20261214c"></script>
+  <script src="js/hero3d.js?v=20261216a"></script>
+  <script src="js/app.js?v=20261216a"></script>
 </body>
 </html>

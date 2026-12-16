@@ -323,6 +323,7 @@
       eyebrow: "Corporate Events",
       title: "Corporate Events & Brand Experiences",
       img: "assets/images/2026/07/032A9893-scaled.jpg",
+      url: "corporate-events.html",
       summary: "MIG Events specializes in delivering innovative corporate event solutions that strengthen brands, engage audiences, and create memorable experiences. From conferences and product launches to annual celebrations and employee engagement programs, we execute every event with creativity, precision, and professionalism.",
       highlights: ["Annual Day Celebration", "Brand Activations", "Conferences & Summits", "Dealer & Distributor Meets", "Product Launches", "RNR & Family Day", "Leadership Summits"]
     },
@@ -330,6 +331,7 @@
       eyebrow: "Weddings & Celebrations",
       title: "Complete Wedding Planning & Management",
       img: "assets/images/2026/06/DSC06824-scaled.jpg",
+      url: "weddings.html",
       summary: "MIG Events creates unforgettable wedding celebrations with elegant planning, creative décor, seamless coordination, and memorable experiences. From intimate ceremonies to grand destination weddings, our experienced team handles every ritual and production detail so your family enjoys every moment stress-free.",
       highlights: ["Engagement Ceremony", "Haldi Ceremony", "Mehendi Ceremony", "Sangeet Night", "Wedding Ceremony", "Destination Weddings", "Stage, Floral & DJ Production"]
     },
@@ -337,6 +339,7 @@
       eyebrow: "MICE Solutions",
       title: "Meetings, Incentives, Conferences & Exhibitions",
       img: "assets/images/2026/07/CAM04898-scaled.jpg",
+      url: "mice.html",
       summary: "We deliver seamless MICE experiences designed to connect people, strengthen business relationships, and achieve corporate objectives. From venue selection, travel, and accommodation to delegate management, branding, production, and on-ground execution, every touchpoint is handled end-to-end.",
       highlights: ["Board & Leadership Meets", "Management Retreats & Offsites", "International Conferences", "Incentive Travel & Corporate Tours", "Exhibitions & Trade Shows", "Gala Dinners & Awards Nights"]
     },
@@ -344,6 +347,7 @@
       eyebrow: "Ad Films & Celebrity PR",
       title: "Media, Ad Films & Celebrity Management",
       img: "assets/images/2026/07/DSC08613-scaled.jpg",
+      url: "ad-films-pr-celebrity.html",
       summary: "MIG Events creates powerful ad films and celebrity-led campaigns that capture attention, strengthen brand identity, and connect with audiences. From concept development and shoot production to celebrity collaborations, press conferences, and PR, we build campaigns that get noticed.",
       highlights: ["Ad Film Production", "TV Commercials", "Brand & Corporate Films", "Celebrity Meet & Greet", "Press Conferences", "Celebrity Endorsements & Launches"]
     },
@@ -351,6 +355,7 @@
       eyebrow: "Live Shows & Ticketed",
       title: "Live Concerts, Comedy & Ticketed Shows",
       img: "assets/images/2026/06/Hero-Music.jpg",
+      url: "live-shows-and-ticketed.html",
       summary: "We craft high-energy live shows and ticketed experiences that bring massive audiences together through entertainment, music, and unforgettable moments. From artist management and ticketing to mega-stage production, promotions, and crowd logistics, every show delivers seamless impact.",
       highlights: ["Live Concerts & Music Festivals", "Comedy & Cultural Shows", "Artist & Talent Management", "Influencer Campaigns", "Ticketing & Venue Operations", "Full Stage & Crowd Logistics"]
     },
@@ -358,6 +363,7 @@
       eyebrow: "Decor & Productions",
       title: "Stage Design, Lighting, Sound & AV Production",
       img: "assets/images/2026/07/DSC03549-scaled.jpg",
+      url: "decor-productions.html",
       summary: "MIG Events transforms venues into extraordinary environments. From custom stage fabrication and floral/thematic décor to trussing, concert-grade audio, intelligent lighting design, LED walls, and projection mapping, our in-house production team brings every element together.",
       highlights: ["Sound & Audio Production", "Stage & Set Fabrication", "Lighting & Light Design", "LED Walls & Visual Display", "AV & Projection Mapping", "Truss & Rigging"]
     }
@@ -387,6 +393,8 @@
         li.textContent = h;
         ul.appendChild(li);
       });
+      var linkEl = sModal.querySelector("[data-smodal-page]");
+      if (linkEl && data.url) linkEl.href = data.url;
       sModal.classList.add("is-open");
       sModal.setAttribute("aria-hidden", "false");
     });
@@ -978,6 +986,15 @@
     // #contact footer — 4 columns rise in sequence
     enqueueGroup(".mig-footer__col", function () { return { x: 0, y: 26, s: 0.98 }; }, 85, 640);
 
+    // Subpage components (About Us, 6 Services, Our Works, Contact Us)
+    enqueue(document.querySelector(".mig-subsplit__photo"), 44, 0, 0.96, 80, 760);
+    enqueue(document.querySelector(".mig-subsplit__copy"), -36, 0, 0.98, 40, 700);
+    enqueueGroup(".mig-subcard", function (idx) { return { x: idx % 3 === 0 ? -24 : (idx % 3 === 2 ? 24 : 0), y: 24, s: 0.96 }; }, 65, 640);
+    enqueueGroup(".mig-scope-item", function () { return { x: 0, y: 18, s: 0.97 }; }, 35, 520);
+    enqueueGroup(".mig-gallery-item", function (idx) { return { x: idx % 2 === 0 ? -22 : 22, y: 20, s: 0.96 }; }, 65, 640);
+    enqueueGroup(".mig-vid-card", function (idx) { return { x: idx % 2 === 0 ? -24 : 24, y: 22, s: 0.96 }; }, 85, 680);
+    enqueueGroup(".mig-contact-card", function () { return { x: -28, y: 0, s: 0.98 }; }, 75, 640);
+
     function playItem(item) {
       if (item.done) return;
       item.done = true;
@@ -1048,7 +1065,38 @@
         });
       }, 140);
     }, { passive: true });
+    // 12. Portfolio Gallery Filter Tabs (our-works.html)
+  (function initWorksTabs() {
+    var worksGrid = document.querySelector("[data-mig-works-grid]");
+    var tabs = document.querySelectorAll("[data-works-filter]");
+    if (!worksGrid || !tabs.length) return;
+    var items = Array.prototype.slice.call(worksGrid.querySelectorAll(".mig-gallery-item"));
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var filter = btn.getAttribute("data-works-filter") || "all";
+        tabs.forEach(function (t) {
+          var on = t === btn;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        items.forEach(function (item, idx) {
+          var match = filter === "all" || item.getAttribute("data-cat") === filter;
+          item.classList.toggle("is-hidden", !match);
+          if (match) {
+            item.style.opacity = "";
+            if (typeof item.animate === "function") {
+              var wa = item.animate(
+                [{ opacity: 0, transform: "translate3d(0,16px,0) scale(0.97)" }, { opacity: 1, transform: "translate3d(0,0,0) scale(1)" }],
+                { duration: 340, delay: (idx % 6) * 40, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+              );
+              wa.onfinish = function () { try { wa.cancel(); } catch (e) {} };
+            }
+          }
+        });
+      });
+    });
   })();
+})();
 
   // 11. Client Sectors & Venues Logo Shelves + Filter Tabs (.mig-sector-shelves)
   (function initClientSectorTabs() {
@@ -1096,6 +1144,68 @@
               flAnim.onfinish = function () {
                 try { flAnim.cancel(); } catch (e) {}
               };
+            }
+          }
+        });
+      });
+    });
+    // 12. Portfolio Gallery Filter Tabs (our-works.html)
+  (function initWorksTabs() {
+    var worksGrid = document.querySelector("[data-mig-works-grid]");
+    var tabs = document.querySelectorAll("[data-works-filter]");
+    if (!worksGrid || !tabs.length) return;
+    var items = Array.prototype.slice.call(worksGrid.querySelectorAll(".mig-gallery-item"));
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var filter = btn.getAttribute("data-works-filter") || "all";
+        tabs.forEach(function (t) {
+          var on = t === btn;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        items.forEach(function (item, idx) {
+          var match = filter === "all" || item.getAttribute("data-cat") === filter;
+          item.classList.toggle("is-hidden", !match);
+          if (match) {
+            item.style.opacity = "";
+            if (typeof item.animate === "function") {
+              var wa = item.animate(
+                [{ opacity: 0, transform: "translate3d(0,16px,0) scale(0.97)" }, { opacity: 1, transform: "translate3d(0,0,0) scale(1)" }],
+                { duration: 340, delay: (idx % 6) * 40, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+              );
+              wa.onfinish = function () { try { wa.cancel(); } catch (e) {} };
+            }
+          }
+        });
+      });
+    });
+  })();
+})();
+  // 12. Portfolio Gallery Filter Tabs (our-works.html)
+  (function initWorksTabs() {
+    var worksGrid = document.querySelector("[data-mig-works-grid]");
+    var tabs = document.querySelectorAll("[data-works-filter]");
+    if (!worksGrid || !tabs.length) return;
+    var items = Array.prototype.slice.call(worksGrid.querySelectorAll(".mig-gallery-item"));
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var filter = btn.getAttribute("data-works-filter") || "all";
+        tabs.forEach(function (t) {
+          var on = t === btn;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        items.forEach(function (item, idx) {
+          var match = filter === "all" || item.getAttribute("data-cat") === filter;
+          item.classList.toggle("is-hidden", !match);
+          if (match) {
+            item.style.opacity = "";
+            if (typeof item.animate === "function") {
+              var wa = item.animate(
+                [{ opacity: 0, transform: "translate3d(0,16px,0) scale(0.97)" }, { opacity: 1, transform: "translate3d(0,0,0) scale(1)" }],
+                { duration: 340, delay: (idx % 6) * 40, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+              );
+              wa.onfinish = function () { try { wa.cancel(); } catch (e) {} };
             }
           }
         });
