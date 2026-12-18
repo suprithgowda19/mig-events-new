@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="css/style.css?v=20261216h" />
+  <link rel="stylesheet" href="css/style.css?v=20261218b" />
 </head>
 <body class="home">
 
@@ -68,12 +68,12 @@
 
       <div class="header-actions">
         <a class="header-phone" href="tel:+916366225477"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 63662 25477</a>
-        <a class="header-cta" href="#enquiry-form">Get a Quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="header-cta" href="#enquiry-form" data-quote-modal>Get a Quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <div class="header-social" aria-label="Social Links">
-          <a href="https://www.facebook.com/share/19HDVgYngK/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="http://instagram.com/migeventsindia?igsh=MXNsc2Jyd3RoN2dtdw==" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://www.linkedin.com/in/mig-events-644532415/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://wa.me/916366225477" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://www.facebook.com/share/19HDVgYngK/" target="_blank" rel="noopener noreferrer" aria-label="MIG Events on Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/migeventsindia?igsh=MXNsc2Jyd3RoN2dtdw==" target="_blank" rel="noopener noreferrer" aria-label="MIG Events on Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/mig-events-644532415/" target="_blank" rel="noopener noreferrer" aria-label="MIG Events on LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="https://wa.me/916366225477?text=Hi%2C%20I%20have%20an%20event%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
@@ -291,7 +291,7 @@
                   <span>Events Executed</span>
                 </div>
                 <div class="mig-about__metric">
-                  <strong>2,000+</strong>
+                  <strong>1,000+</strong>
                   <span>Happy Clients</span>
                 </div>
               </div>
@@ -336,7 +336,6 @@
           <div class="drs-acc__cards">
             <article class="acc-card" data-service-modal="corporate">
               <img src="assets/images/2026/07/032A9893-scaled.jpg" alt="Corporate Events by MIG Events" />
-              <span class="acc-card__num">01</span>
               <div class="acc-card__body">
                 <div>
                   <h3>Corporate Events</h3>
@@ -348,7 +347,6 @@
 
             <article class="acc-card" data-service-modal="weddings">
               <img src="assets/images/2026/06/DSC06824-scaled.jpg" alt="Weddings and Engagements by MIG Events" />
-              <span class="acc-card__num">02</span>
               <div class="acc-card__body">
                 <div>
                   <h3>Weddings &amp; Engagements</h3>
@@ -360,7 +358,6 @@
 
             <article class="acc-card" data-service-modal="mice">
               <img src="assets/images/2026/07/CAM04898-scaled.jpg" alt="MICE Solutions and Corporate Conferences by MIG Events" />
-              <span class="acc-card__num">03</span>
               <div class="acc-card__body">
                 <div>
                   <h3>MICE Solutions</h3>
@@ -372,7 +369,6 @@
 
             <article class="acc-card" data-service-modal="adfilms">
               <img src="assets/images/2026/07/DSC08613-scaled.jpg" alt="Ad Films and Celebrity PR by MIG Events" />
-              <span class="acc-card__num">04</span>
               <div class="acc-card__body">
                 <div>
                   <h3>Ad Films &amp; Celebrity PR</h3>
@@ -384,7 +380,6 @@
 
             <article class="acc-card" data-service-modal="liveshows">
               <img src="assets/images/2026/06/Hero-Music.jpg" alt="Live Shows and Ticketed Concerts by MIG Events" />
-              <span class="acc-card__num">05</span>
               <div class="acc-card__body">
                 <div>
                   <h3>Live Shows &amp; Ticketed</h3>
@@ -396,7 +391,6 @@
 
             <article class="acc-card" data-service-modal="decor">
               <img src="assets/images/2026/07/DSC03549-scaled.jpg" alt="Decor and Stage Productions by MIG Events" />
-              <span class="acc-card__num">06</span>
               <div class="acc-card__body">
                 <div>
                   <h3>Decor &amp; Productions</h3>
@@ -430,28 +424,16 @@
               </div>
 
               <div class="mig-field">
-                <label for="f-city">Event City / Venue</label>
-                <input id="f-city" name="city" type="text" placeholder="Bengaluru, Mumbai, Dubai, etc." />
+                <label for="f-city">City</label>
+                <input id="f-city" name="city" type="text" placeholder="Bengaluru, Mumbai, Dubai..." />
               </div>
 
               <div class="mig-field">
                 <label for="f-type">Event Category <span>*</span></label>
-                <select id="f-type" name="event_type" required>
-                  <option value="">Select event category</option>
-                  <option value="Corporate Events">Corporate Events &amp; Launches</option>
-                  <option value="Weddings &amp; Celebrations">Weddings &amp; Engagements</option>
-                  <option value="MICE">MICE (Conferences, Incentives &amp; Exhibitions)</option>
-                  <option value="Ad Films &amp; Celebrity PR">Ad Films &amp; Celebrity PR</option>
-                  <option value="Live Shows &amp; Ticketed">Live Shows &amp; Concerts</option>
-                  <option value="Decor &amp; Productions">Decor, Stage &amp; AV Production</option>
-                </select>
+                <input id="f-type" name="event_type" type="text" placeholder="Corporate, Wedding, MICE, Launch" required />
               </div>
 
               <button type="submit" class="mig-submit">Request Event Proposal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-              <div class="drs-form-card__trust">
-                <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Direct Director Callback</span>
-                <span><i class="fa-solid fa-sliders" aria-hidden="true"></i> In-House AV &amp; Staging</span>
-              </div>
               <div id="mig-form-status" class="mig-form-status" role="status"></div>
             </form>
           </div>
@@ -491,15 +473,15 @@
             <div class="mig-sector-shelf__rail">
               <div class="mig-sector-shelf__track mig-sector-shelf__track--fwd">
                 <div class="mig-sector-shelf__group">
-                  <div class="client-logo-box"><img src="assets/images/clients/hp.svg" alt="HP" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/hp.svg?v=20261218b" alt="HP" decoding="async" /></div>
                   <div class="client-logo-box"><img src="assets/images/2026/07/1.png" alt="Hewlett Packard Enterprise" decoding="async" /></div>
                   <div class="client-logo-box"><img src="assets/images/2026/07/5-300x184.png" alt="Microsoft" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/intel.svg" alt="Intel" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/accenture.svg" alt="Accenture" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/wipro.svg" alt="Wipro" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/marvell.svg" alt="Marvell" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/juniper.svg" alt="Juniper Networks" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/snapwiz.svg" alt="Snapwiz" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/intel.svg?v=20261218b" alt="Intel" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/accenture.svg?v=20261218b" alt="Accenture" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/wipro.svg?v=20261218b" alt="Wipro" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/marvell.svg?v=20261218b" alt="Marvell" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/juniper.svg?v=20261218b" alt="Juniper Networks" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/snapwiz.svg?v=20261218b" alt="Snapwiz" decoding="async" /></div>
                 </div>
               </div>
             </div>
@@ -516,15 +498,15 @@
               <div class="mig-sector-shelf__track mig-sector-shelf__track--rev">
                 <div class="mig-sector-shelf__group">
                   <div class="client-logo-box"><img src="assets/images/2026/07/8-300x184.png" alt="Mercedes-Benz" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/vw.svg" alt="Volkswagen" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/volvo.svg" alt="Volvo" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/vw.svg?v=20261218b" alt="Volkswagen" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/volvo.svg?v=20261218b" alt="Volvo" decoding="async" /></div>
                   <div class="client-logo-box"><img src="assets/images/2026/07/10.png" alt="KIA" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/bosch.svg" alt="Bosch" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/bosch.svg?v=20261218b" alt="Bosch" decoding="async" /></div>
                   <div class="client-logo-box"><img src="assets/images/2026/07/11.png" alt="Siemens" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/schneider.svg" alt="Schneider Electric" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/frauscher.svg" alt="Frauscher" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/ge.svg" alt="GE" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/utc.svg" alt="United Technologies" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/schneider.svg?v=20261218b" alt="Schneider Electric" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/frauscher.svg?v=20261218b" alt="Frauscher" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/ge.svg?v=20261218b" alt="GE" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/utc.svg?v=20261218b" alt="United Technologies" decoding="async" /></div>
                   <div class="client-logo-box"><img src="assets/images/2026/07/7.png" alt="Snyder" decoding="async" /></div>
                 </div>
               </div>
@@ -542,14 +524,14 @@
               <div class="mig-sector-shelf__track mig-sector-shelf__track--fwd">
                 <div class="mig-sector-shelf__group">
                   <div class="client-logo-box"><img src="assets/images/2026/07/6.png" alt="Prestige Group" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/sobha.svg" alt="Sobha" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/danube.svg" alt="Danube Properties" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/nakheel.svg" alt="Nakheel" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/brigade.svg" alt="Brigade Group" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/trifecta.svg" alt="Trifecta" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/classic.svg" alt="Classic Group" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/kalpaa.svg" alt="Kalpaa Group" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/powergrid.svg" alt="Power Grid" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/sobha.svg?v=20261218b" alt="Sobha" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/danube.svg?v=20261218b" alt="Danube Properties" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/nakheel.svg?v=20261218b" alt="Nakheel" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/brigade.svg?v=20261218b" alt="Brigade Group" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/trifecta.svg?v=20261218b" alt="Trifecta" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/classic.svg?v=20261218b" alt="Classic Group" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/kalpaa.svg?v=20261218b" alt="Kalpaa Group" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/powergrid.svg?v=20261218b" alt="Power Grid" decoding="async" /></div>
                 </div>
               </div>
             </div>
@@ -565,14 +547,14 @@
             <div class="mig-sector-shelf__rail">
               <div class="mig-sector-shelf__track mig-sector-shelf__track--rev">
                 <div class="mig-sector-shelf__group">
-                  <div class="client-logo-box"><img src="assets/images/clients/cocacola.svg" alt="Coca-Cola" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/nestle.svg" alt="Nestl&eacute;" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/itc.svg" alt="ITC" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/bhima.svg" alt="Bhima Jewellers" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/westside.svg" alt="Westside" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/lifestyle.svg" alt="Lifestyle" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/max.svg" alt="Max Fashion" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/people.svg" alt="People" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/cocacola.svg?v=20261218b" alt="Coca-Cola" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/nestle.svg?v=20261218b" alt="Nestl&eacute;" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/itc.svg?v=20261218b" alt="ITC" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/bhima.svg?v=20261218b" alt="Bhima Jewellers" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/westside.svg?v=20261218b" alt="Westside" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/lifestyle.svg?v=20261218b" alt="Lifestyle" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/max.svg?v=20261218b" alt="Max Fashion" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/people.svg?v=20261218b" alt="People" decoding="async" /></div>
                   <div class="client-logo-box"><img src="assets/images/2026/07/9.png" alt="Zydus" decoding="async" /></div>
                 </div>
               </div>
@@ -590,13 +572,13 @@
               <div class="mig-sector-shelf__track mig-sector-shelf__track--fwd">
                 <div class="mig-sector-shelf__group">
                   <div class="client-logo-box"><img src="assets/images/2026/07/2.png" alt="Wells Fargo" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/countryclub.svg" alt="Country Club" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/countryclub.svg?v=20261218b" alt="Country Club" decoding="async" /></div>
                   <div class="client-logo-box"><img src="assets/images/2026/07/4-300x184.png" alt="Stratosphere" decoding="async" /></div>
                   <div class="client-logo-box"><img src="assets/images/2026/07/3-300x184.png" alt="Everfine" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/manipal.svg" alt="Manipal Group" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/jindal.svg" alt="Jindal" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/jda.svg" alt="JDA" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/paktolus.svg" alt="Paktolus" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/manipal.svg?v=20261218b" alt="Manipal Group" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/jindal.svg?v=20261218b" alt="Jindal" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/jda.svg?v=20261218b" alt="JDA" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/paktolus.svg?v=20261218b" alt="Paktolus" decoding="async" /></div>
                 </div>
               </div>
             </div>
@@ -612,13 +594,13 @@
             <div class="mig-sector-shelf__rail">
               <div class="mig-sector-shelf__track mig-sector-shelf__track--rev">
                 <div class="mig-sector-shelf__group">
-                  <div class="client-logo-box"><img src="assets/images/clients/venue-palace.svg" alt="Palace Grounds" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/venue-tamarind.svg" alt="The Tamarind Tree" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/venue-panchavati.svg" alt="Panchavati The Pavilion" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/venue-golden-palms.svg?v=20261214c" alt="Golden Palms Resort" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/venue-jk-grand.svg" alt="J K Grand Arena" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/venue-peacock.svg" alt="Peacock Grove" decoding="async" /></div>
-                  <div class="client-logo-box"><img src="assets/images/clients/venue-golden-amoon.svg" alt="Golden Amoon Resort" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/venue-palace.svg?v=20261218b" alt="Palace Grounds" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/venue-tamarind.svg?v=20261218b" alt="The Tamarind Tree" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/venue-panchavati.svg?v=20261218b" alt="Panchavati The Pavilion" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/venue-golden-palms.svg?v=20261218b" alt="Golden Palms Resort" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/venue-jk-grand.svg?v=20261218b" alt="J K Grand Arena" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/venue-peacock.svg?v=20261218b" alt="Peacock Grove" decoding="async" /></div>
+                  <div class="client-logo-box"><img src="assets/images/clients/venue-golden-amoon.svg?v=20261218b" alt="Golden Amoon Resort" decoding="async" /></div>
                 </div>
               </div>
             </div>
@@ -786,6 +768,7 @@
               <button type="button" class="drs-ps__dot" aria-label="Slide 3"></button>
               <button type="button" class="drs-ps__dot" aria-label="Slide 4"></button>
             </div>
+            <span class="drs-ps__count" aria-live="polite">01 / 04</span>
             <button type="button" class="drs-ps__nav drs-ps__next" aria-label="Next testimonial"><i class="fa-solid fa-chevron-right"></i></button>
           </div>
         </div>
@@ -863,8 +846,8 @@
               <strong>Have a custom brief or urgent timeline?</strong>
               <p>Talk directly with our event directors for tailored staging, budgets, and venue feasibility.</p>
               <div class="h3f__help-actions">
-                <a class="btn-pill" href="#enquiry-form">Get a Quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                <a class="h3f__wa" href="https://wa.me/916366225477?text=Hi%2C%20I%20have%20an%20event%20question." target="_blank" rel="noopener">
+                <a class="btn-pill" href="#enquiry-form" data-quote-modal>Get a Quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                <a class="h3f__wa" href="https://wa.me/916366225477?text=Hi%2C%20I%20have%20an%20event%20question." target="_blank" rel="noopener noreferrer">
                   <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us
                 </a>
               </div>
@@ -899,40 +882,68 @@
   </main>
 
   <!-- =======================================================
-       11. DARK STAGE BACKDROP + FROSTED GLASS FOOTER (EDIFY-EXACT)
+       11. ARCHITECTURAL STUDIO FOOTER (.mig-footer)
        ======================================================= -->
   <footer class="mig-footer" id="contact" data-h3d-tone="dark">
-    <div class="mig-footer__main">
-      <div class="mig-footer__inner">
+    <div class="mig-footer__shell">
+      <div class="mig-footer__cta">
+        <div>
+          <p class="mig-footer__cta-eyebrow">Ready to Make It Great?</p>
+          <h2 class="mig-footer__cta-title">Let&rsquo;s Plan Your Next <em>Unforgettable</em> Experience</h2>
+        </div>
+        <div class="mig-footer__cta-actions">
+          <a class="btn-pill" href="#enquiry-form" data-quote-modal>Get a Quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mig-footer__btn-ghost" href="tel:+916366225477"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 63662 25477</a>
+        </div>
+      </div>
+
+      <div class="mig-footer__grid">
         <div class="mig-footer__col mig-footer__col--about">
-          <h2 class="mig-footer__heading">About MIG</h2>
-          <div class="mig-footer__divider"></div>
+          <div class="mig-footer__brand-pill">
+            <img src="assets/images/2026/06/mig.png" alt="MIG Events and Productions" />
+          </div>
           <p class="mig-footer__text">
-            MIG stands for Make It Great. We transform ideas into thoughtfully planned, seamlessly executed and memorable experiences across Corporate Events, Weddings, MICE, Ad Films &amp; Celebrity PR, Live Shows, and Decor &amp; Productions.
+            MIG stands for Make It Great. Turning corporate summits, destination weddings, MICE conferences, ad films, and arena concerts into unforgettable experiences across India &amp; the UAE.
           </p>
+          <div class="mig-footer__social" aria-label="Footer Social Links">
+            <a href="https://www.facebook.com/share/19HDVgYngK/" aria-label="MIG Events on Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/migeventsindia?igsh=MXNsc2Jyd3RoN2dtdw==" aria-label="MIG Events on Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/mig-events-644532415/" aria-label="MIG Events on LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://wa.me/916366225477?text=Hi%2C%20I%20have%20an%20event%20enquiry." aria-label="MIG Events on WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+          </div>
         </div>
 
-        <div class="mig-footer__col mig-footer__col--links">
-          <h2 class="mig-footer__heading">Quick Links</h2>
-          <div class="mig-footer__divider"></div>
+        <div class="mig-footer__col">
+          <h3 class="mig-footer__heading">Explore</h3>
           <ul class="mig-footer__list">
             <li><a href="about-us.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> About Us</a></li>
-            <li><a href="#services"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Services</a></li>
             <li><a href="our-works.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Our Works</a></li>
             <li><a href="#clients"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Clients</a></li>
             <li><a href="#testimonials"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Testimonials</a></li>
+            <li><a href="#faq"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> FAQ&rsquo;s</a></li>
             <li><a href="contact-us.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Contact Us</a></li>
           </ul>
         </div>
 
-        <div class="mig-footer__col mig-footer__col--contact">
-          <h2 class="mig-footer__heading">Contact Info</h2>
-          <div class="mig-footer__divider"></div>
-          <ul class="mig-footer__list mig-footer__list--contact">
+        <div class="mig-footer__col">
+          <h3 class="mig-footer__heading">Services</h3>
+          <ul class="mig-footer__list">
+            <li><a href="corporate-events.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Corporate Events</a></li>
+            <li><a href="weddings.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Weddings &amp; Celebrations</a></li>
+            <li><a href="mice.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> MICE Solutions</a></li>
+            <li><a href="ad-films-pr-celebrity.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Ad Films &amp; Celebrity PR</a></li>
+            <li><a href="live-shows-and-ticketed.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Live Shows &amp; Ticketed</a></li>
+            <li><a href="decor-productions.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Decor &amp; Productions</a></li>
+          </ul>
+        </div>
+
+        <div class="mig-footer__col">
+          <h3 class="mig-footer__heading">Bengaluru &amp; UAE</h3>
+          <ul class="mig-footer__list">
             <li>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=56+3rd+Main+Road+Marenahalli+JP+Nagar+Phase+2+Bengaluru+560078" target="_blank" rel="noopener">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=56+3rd+Main+Road+Marenahalli+JP+Nagar+Phase+2+Bengaluru+560078" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                <span><strong>Bengaluru HQ</strong><br />56, 3rd Main Road Marenahalli, JP Nagar Phase 2, Bengaluru - 560078, Karnataka, India</span>
+                <span><strong>Bengaluru HQ</strong><br />56, 3rd Main Road Marenahalli, JP Nagar Phase 2, Bengaluru &ndash; 560078</span>
               </a>
             </li>
             <li>
@@ -949,22 +960,14 @@
             </li>
           </ul>
         </div>
-
-        <div class="mig-footer__col mig-footer__col--social">
-          <h2 class="mig-footer__heading">Connect &amp; Follow</h2>
-          <div class="mig-footer__divider"></div>
-          <div class="mig-footer__social">
-            <a href="https://www.facebook.com/share/19HDVgYngK/" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-            <a href="http://instagram.com/migeventsindia?igsh=MXNsc2Jyd3RoN2dtdw==" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-            <a href="https://www.linkedin.com/in/mig-events-644532415/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-            <a href="https://wa.me/916366225477?text=Hi%2C%20I%20have%20an%20event%20enquiry." aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
-          </div>
-        </div>
       </div>
     </div>
 
     <div class="mig-footer__bottom">
-      <p>&copy; MIG Events and Productions 2026. All Rights Reserved</p>
+      <div class="mig-footer__bottom-inner">
+        <p>&copy; 2026 MIG Events and Productions. All Rights Reserved.</p>
+        <span class="mig-footer__hubs">Bengaluru &middot; Mumbai &middot; Dubai &middot; Abu Dhabi</span>
+      </div>
     </div>
   </footer>
 
@@ -1015,8 +1018,51 @@
     </div>
   </div>
 
+  <div id="mig-quote-modal" class="mig-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mq-heading">
+    <div class="mig-modal__dialog mig-modal__dialog--quote">
+      <button type="button" class="mig-modal__close" aria-label="Close quote form">&times;</button>
+      <div class="drs-form-card">
+        <span class="drs-form-card__badge"><i class="fa-solid fa-bolt" aria-hidden="true"></i> 24h Custom Proposal</span>
+        <h3 id="mq-heading">Start Planning Your <em>Event</em></h3>
+        <p class="drs-form-card__sub">Share your vision with our Bengaluru &amp; UAE production directors.</p>
+
+        <form id="mig-quote-form" class="mig-form" novalidate>
+          <div class="mig-field">
+            <label for="mq-name">Your Name <span>*</span></label>
+            <input id="mq-name" name="client_name" type="text" placeholder="Full name or company" required />
+          </div>
+
+          <div class="mig-form__row2">
+            <div class="mig-field">
+              <label for="mq-phone">Phone / WhatsApp <span>*</span></label>
+              <input id="mq-phone" name="phone" type="tel" placeholder="+91 / +971 number" required />
+            </div>
+            <div class="mig-field">
+              <label for="mq-email">Email <span>*</span></label>
+              <input id="mq-email" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+          </div>
+
+          <div class="mig-field">
+            <label for="mq-city">City</label>
+            <input id="mq-city" name="city" type="text" placeholder="Bengaluru, Mumbai, Dubai..." />
+          </div>
+
+          <div class="mig-field">
+            <label for="mq-type">Event Category <span>*</span></label>
+            <input id="mq-type" name="event_type" type="text" placeholder="Corporate, Wedding, MICE, Launch" required />
+          </div>
+
+          <button type="submit" class="mig-submit">Request Event Proposal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          <a class="mig-qmodal__jump" href="#enquiry-form" data-qmodal-jump>Or scroll to inline form on page &darr;</a>
+          <div id="mig-quote-status" class="mig-form-status" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <script src="js/motion.min.js"></script>
-  <script src="js/hero3d.js?v=20261216e"></script>
-  <script src="js/app.js?v=20261216e"></script>
+  <script src="js/hero3d.js?v=20261218b"></script>
+  <script src="js/app.js?v=20261218b"></script>
 </body>
 </html>

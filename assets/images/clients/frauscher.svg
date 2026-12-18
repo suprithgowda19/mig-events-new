@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
-  <path d="M24 34h18v7H32v7h8v7h-8v13h-8V34z" fill="#B91C1C"/>
-  <text x="136" y="60" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-weight="800" font-size="27" letter-spacing="0.8" fill="#1E293B">FRAUSCHER</text>
+  <text x="120" y="51" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="27" letter-spacing="2.2" fill="#0F172A">FRAUSCHER</text>
+  <line x1="72" y1="60" x2="168" y2="60" stroke="#D97706" stroke-width="1.5" stroke-opacity="0.55"/>
+  <text x="120" y="75" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="8.2" letter-spacing="1.8" fill="#D97706">SENSOR TECHNOLOGY</text>
 </svg>

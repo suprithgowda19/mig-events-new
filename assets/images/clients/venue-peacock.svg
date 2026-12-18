@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
-  <rect x="20" y="24" width="56" height="52" rx="14" fill="#2C071E"/>
-  <g transform="translate(0, 0)"><path d="M32 64V44a16 16 0 0132 0v20h-8V46a8 8 0 00-16 0v18h-8z" fill="#E04426"/></g>
-  <text x="152" y="45" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-weight="800" font-size="14.5" letter-spacing="0.8" fill="#2C071E">PEACOCK</text>
-  <text x="152" y="61" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-weight="800" font-size="13" letter-spacing="1.2" fill="#782154">GROVE</text>
-  <text x="152" y="75" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.8" fill="#E04426">OPEN-AIR GROVE</text>
+  <text x="120" y="51" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="800" font-size="22" letter-spacing="2.5" fill="#14532D">PEACOCK GROVE</text>
+  <line x1="72" y1="60" x2="168" y2="60" stroke="#B45309" stroke-width="1.5" stroke-opacity="0.55"/>
+  <text x="120" y="75" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="8.2" letter-spacing="1.8" fill="#B45309">OUTDOOR CELEBRATIONS</text>
 </svg>

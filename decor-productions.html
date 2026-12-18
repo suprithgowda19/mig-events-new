@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="css/style.css?v=20261216h" />
+  <link rel="stylesheet" href="css/style.css?v=20261218b" />
 </head>
 <body class="subpage">
 
@@ -65,12 +65,12 @@
 
       <div class="header-actions">
         <a class="header-phone" href="tel:+916366225477"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 63662 25477</a>
-        <a class="header-cta" href="#enquiry-form">Get a Quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="header-cta" href="#enquiry-form" data-quote-modal>Get a Quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <div class="header-social" aria-label="Social Links">
-          <a href="https://www.facebook.com/share/19HDVgYngK/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="http://instagram.com/migeventsindia?igsh=MXNsc2Jyd3RoN2dtdw==" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://www.linkedin.com/in/mig-events-644532415/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://wa.me/916366225477" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://www.facebook.com/share/19HDVgYngK/" target="_blank" rel="noopener noreferrer" aria-label="MIG Events on Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/migeventsindia?igsh=MXNsc2Jyd3RoN2dtdw==" target="_blank" rel="noopener noreferrer" aria-label="MIG Events on Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/mig-events-644532415/" target="_blank" rel="noopener noreferrer" aria-label="MIG Events on LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="https://wa.me/916366225477?text=Hi%2C%20I%20have%20an%20event%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
@@ -287,28 +287,16 @@
               </div>
 
               <div class="mig-field">
-                <label for="f-city">Event City / Venue</label>
-                <input id="f-city" name="city" type="text" placeholder="Bengaluru, Mumbai, Dubai, etc." />
+                <label for="f-city">City</label>
+                <input id="f-city" name="city" type="text" placeholder="Bengaluru, Mumbai, Dubai..." />
               </div>
 
               <div class="mig-field">
                 <label for="f-type">Event Category <span>*</span></label>
-                <select id="f-type" name="event_type" required>
-                  <option value="">Select event category</option>
-                  <option value="Corporate Events">Corporate Events &amp; Launches</option>
-                  <option value="Weddings & Celebrations">Weddings &amp; Engagements</option>
-                  <option value="MICE">MICE (Conferences, Incentives &amp; Exhibitions)</option>
-                  <option value="Ad Films & Celebrity PR">Ad Films &amp; Celebrity PR</option>
-                  <option value="Live Shows & Ticketed">Live Shows &amp; Concerts</option>
-                  <option value="Decor & Productions" selected>Decor, Stage &amp; AV Production</option>
-                </select>
+                <input id="f-type" name="event_type" type="text" placeholder="Corporate, Wedding, MICE, Launch" value="Decor & Productions" required />
               </div>
 
               <button type="submit" class="mig-submit">Request Event Proposal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-              <div class="drs-form-card__trust">
-                <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Direct Director Callback</span>
-                <span><i class="fa-solid fa-sliders" aria-hidden="true"></i> In-House AV &amp; Staging</span>
-              </div>
               <div id="mig-form-status" class="mig-form-status" role="status"></div>
             </form>
           </div>
@@ -319,37 +307,65 @@
   </main>
 
   <footer class="mig-footer" id="contact" data-h3d-tone="dark">
-    <div class="mig-footer__main">
-      <div class="mig-footer__inner">
+    <div class="mig-footer__shell">
+      <div class="mig-footer__cta">
+        <div>
+          <p class="mig-footer__cta-eyebrow">Ready to Make It Great?</p>
+          <h2 class="mig-footer__cta-title">Let&rsquo;s Plan Your Next <em>Unforgettable</em> Experience</h2>
+        </div>
+        <div class="mig-footer__cta-actions">
+          <a class="btn-pill" href="#enquiry-form" data-quote-modal>Get a Quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mig-footer__btn-ghost" href="tel:+916366225477"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 63662 25477</a>
+        </div>
+      </div>
+
+      <div class="mig-footer__grid">
         <div class="mig-footer__col mig-footer__col--about">
-          <h2 class="mig-footer__heading">About MIG</h2>
-          <div class="mig-footer__divider"></div>
+          <div class="mig-footer__brand-pill">
+            <img src="assets/images/2026/06/mig.png" alt="MIG Events and Productions" />
+          </div>
           <p class="mig-footer__text">
-            MIG stands for Make It Great. We transform ideas into thoughtfully planned, seamlessly executed and memorable experiences across Corporate Events, Weddings, MICE, Ad Films &amp; Celebrity PR, Live Shows, and Decor &amp; Productions.
+            MIG stands for Make It Great. Turning corporate summits, destination weddings, MICE conferences, ad films, and arena concerts into unforgettable experiences across India &amp; the UAE.
           </p>
+          <div class="mig-footer__social" aria-label="Footer Social Links">
+            <a href="https://www.facebook.com/share/19HDVgYngK/" aria-label="MIG Events on Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/migeventsindia?igsh=MXNsc2Jyd3RoN2dtdw==" aria-label="MIG Events on Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/mig-events-644532415/" aria-label="MIG Events on LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://wa.me/916366225477?text=Hi%2C%20I%20have%20an%20event%20enquiry." aria-label="MIG Events on WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+          </div>
         </div>
 
-        <div class="mig-footer__col mig-footer__col--links">
-          <h2 class="mig-footer__heading">Quick Links</h2>
-          <div class="mig-footer__divider"></div>
+        <div class="mig-footer__col">
+          <h3 class="mig-footer__heading">Explore</h3>
           <ul class="mig-footer__list">
             <li><a href="about-us.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> About Us</a></li>
-            <li><a href="index.html#services"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Services</a></li>
             <li><a href="our-works.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Our Works</a></li>
             <li><a href="index.html#clients"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Clients</a></li>
             <li><a href="index.html#testimonials"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Testimonials</a></li>
+            <li><a href="index.html#faq"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> FAQ&rsquo;s</a></li>
             <li><a href="contact-us.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Contact Us</a></li>
           </ul>
         </div>
 
-        <div class="mig-footer__col mig-footer__col--contact">
-          <h2 class="mig-footer__heading">Contact Info</h2>
-          <div class="mig-footer__divider"></div>
-          <ul class="mig-footer__list mig-footer__list--contact">
+        <div class="mig-footer__col">
+          <h3 class="mig-footer__heading">Services</h3>
+          <ul class="mig-footer__list">
+            <li><a href="corporate-events.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Corporate Events</a></li>
+            <li><a href="weddings.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Weddings &amp; Celebrations</a></li>
+            <li><a href="mice.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> MICE Solutions</a></li>
+            <li><a href="ad-films-pr-celebrity.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Ad Films &amp; Celebrity PR</a></li>
+            <li><a href="live-shows-and-ticketed.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Live Shows &amp; Ticketed</a></li>
+            <li><a href="decor-productions.html"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i> Decor &amp; Productions</a></li>
+          </ul>
+        </div>
+
+        <div class="mig-footer__col">
+          <h3 class="mig-footer__heading">Bengaluru &amp; UAE</h3>
+          <ul class="mig-footer__list">
             <li>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=56+3rd+Main+Road+Marenahalli+JP+Nagar+Phase+2+Bengaluru+560078" target="_blank" rel="noopener">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=56+3rd+Main+Road+Marenahalli+JP+Nagar+Phase+2+Bengaluru+560078" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                <span><strong>Bengaluru HQ</strong><br />56, 3rd Main Road Marenahalli, JP Nagar Phase 2, Bengaluru - 560078, Karnataka, India</span>
+                <span><strong>Bengaluru HQ</strong><br />56, 3rd Main Road Marenahalli, JP Nagar Phase 2, Bengaluru &ndash; 560078</span>
               </a>
             </li>
             <li>
@@ -366,29 +382,21 @@
             </li>
           </ul>
         </div>
-
-        <div class="mig-footer__col mig-footer__col--social">
-          <h2 class="mig-footer__heading">Connect &amp; Follow</h2>
-          <div class="mig-footer__divider"></div>
-          <div class="mig-footer__social">
-            <a href="https://www.facebook.com/share/19HDVgYngK/" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-            <a href="http://instagram.com/migeventsindia?igsh=MXNsc2Jyd3RoN2dtdw==" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-            <a href="https://www.linkedin.com/in/mig-events-644532415/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-            <a href="https://wa.me/916366225477?text=Hi%2C%20I%20have%20an%20event%20enquiry." aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
-          </div>
-        </div>
       </div>
     </div>
 
     <div class="mig-footer__bottom">
-      <p>&copy; MIG Events and Productions 2026. All Rights Reserved</p>
+      <div class="mig-footer__bottom-inner">
+        <p>&copy; 2026 MIG Events and Productions. All Rights Reserved.</p>
+        <span class="mig-footer__hubs">Bengaluru &middot; Mumbai &middot; Dubai &middot; Abu Dhabi</span>
+      </div>
     </div>
   </footer>
 
   <aside class="quick-dock" aria-label="Quick Actions">
     <a class="qd-enquire" href="#enquiry-form"><i class="fa-solid fa-file-signature"></i><span>Enquire</span></a>
     <a class="qd-call" href="tel:+916366225477"><i class="fa-solid fa-phone"></i><span>Call</span></a>
-    <a class="qd-wa" href="https://wa.me/916366225477?text=Hi%2C%20I%20have%20an%20event%20enquiry." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+    <a class="qd-wa" href="https://wa.me/916366225477?text=Hi%2C%20I%20have%20an%20event%20enquiry." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
     <a class="qd-mail" href="mailto:info@migeventsandproductions.com"><i class="fa-solid fa-envelope"></i><span>Email</span></a>
     <a class="qd-loc" href="#contact"><i class="fa-solid fa-location-dot"></i><span>Location</span></a>
   </aside>
@@ -397,7 +405,7 @@
     <button type="button" id="mig-top-btn" class="float-top" aria-label="Back to top">
       <i class="fa-solid fa-arrow-up"></i>
     </button>
-    <a class="float-wa" href="https://wa.me/916366225477?text=Hi%2C%20I%20have%20an%20event%20enquiry." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <a class="float-wa" href="https://wa.me/916366225477?text=Hi%2C%20I%20have%20an%20event%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
       <i class="fa-brands fa-whatsapp"></i>
     </a>
   </div>
@@ -409,7 +417,50 @@
     </div>
   </div>
 
+  <div id="mig-quote-modal" class="mig-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mq-heading">
+    <div class="mig-modal__dialog mig-modal__dialog--quote">
+      <button type="button" class="mig-modal__close" aria-label="Close quote form">&times;</button>
+      <div class="drs-form-card">
+        <span class="drs-form-card__badge"><i class="fa-solid fa-bolt" aria-hidden="true"></i> 24h Custom Proposal</span>
+        <h3 id="mq-heading">Start Planning Your <em>Event</em></h3>
+        <p class="drs-form-card__sub">Share your vision with our Bengaluru &amp; UAE production directors.</p>
+
+        <form id="mig-quote-form" class="mig-form" novalidate>
+          <div class="mig-field">
+            <label for="mq-name">Your Name <span>*</span></label>
+            <input id="mq-name" name="client_name" type="text" placeholder="Full name or company" required />
+          </div>
+
+          <div class="mig-form__row2">
+            <div class="mig-field">
+              <label for="mq-phone">Phone / WhatsApp <span>*</span></label>
+              <input id="mq-phone" name="phone" type="tel" placeholder="+91 / +971 number" required />
+            </div>
+            <div class="mig-field">
+              <label for="mq-email">Email <span>*</span></label>
+              <input id="mq-email" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+          </div>
+
+          <div class="mig-field">
+            <label for="mq-city">City</label>
+            <input id="mq-city" name="city" type="text" placeholder="Bengaluru, Mumbai, Dubai..." />
+          </div>
+
+          <div class="mig-field">
+            <label for="mq-type">Event Category <span>*</span></label>
+            <input id="mq-type" name="event_type" type="text" placeholder="Corporate, Wedding, MICE, Launch" required />
+          </div>
+
+          <button type="submit" class="mig-submit">Request Event Proposal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          <a class="mig-qmodal__jump" href="#enquiry-form" data-qmodal-jump>Or scroll to inline form on page &darr;</a>
+          <div id="mig-quote-status" class="mig-form-status" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <script src="js/motion.min.js"></script>
-  <script src="js/app.js?v=20261216h"></script>
+  <script src="js/app.js?v=20261218b"></script>
 </body>
 </html>

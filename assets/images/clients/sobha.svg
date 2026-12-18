@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
-  <rect x="28" y="26" width="184" height="48" rx="6" fill="none" stroke="#B45309" stroke-width="2"/>
-  <text x="120" y="56" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="30" letter-spacing="6" fill="#1E1B18">SOBHA</text>
-  <text x="120" y="69" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-weight="600" font-size="8.5" letter-spacing="3.5" fill="#B45309">PASSION AT WORK</text>
+  <text x="120" y="51" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="800" font-size="35" letter-spacing="6.0" fill="#111827">SOBHA</text>
+  <line x1="72" y1="60" x2="168" y2="60" stroke="#A16207" stroke-width="1.5" stroke-opacity="0.55"/>
+  <text x="120" y="75" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="8.2" letter-spacing="1.8" fill="#A16207">REAL ESTATE DEVELOPERS</text>
 </svg>

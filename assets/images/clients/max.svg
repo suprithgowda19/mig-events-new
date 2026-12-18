@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
-  <rect x="40" y="24" width="160" height="52" rx="10" fill="#003DA5"/>
-  <path d="M40 62h160v14H40z" fill="#E31837" clip-path="inset(0 round 10px)"/>
-  <text x="120" y="59" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-weight="900" font-size="38" letter-spacing="1" fill="#fff">max</text>
+  <text x="120" y="51" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="38" letter-spacing="1.0" fill="#003DA5">max</text>
+  <line x1="72" y1="60" x2="168" y2="60" stroke="#E31837" stroke-width="1.5" stroke-opacity="0.55"/>
+  <text x="120" y="75" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="8.2" letter-spacing="1.8" fill="#E31837">FASHION · INDIA &amp; UAE</text>
 </svg>

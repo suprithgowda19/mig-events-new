@@ -57,6 +57,7 @@
       setDrawer(false);
       closeServiceModal();
       closeVideoModal();
+      if (typeof closeQuoteModal === "function") closeQuoteModal();
     }
   });
 
@@ -76,23 +77,56 @@
     reveals.forEach(function (el) { el.classList.add("is-visible", "is-in"); });
   }
 
-  // 3. Bento Portfolio Enlarge + Subtle 3D Tilt on Desktop Pointer
+  // 3. Bento Portfolio Complete Uncropped Image Preview on Hover
   var bento = document.querySelector(".h3c");
   if (bento && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var previewEl = document.createElement("div");
+    previewEl.className = "h3c-hover-preview";
+    previewEl.setAttribute("aria-hidden", "true");
+    previewEl.innerHTML = '<img alt="" /><span class="h3c-hover-preview__cap"></span>';
+    document.body.appendChild(previewEl);
+    var previewImg = previewEl.querySelector("img");
+    var previewCap = previewEl.querySelector(".h3c-hover-preview__cap");
+    var activeTile = null;
+
+    function positionPreview(card) {
+      if (!card) return;
+      var rect = card.getBoundingClientRect();
+      var pw = previewEl.offsetWidth || Math.min(540, window.innerWidth - 48);
+      var ph = previewEl.offsetHeight || Math.min(400, window.innerHeight - 96);
+      var cx = rect.left + rect.width / 2 - pw / 2;
+      var cy = rect.top + rect.height / 2 - ph / 2;
+      var pad = 16;
+      cx = Math.max(pad, Math.min(window.innerWidth - pw - pad, cx));
+      cy = Math.max(pad + 70, Math.min(window.innerHeight - ph - pad, cy));
+      previewEl.style.left = Math.round(cx) + "px";
+      previewEl.style.top = Math.round(cy) + "px";
+    }
+
+    function hidePreview() {
+      activeTile = null;
+      previewEl.classList.remove("is-visible");
+    }
+
     bento.querySelectorAll(".h3c__g").forEach(function (card) {
-      card.addEventListener("pointermove", function (e) {
-        if (!bento.classList.contains("is-in")) return;
-        var rect = card.getBoundingClientRect();
-        var x = (e.clientX - rect.left) / rect.width - 0.5;
-        var y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transition = "transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease";
-        card.style.transform = "perspective(900px) translateY(-6px) scale(1.22) rotateY(" + (x * 6).toFixed(2) + "deg) rotateX(" + (-y * 6).toFixed(2) + "deg)";
+      card.addEventListener("pointerenter", function () {
+        var img = card.querySelector("img");
+        var cap = card.querySelector("figcaption");
+        if (!img) return;
+        activeTile = card;
+        previewImg.src = img.currentSrc || img.src;
+        previewImg.alt = img.alt || "";
+        previewCap.textContent = cap ? cap.textContent : "";
+        previewCap.style.display = cap ? "" : "none";
+        positionPreview(card);
+        previewEl.classList.add("is-visible");
       });
-      card.addEventListener("pointerleave", function () {
-        card.style.transition = "";
-        card.style.transform = "";
-      });
+      card.addEventListener("pointerleave", hidePreview);
     });
+    previewImg.addEventListener("load", function () {
+      if (activeTile) positionPreview(activeTile);
+    });
+    window.addEventListener("scroll", hidePreview, { passive: true });
   }
 
   // 4. Achievements Section Animated Counters + Pulse
@@ -221,7 +255,7 @@
     }
   }
 
-  // 6. Client Quote 3-Card Infinite Slider (.drs-ps)
+  // 6. Client Quote 3-Card Infinite Carousel (.drs-ps)
   var ps = document.querySelector(".drs-ps");
   if (ps) {
     var track = ps.querySelector(".drs-ps__track");
@@ -229,9 +263,11 @@
     var dots = ps.querySelectorAll(".drs-ps__dot");
     var prevBtn = ps.querySelector(".drs-ps__prev");
     var nextBtn = ps.querySelector(".drs-ps__next");
+    var countEl = ps.querySelector(".drs-ps__count");
     var total = origSlides.length;
     var cur = 0;
     var timer = null;
+    var psTouchX = null;
 
     // Clone first 3 slides so desktop 3-card view loops seamlessly past card 4
     var cloneCount = Math.min(3, total);
@@ -240,6 +276,7 @@
       clone.setAttribute("aria-hidden", "true");
       track.appendChild(clone);
     }
+    var allSlides = Array.prototype.slice.call(track.querySelectorAll(".drs-ps__slide"));
 
     function stepWidth() {
       var gap = parseFloat(getComputedStyle(track).gap) || 20;
@@ -256,6 +293,10 @@
       }
       var dotIdx = ((idx % total) + total) % total;
       dots.forEach(function (d, i) { d.classList.toggle("is-on", i === dotIdx); });
+      allSlides.forEach(function (s, i) { s.classList.toggle("is-current", i === idx); });
+      if (countEl) {
+        countEl.textContent = "0" + (dotIdx + 1) + " / 0" + total;
+      }
     }
 
     function goSlide(idx) {
@@ -279,7 +320,7 @@
 
     function restartTimer() {
       clearInterval(timer);
-      timer = setInterval(function () { goSlide(cur + 1); }, 4500);
+      timer = setInterval(function () { goSlide(cur + 1); }, 3200);
     }
 
     dots.forEach(function (d, i) {
@@ -290,6 +331,19 @@
     window.addEventListener("resize", function () { applyOffset(cur, false); });
     ps.addEventListener("mouseenter", function () { clearInterval(timer); });
     ps.addEventListener("mouseleave", restartTimer);
+    ps.addEventListener("touchstart", function (e) {
+      if (e.touches && e.touches.length === 1) psTouchX = e.touches[0].clientX;
+    }, { passive: true });
+    ps.addEventListener("touchend", function (e) {
+      if (psTouchX === null || !e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - psTouchX;
+      psTouchX = null;
+      if (Math.abs(dx) > 40) {
+        goSlide(cur + (dx < 0 ? 1 : -1));
+        restartTimer();
+      }
+    }, { passive: true });
+    applyOffset(0, false);
     restartTimer();
   }
 
@@ -409,33 +463,74 @@
     sModal.addEventListener("click", function (e) { if (e.target === sModal) closeServiceModal(); });
   }
 
-  // 9. Enquiry Form Submission (Instant Client Confirmation + WhatsApp Option)
-  var form = document.getElementById("mig-enquiry-form");
-  var statusBox = document.getElementById("mig-form-status");
-  if (form && statusBox) {
-    form.addEventListener("submit", function (e) {
+  // 9. Get a Quote Pop-up Modal & Shared Enquiry Form Submission
+  var qModal = document.getElementById("mig-quote-modal");
+  function closeQuoteModal() {
+    if (!qModal) return;
+    qModal.classList.remove("is-open");
+    qModal.setAttribute("aria-hidden", "true");
+  }
+  function openQuoteModal() {
+    if (!qModal) return false;
+    qModal.classList.add("is-open");
+    qModal.setAttribute("aria-hidden", "false");
+    var firstInput = qModal.querySelector("input[name='client_name']");
+    if (firstInput) setTimeout(function () { firstInput.focus(); }, 60);
+    return true;
+  }
+
+  document.querySelectorAll("[data-quote-modal]").forEach(function (trigger) {
+    trigger.addEventListener("click", function (e) {
+      if (openQuoteModal()) e.preventDefault();
+    });
+  });
+
+  if (qModal) {
+    var qClose = qModal.querySelector(".mig-modal__close");
+    if (qClose) qClose.addEventListener("click", closeQuoteModal);
+    qModal.addEventListener("click", function (e) { if (e.target === qModal) closeQuoteModal(); });
+    var qJump = qModal.querySelector("[data-qmodal-jump]");
+    if (qJump) {
+      qJump.addEventListener("click", function (e) {
+        closeQuoteModal();
+        var inlineTarget = document.getElementById("enquiry-form");
+        if (inlineTarget) {
+          e.preventDefault();
+          inlineTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    }
+  }
+
+  function bindEnquiryForm(formEl, statusEl) {
+    if (!formEl || !statusEl) return;
+    formEl.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
+      if (!formEl.checkValidity()) {
+        formEl.reportValidity();
         return;
       }
-      var name = form.querySelector("[name='client_name']").value.trim();
-      var phone = form.querySelector("[name='phone']").value.trim();
-      var email = form.querySelector("[name='email']").value.trim();
-      var evType = form.querySelector("[name='event_type']").value;
-      var city = form.querySelector("[name='city']").value.trim();
+      var name = formEl.querySelector("[name='client_name']").value.trim();
+      var phone = formEl.querySelector("[name='phone']").value.trim();
+      var email = formEl.querySelector("[name='email']").value.trim();
+      var evType = formEl.querySelector("[name='event_type']").value.trim();
+      var city = formEl.querySelector("[name='city']").value.trim();
+      var esc = function (s) { return s.replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
 
-      statusBox.className = "mig-form-status is-success";
-      statusBox.innerHTML =
-        "<strong>Thank you, " + name.replace(/</g, "&lt;") + "!</strong> Your <em>" + evType +
+      statusEl.className = "mig-form-status is-success";
+      statusEl.innerHTML =
+        "<strong>Thank you, " + esc(name) + "!</strong> Your <em>" + esc(evType) +
         "</em> enquiry has been prepared. Our Bengaluru &amp; UAE production team will reach out to <strong>" +
-        phone.replace(/</g, "&lt;") + "</strong> within 24 hours. " +
+        esc(phone) + "</strong> within 24 hours. " +
         '<a href="https://wa.me/916366225477?text=' +
         encodeURIComponent("Hi MIG Events, I'm " + name + " (" + phone + ", " + email + "). Looking for " + evType + (city ? " in " + city : "") + ".") +
-        '" target="_blank" rel="noopener">Send instantly via WhatsApp &rarr;</a>';
-      form.reset();
+        '" target="_blank" rel="noopener noreferrer">Send instantly via WhatsApp &rarr;</a>';
+      formEl.reset();
     });
   }
+
+  bindEnquiryForm(document.getElementById("mig-enquiry-form"), document.getElementById("mig-form-status"));
+  bindEnquiryForm(document.getElementById("mig-quote-form"), document.getElementById("mig-quote-status"));
 
   // 10. Back to Top Visibility
   var topBtn = document.getElementById("mig-top-btn");

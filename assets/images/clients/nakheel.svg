@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
-  <path d="M52 24c0 16-14 26-22 28 8-12 12-20 22-28zm0 0c0 16 14 26 22 28-8-12-12-20-22-28zm0 6c-4 14-8 22-8 34h16c0-12-4-20-8-34z" fill="#0284C7"/>
-  <text x="150" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-weight="800" font-size="26" letter-spacing="2" fill="#0F172A">NAKHEEL</text>
+  <text x="120" y="51" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="800" font-size="31" letter-spacing="4.5" fill="#0F4C5C">NAKHEEL</text>
+  <line x1="72" y1="60" x2="168" y2="60" stroke="#B45309" stroke-width="1.5" stroke-opacity="0.55"/>
+  <text x="120" y="75" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="8.2" letter-spacing="1.8" fill="#B45309">MASTER DEVELOPER · UAE</text>
 </svg>
