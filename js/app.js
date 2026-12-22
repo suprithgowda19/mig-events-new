@@ -502,8 +502,15 @@
     }
   }
 
+  // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
+  // generated from google-apps-script.gs to store enquiries in Google Sheets & email your team.
+  var ENQUIRY_ENDPOINT = "";
+
   function bindEnquiryForm(formEl, statusEl) {
     if (!formEl || !statusEl) return;
+    var submitBtn = formEl.querySelector(".mig-submit");
+    var defaultBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+
     formEl.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!formEl.checkValidity()) {
@@ -516,16 +523,71 @@
       var evType = formEl.querySelector("[name='event_type']").value.trim();
       var city = formEl.querySelector("[name='city']").value.trim();
       var esc = function (s) { return s.replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+      var waHref = "https://wa.me/916366225477?text=" + encodeURIComponent(
+        "Hi MIG Events, I'm " + name + " (" + phone + ", " + email + "). Looking for " + evType + (city ? " in " + city : "") + "."
+      );
 
-      statusEl.className = "mig-form-status is-success";
-      statusEl.innerHTML =
-        "<strong>Thank you, " + esc(name) + "!</strong> Your <em>" + esc(evType) +
-        "</em> enquiry has been prepared. Our Bengaluru &amp; UAE production team will reach out to <strong>" +
-        esc(phone) + "</strong> within 24 hours. " +
-        '<a href="https://wa.me/916366225477?text=' +
-        encodeURIComponent("Hi MIG Events, I'm " + name + " (" + phone + ", " + email + "). Looking for " + evType + (city ? " in " + city : "") + ".") +
-        '" target="_blank" rel="noopener noreferrer">Send instantly via WhatsApp &rarr;</a>';
-      formEl.reset();
+      function showSuccess(savedRemotely) {
+        statusEl.className = "mig-form-status is-success";
+        statusEl.innerHTML =
+          "<strong>Thank you, " + esc(name) + "!</strong> Your <em>" + esc(evType) +
+          "</em> enquiry has been " + (savedRemotely ? "submitted" : "prepared") +
+          ". Our Bengaluru &amp; UAE production team will reach out to <strong>" +
+          esc(phone) + "</strong> within 24 hours. " +
+          '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer">Send instantly via WhatsApp &rarr;</a>';
+        formEl.reset();
+      }
+
+      function showError() {
+        statusEl.className = "mig-form-status is-error";
+        statusEl.innerHTML =
+          "<strong>Could not reach the enquiry server right now.</strong> Your details are still in the form &mdash; please try again or " +
+          '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer">send directly via WhatsApp &rarr;</a>';
+      }
+
+      if (!ENQUIRY_ENDPOINT) {
+        showSuccess(false);
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute("aria-busy", "true");
+        submitBtn.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>';
+      }
+      statusEl.className = "mig-form-status";
+      statusEl.innerHTML = "";
+
+      var payload = new URLSearchParams();
+      payload.append("client_name", name);
+      payload.append("phone", phone);
+      payload.append("email", email);
+      payload.append("city", city);
+      payload.append("event_type", evType);
+      payload.append("page_url", window.location.href);
+
+      fetch(ENQUIRY_ENDPOINT, {
+        method: "POST",
+        body: payload
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && data.ok === false) throw new Error(data.error || "Submission failed");
+          showSuccess(true);
+        })
+        .catch(function () {
+          showError();
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.removeAttribute("aria-busy");
+            submitBtn.innerHTML = defaultBtnHtml;
+          }
+        });
     });
   }
 

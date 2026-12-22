@@ -1745,9 +1745,14 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   transition: background 0.2s, transform 0.2s;
 }
 
-.mig-submit:hover {
+.mig-submit:hover:not(:disabled) {
   background: var(--orange-dark);
   transform: translateY(-2px);
+}
+
+.mig-submit:disabled {
+  opacity: 0.72;
+  cursor: wait;
 }
 
 .drs-form-card__trust {
@@ -1781,6 +1786,13 @@ html.h3d-bg-on.h3d-soft #h3d-bg {
   background: #ecfdf3;
   border: 1px solid #abefc6;
   color: #067647;
+}
+
+.mig-form-status.is-error {
+  display: block;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  color: #b42318;
 }
 
 .mig-form-status a {
