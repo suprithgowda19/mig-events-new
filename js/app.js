@@ -504,7 +504,7 @@
 
   // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
   // generated from google-apps-script.gs to store enquiries in Google Sheets & email your team.
-  var ENQUIRY_ENDPOINT = "";
+  var ENQUIRY_ENDPOINT = "https://script.google.com/macros/s/AKfycbwg3SOPjTRs2GZc7btKyk66rquuzDsPFWtX0XuYSYTSQofARFIv74DJRYDm4_aOXNwHQQ/exec";
 
   function bindEnquiryForm(formEl, statusEl) {
     if (!formEl || !statusEl) return;
