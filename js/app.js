@@ -532,10 +532,16 @@
         statusEl.innerHTML =
           "<strong>Thank you, " + esc(name) + "!</strong> Your <em>" + esc(evType) +
           "</em> enquiry has been " + (savedRemotely ? "submitted" : "prepared") +
-          ". Our Bengaluru &amp; UAE production team will reach out to <strong>" +
-          esc(phone) + "</strong> within 24 hours. " +
+          ". Redirecting to confirmation&hellip; " +
           '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer">Send instantly via WhatsApp &rarr;</a>';
         formEl.reset();
+        if (savedRemotely) {
+          var isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+          var dest = (isLocal ? "thank-you.html" : "/thank-you") +
+            "?name=" + encodeURIComponent(name) +
+            "&type=" + encodeURIComponent(evType);
+          setTimeout(function () { window.location.href = dest; }, 700);
+        }
       }
 
       function showError() {
